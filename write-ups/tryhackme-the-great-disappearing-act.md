@@ -125,3 +125,26 @@ Source: uploaded Notion HTML export, TryHackMe / The Great Disappearing Act. The
 ## Disclaimer
 
 This assessment was conducted in an authorized educational lab environment for cybersecurity learning purposes.
+
+## Source transcript excerpts
+
+Selected lines from the uploaded room export. Each block comes from a separate transcript in the source.
+
+```text
+PORT      STATE SERVICE         REASON         VERSION
+22/tcp    open  ssh             syn-ack ttl 62 OpenSSH 9.6p1 Ubuntu 3ubuntu13.14 (Ubuntu Linux; protocol 2.0)
+80/tcp    open  http            syn-ack ttl 62 nginx 1.24.0 (Ubuntu)
+|_  Supported Methods: GET HEAD
+8000/tcp  open  http-alt        syn-ack ttl 61
+|_  Supported Methods: GET HEAD OPTIONS
+8080/tcp  open  http
+|_  Supported Methods: GET HEAD
+9001/tcp  open  tor-orport?     syn-ack ttl 62
+13400/tcp open  hadoop-datanode
+|_  Supported Methods: GET HEAD
+13401/tcp open  http
+13402/tcp open  http            syn-ack ttl 62 nginx 1.24.0 (Ubuntu)
+|_  Supported Methods: GET HEAD
+13403/tcp open  unknown         syn-ack ttl 62
+13404/tcp open  unknown         syn-ack ttl 62
+```

@@ -116,3 +116,19 @@ Source: uploaded Notion HTML export, TryHackMe / Daily Bugle. The write-up uses 
 ## Disclaimer
 
 This assessment was conducted in an authorized educational lab environment for cybersecurity learning purposes.
+
+## Source transcript excerpts
+
+Selected lines from the uploaded room export. Each block comes from a separate transcript in the source.
+
+```text
+PORT     STATE SERVICE REASON         VERSION
+22/tcp   open  ssh
+80/tcp   open  http
+|_  Supported Methods: GET HEAD POST OPTIONS
+3306/tcp open  mysql
+```
+
+```text
+uid=0(root) gid=0(root) groups=0(root)
+```

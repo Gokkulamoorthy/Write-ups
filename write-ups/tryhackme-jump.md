@@ -108,3 +108,14 @@ Source: uploaded Notion HTML export, TryHackMe / Jump. The write-up uses text ev
 ## Disclaimer
 
 This assessment was conducted in an authorized educational lab environment for cybersecurity learning purposes.
+
+## Source transcript excerpts
+
+Selected lines from the uploaded room export. Each block comes from a separate transcript in the source.
+
+```text
+PORT   STATE SERVICE REASON         VERSION
+21/tcp open  ftp     syn-ack ttl 62 vsftpd 3.0.5
+| ftp-anon: Anonymous FTP login allowed (FTP code 230)
+22/tcp open  ssh     syn-ack ttl 62 OpenSSH 9.6p1 Ubuntu 3ubuntu13.16 (Ubuntu Linux; protocol 2.0)
+```

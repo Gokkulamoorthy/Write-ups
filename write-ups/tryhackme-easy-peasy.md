@@ -112,3 +112,16 @@ Source: uploaded Notion HTML export, TryHackMe / Easy Peasy. The write-up uses t
 ## Disclaimer
 
 This assessment was conducted in an authorized educational lab environment for cybersecurity learning purposes.
+
+## Source transcript excerpts
+
+Selected lines from the uploaded room export. Each block comes from a separate transcript in the source.
+
+```text
+PORT      STATE SERVICE REASON         VERSION
+80/tcp    open  http    syn-ack ttl 62 nginx 1.16.1
+|_  Supported Methods: GET HEAD
+6498/tcp  open  ssh     syn-ack ttl 62 OpenSSH 7.6p1 Ubuntu 4ubuntu0.3 (Ubuntu Linux; protocol 2.0)
+65524/tcp open  http    syn-ack ttl 62 Apache httpd 2.4.43 ((Ubuntu))
+|_  Supported Methods: GET POST OPTIONS HEAD
+```

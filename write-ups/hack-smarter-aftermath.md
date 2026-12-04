@@ -115,3 +115,19 @@ Source: uploaded Notion HTML export, Hack Smarter / Aftermath. The write-up uses
 ## Disclaimer
 
 This assessment was conducted in an authorized educational lab environment for cybersecurity learning purposes.
+
+## Source transcript excerpts
+
+Selected lines from the uploaded room export. Each block comes from a separate transcript in the source.
+
+```text
+PORT   STATE SERVICE REASON         VERSION
+22/tcp open  ssh     syn-ack ttl 62 OpenSSH 8.9p1 Ubuntu 3ubuntu0.13 (Ubuntu Linux; protocol 2.0)
+25/tcp open  smtp
+80/tcp open  http    syn-ack ttl 62 Apache httpd 2.4.52 ((Ubuntu))
+|_  Supported Methods: GET POST OPTIONS HEAD
+```
+
+```text
+uid=0(root) gid=0(root) groups=0(root)
+```

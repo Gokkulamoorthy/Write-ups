@@ -136,3 +136,26 @@ Source: uploaded Notion HTML export, TryHackMe / Jump Windows. The write-up uses
 ## Disclaimer
 
 This assessment was conducted in an authorized educational lab environment for cybersecurity learning purposes.
+
+## Source transcript excerpts
+
+Selected lines from the uploaded room export. Each block comes from a separate transcript in the source.
+
+```text
+PORT      STATE SERVICE       REASON          VERSION
+135/tcp   open  msrpc
+139/tcp   open  netbios-ssn?  syn-ack ttl 126
+445/tcp   open  microsoft-ds? syn-ack ttl 126
+3389/tcp  open  ms-wbt-server
+5985/tcp  open  http
+7680/tcp  open  pando-pub?    syn-ack ttl 126
+47001/tcp open  http
+49664/tcp open  msrpc
+49665/tcp open  msrpc
+49666/tcp open  msrpc
+49667/tcp open  msrpc
+49668/tcp open  msrpc
+49670/tcp open  msrpc
+49672/tcp open  msrpc
+49675/tcp open  msrpc
+```

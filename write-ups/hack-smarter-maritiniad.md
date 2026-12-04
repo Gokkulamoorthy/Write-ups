@@ -150,3 +150,34 @@ Source: uploaded Notion HTML export, Hack Smarter / MaritiniAD. The write-up use
 ## Disclaimer
 
 This assessment was conducted in an authorized educational lab environment for cybersecurity learning purposes.
+
+## Source transcript excerpts
+
+Selected lines from the uploaded room export. Each block comes from a separate transcript in the source.
+
+```text
+PORT      STATE SERVICE       REASON          VERSION
+53/tcp    open  domain
+88/tcp    open  kerberos-sec
+135/tcp   open  msrpc
+139/tcp   open  netbios-ssn
+389/tcp   open  ldap
+445/tcp   open  microsoft-ds? syn-ack ttl 126
+464/tcp   open  kpasswd5?     syn-ack ttl 126
+593/tcp   open  ncacn_http
+636/tcp   open  tcpwrapped    syn-ack ttl 126
+3268/tcp  open  ldap
+3269/tcp  open  tcpwrapped    syn-ack ttl 126
+3389/tcp  open  ms-wbt-server syn-ack ttl 126
+5985/tcp  open  http
+9389/tcp  open  mc-nmf
+49664/tcp open  msrpc
+49666/tcp open  msrpc
+49670/tcp open  msrpc
+49672/tcp open  msrpc
+49677/tcp open  msrpc
+49678/tcp open  ncacn_http
+49697/tcp open  msrpc
+49709/tcp open  msrpc
+49926/tcp open  msrpc
+```

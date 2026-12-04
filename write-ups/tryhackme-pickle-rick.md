@@ -110,3 +110,14 @@ Source: uploaded Notion HTML export, TryHackMe / Pickle Rick. The write-up uses 
 ## Disclaimer
 
 This assessment was conducted in an authorized educational lab environment for cybersecurity learning purposes.
+
+## Source transcript excerpts
+
+Selected lines from the uploaded room export. Each block comes from a separate transcript in the source.
+
+```text
+PORT   STATE SERVICE REASON  VERSION
+22/tcp open  ssh
+80/tcp open  http
+|_  Supported Methods: GET POST OPTIONS HEAD
+```

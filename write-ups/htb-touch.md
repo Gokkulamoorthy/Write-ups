@@ -113,3 +113,16 @@ Source: uploaded Notion HTML export, HTB / Touch. The write-up uses text evidenc
 ## Disclaimer
 
 This assessment was conducted in an authorized educational lab environment for cybersecurity learning purposes.
+
+## Source transcript excerpts
+
+Selected lines from the uploaded room export. Each block comes from a separate transcript in the source.
+
+```text
+PORT     STATE SERVICE       REASON          VERSION
+135/tcp  open  msrpc
+3389/tcp open  ms-wbt-server
+5985/tcp open  http
+8443/tcp open  http
+|_  Supported Methods: GET HEAD POST OPTIONS
+```

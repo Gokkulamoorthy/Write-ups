@@ -155,3 +155,34 @@ Source: uploaded Notion HTML export, Hack Smarter / ShadowGate. The write-up use
 ## Disclaimer
 
 This assessment was conducted in an authorized educational lab environment for cybersecurity learning purposes.
+
+## Source transcript excerpts
+
+Selected lines from the uploaded room export. Each block comes from a separate transcript in the source.
+
+```text
+PORT      STATE SERVICE       REASON          VERSION
+53/tcp    open  domain
+80/tcp    open  http          syn-ack ttl 126 Microsoft IIS httpd 10.0
+|   Supported Methods: OPTIONS TRACE GET HEAD POST
+88/tcp    open  kerberos-sec
+135/tcp   open  msrpc
+139/tcp   open  netbios-ssn
+389/tcp   open  ldap
+445/tcp   open  microsoft-ds? syn-ack ttl 126
+464/tcp   open  kpasswd5?     syn-ack ttl 126
+593/tcp   open  ncacn_http
+3268/tcp  open  ldap
+3389/tcp  open  ms-wbt-server
+5985/tcp  open  http
+9389/tcp  open  mc-nmf
+49664/tcp open  msrpc
+49667/tcp open  msrpc
+49668/tcp open  msrpc
+54262/tcp open  ncacn_http
+54264/tcp open  msrpc
+54276/tcp open  msrpc
+54290/tcp open  msrpc
+54306/tcp open  msrpc
+61378/tcp open  msrpc
+```
