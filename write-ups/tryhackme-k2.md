@@ -188,3 +188,7 @@ PORT      STATE SERVICE       REASON          VERSION
 49711/tcp open  msrpc
 |_    Message signing enabled and required
 ```
+
+## Room images
+
+![K2 ticket form confirming a submission](../assets/evidence/tryhackme-k2-53.webp)

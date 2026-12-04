@@ -121,3 +121,9 @@ PORT   STATE SERVICE REASON  VERSION
 80/tcp open  http
 |_  Supported Methods: GET POST OPTIONS HEAD
 ```
+
+## Room images
+
+![Pickle Rick room artwork](../assets/evidence/tryhackme-pickle-rick-5.webp)
+
+![Pickle Rick room banner](../assets/evidence/tryhackme-pickle-rick-46.webp)

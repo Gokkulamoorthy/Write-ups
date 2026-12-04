@@ -126,3 +126,19 @@ PORT     STATE SERVICE       REASON          VERSION
 8443/tcp open  http
 |_  Supported Methods: GET HEAD POST OPTIONS
 ```
+
+## Room images
+
+![Touch device status response showing its firmware and online state](../assets/evidence/htb-touch-24.webp)
+
+![Touch dashboard showing online devices](../assets/evidence/htb-touch-25.webp)
+
+![Touch self-check-in kiosk screen](../assets/evidence/htb-touch-26.webp)
+
+![Touch dashboard showing an offline scanner and printer](../assets/evidence/htb-touch-27.webp)
+
+![Touch kiosk scanner error](../assets/evidence/htb-touch-28.webp)
+
+![Touch assessment summary showing configuration and hardening findings](../assets/evidence/htb-touch-32.webp)
+
+![Touch Windows directory permissions output](../assets/evidence/htb-touch-38.webp)

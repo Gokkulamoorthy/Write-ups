@@ -132,3 +132,7 @@ PORT     STATE SERVICE REASON         VERSION
 ```text
 uid=0(root) gid=0(root) groups=0(root)
 ```
+
+## Room images
+
+![Daily Bugle room artwork](../assets/evidence/tryhackme-daily-bugle-6.webp)

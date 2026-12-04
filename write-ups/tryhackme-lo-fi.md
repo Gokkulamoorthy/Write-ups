@@ -120,3 +120,9 @@ PORT   STATE SERVICE REASON         VERSION
 80/tcp open  http    syn-ack ttl 61 Apache httpd 2.2.22 ((Ubuntu))
 |_  Supported Methods: GET POST OPTIONS
 ```
+
+## Room images
+
+![Lo-Fi headphones artwork](../assets/evidence/tryhackme-lo-fi-7.webp)
+
+![Lo-Fi music application landing page](../assets/evidence/tryhackme-lo-fi-49.webp)

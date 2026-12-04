@@ -125,3 +125,7 @@ PORT      STATE SERVICE REASON         VERSION
 65524/tcp open  http    syn-ack ttl 62 Apache httpd 2.4.43 ((Ubuntu))
 |_  Supported Methods: GET POST OPTIONS HEAD
 ```
+
+## Room images
+
+![Easy Peasy room artwork](../assets/evidence/tryhackme-easy-peasy-10.webp)

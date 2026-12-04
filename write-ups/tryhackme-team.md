@@ -126,3 +126,7 @@ PORT   STATE SERVICE REASON         VERSION
 80/tcp open  http    syn-ack ttl 62 Apache httpd 2.4.41 ((Ubuntu))
 |_  Supported Methods: OPTIONS HEAD GET POST
 ```
+
+## Room images
+
+![Team room artwork](../assets/evidence/tryhackme-team-3.webp)

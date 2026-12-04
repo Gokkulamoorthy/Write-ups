@@ -81,3 +81,7 @@ Source: uploaded Notion HTML export, HTB / Expressway. The write-up uses text ev
 ## Disclaimer
 
 This assessment was conducted in an authorized educational lab environment for cybersecurity learning purposes.
+
+## Room images
+
+![Expressway TCP scan showing SSH on port 22](../assets/evidence/htb-expressway-16.webp)

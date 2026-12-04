@@ -159,3 +159,7 @@ PORT      STATE SERVICE       REASON          VERSION
 49672/tcp open  msrpc
 49675/tcp open  msrpc
 ```
+
+## Room images
+
+![Jump Windows lab desktop](../assets/evidence/tryhackme-jump-windows-71.webp)

@@ -121,3 +121,7 @@ PORT   STATE SERVICE REASON         VERSION
 80/tcp open  http    syn-ack ttl 62 Apache httpd 2.4.41 ((Ubuntu))
 |  Supported Methods: GET HEAD POST OPTIONS
 ```
+
+## Room images
+
+![Lookup room artwork](../assets/evidence/tryhackme-lookup-1.webp)

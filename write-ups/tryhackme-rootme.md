@@ -126,3 +126,9 @@ PORT   STATE SERVICE REASON         VERSION
 80/tcp open  http    syn-ack ttl 62 Apache httpd 2.4.41 ((Ubuntu))
 |_  Supported Methods: GET HEAD POST OPTIONS
 ```
+
+## Room images
+
+![RootMe terminal artwork](../assets/evidence/tryhackme-rootme-4.webp)
+
+![RootMe lab upload form confirming a successful upload](../assets/evidence/tryhackme-rootme-43.webp)

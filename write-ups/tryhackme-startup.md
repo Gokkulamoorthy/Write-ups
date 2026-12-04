@@ -159,3 +159,7 @@ PORT   STATE SERVICE REASON         VERSION
 ```text
 uid=33(www-data) gid=33(www-data) groups=33(www-data)
 ```
+
+## Room images
+
+![Startup chilli pepper artwork](../assets/evidence/tryhackme-startup-2.webp)

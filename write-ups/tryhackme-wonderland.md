@@ -125,3 +125,7 @@ PORT   STATE SERVICE REASON         VERSION
 80/tcp open  http
 |_  Supported Methods: GET HEAD POST OPTIONS
 ```
+
+## Room images
+
+![Wonderland room artwork](../assets/evidence/tryhackme-wonderland-9.webp)
