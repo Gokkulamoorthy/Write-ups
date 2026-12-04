@@ -18,8 +18,9 @@ Review webmail application exposure and host privileges.
 
 ## 3. Tools Used
 
-- **rustscan** — Discover exposed ports
-- **gobuster** — Review web directory discovery
+- **RustScan and Nmap** — Identify ports, service versions, and advertised SMTP and HTTP capabilities.
+- **Gobuster** — Discover the Roundcube webmail route.
+- **SMTP verification and local permission review** — Check account disclosure and review the web service account’s administrative permissions.
 
 ## 4. Reconnaissance
 
@@ -48,55 +49,47 @@ PORT         SERVICE              VERSION
 
 ## 5. Enumeration
 
-| Port | Service | Version |
+| Port | Service | Observed version or evidence |
 | --- | --- | --- |
-| 22/tcp | ssh | OpenSSH 8.9p1 |
-| 25/tcp | smtp | Version not shown |
-| 80/tcp | http | Apache httpd 2.4.52 |
+| 22/tcp | SSH | OpenSSH 8.9p1 Ubuntu 3ubuntu0.13 |
+| 25/tcp | SMTP | Postfix; advertised STARTTLS and VRFY |
+| 80/tcp | HTTP | Apache httpd 2.4.52 on Ubuntu; Home page title |
 
-
-- SSH mapped an administrative access surface. Its presence alone did not establish a weakness.
-- HTTP provided an application surface for further review. Where HTTP appears on multiple ports, the notes may describe different endpoints.
-
-### Exported scan observations
-
-- The exported HTTP scan records [GET, HEAD, OPTIONS, POST]. These are observed method advertisements for the scanned endpoints.
+Directory discovery returned HTTP 301 for `/roundcube/`. Requests for `.htaccess`, `.htpasswd`, and `server-status` returned 403. The mail server also confirmed two account names during the authorized assessment. This established an account-disclosure finding without demonstrating access to either account.
 
 ## 6. Vulnerability Identification
 
-### Assessment and reasoning
-
-The notes reference CVE-2025-49113 and later review host privileges. The webmail trust boundary and local account privileges are assessed separately.
-
-The notes reference CVE-2025-49113 in Roundcube. Treat exposed webmail as a sensitive authentication and session boundary.
+The lab transcript identifies CVE-2025-49113, an authenticated Roundcube remote code execution issue involving unsafe PHP object deserialization. The observed application outcome was execution under the web service account. A separate local finding involved passwordless administrative permissions assigned to that account.
 
 ## 7. Exploitation / Initial Access
 
-Public evidence focuses on the underlying control and potential impact.
+The notes record authentication to the webmail application and subsequent execution as `www-data` (UID 33). This confirmed that the application weakness crossed from an authenticated webmail session into the underlying service identity.
 
 ## 8. Post-Exploitation
 
-Post-access evidence is retained in the source notes.
-
-### Identity evidence
-
-- A separate identity result in the export records root (UID 0).
+The transcript shows the web service account inspecting the application directory and finding the user objective in `/usr/user.txt`. The transcript confirms that the objective was read. Its value is redacted.
 
 ## 9. Privilege Escalation
 
-Review local privilege exposure where it applies to the finding described above.
+The service account had passwordless administrative authorization for a package-management utility with capabilities beyond ordinary package operations. The lab transcript confirms that this configuration crossed the local privilege boundary, with the final identity reported as `uid=0(root)`.
 
 ## 10. Pivoting and Internal Network Enumeration
 
-The public write-up contains no internal targets or pivoting procedure.
+The supplied transcript records activity on the original lab host. It does not document a pivot to another system.
 
 ## 11. Flag Summary
 
-The transcript records UID 0 and references a user objective. The extract does not reproduce any flag value.
+| Objective | Evidence | Status |
+| --- | --- | --- |
+| User flag | `/usr/user.txt` | Retrieved in the lab; value redacted |
+| Root access | Local identity output reported UID 0 | Confirmed |
+| Root flag | No root flag read appears in the supplied transcript | Not confirmed |
 
 ## 12. Vulnerability Remediation
 
-Apply the vendor’s Roundcube update and review webmail logs and host permissions.
+- Upgrade Roundcube to a supported patched release. The vendor published fixes in 1.6.11 and 1.5.10.
+- Remove passwordless package-management privileges from the web service account and verify its remaining administrative permissions.
+- Restrict SMTP account-verification responses and review mail logs for bulk verification attempts.
 
 ## 13. Challenges and Troubleshooting
 
@@ -108,9 +101,8 @@ Roundcube webmail should be assessed using evidence that ties the observed confi
 
 ## 15. References
 
-Source: Hack Smarter room notes in the original Notion CTF archive.
-
-Source: uploaded Notion HTML export, Hack Smarter / Aftermath. The write-up uses text evidence from that room and omits unreviewed figures.
+- [Roundcube security update for versions 1.6.11 and 1.5.10](https://roundcube.net/news/2025/06/01/security-updates-1.6.11-and-1.5.10)
+- Source: D4rkMaN’s Aftermath transcript and the uploaded Hack Smarter room export.
 
 ## Disclaimer
 
