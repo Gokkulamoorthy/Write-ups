@@ -22,38 +22,35 @@ Review the behavior and permissions of the exposed service.
 
 ## 3. Tools Used
 
-Tools are not independently identified in this text extract.
+Netcat (`nc`) was used for the recorded TCP connection. The scan output was preserved without its command line.
 
 ## 4. Reconnaissance
 
-### Enumeration
-
-The scan identified SSH and a possible alternate HTTP endpoint. The notes then considered the behavior of a Python service instead of treating the scanner's service guess as definitive.
-
-**Objective** Identify the services observed in the lab scan.
-
-**Output** Normalized excerpt from the room notes.
-
-
-
+### Service scan result
+The export starts at the output header. The scanner invocation and its options were not recorded.
+```text
+PORT     STATE SERVICE  REASON         VERSION
+22/tcp   open  ssh      syn-ack ttl 62 OpenSSH 8.2p1 Ubuntu 4ubuntu0.13 (Ubuntu Linux; protocol 2.0)
+8000/tcp open  http-alt syn-ack ttl 62 SimpleHTTP/0.6 Python/3.11.2
+|_http-server-header: SimpleHTTP/0.6 Python/3.11.2
+|_  Supported Methods: GET HEAD POST OPTIONS
 ```
-PORT         SERVICE              VERSION
-22/tcp       ssh                  OpenSSH 8.2p1
-8000/tcp     http-alt             
+### Command recorded in the lab
+```bash
+nc 10.145.167.5 8000 -v
 ```
-
-**Observation** 2 distinct open port/protocol entries were recorded.
-
-**Analysis** Review the behavior and permissions of the exposed service. The result is a record of service exposure.
-
-**Next step** Use the service observations to scope the configuration review below.
+### Result
+```text
+pyrat.thm [10.145.167.5] 8000 (?) open
+```
+This confirmed that the client could open a TCP connection. The scan also recorded the response `name 'GET' is not defined` to an HTTP probe. That response was the reason to investigate the application behind the port label.
 
 ## 5. Enumeration
 
 | Port | Service | Version |
 | --- | --- | --- |
 | 22/tcp | ssh | OpenSSH 8.2p1 |
-| 8000/tcp | http-alt | Version not shown |
+| 8000/tcp | http-alt | SimpleHTTP/0.6 Python/3.11.2 |
 
 
 - SSH mapped an administrative access surface. Its presence alone did not establish a weakness.
@@ -73,15 +70,20 @@ The notes discuss a Python service. Its security depends on authenticating opera
 
 ## 7. Exploitation / Initial Access
 
-Public evidence focuses on the underlying control and potential impact.
+The later transcript shows an interactive session under the web service account. The public record retains the resulting identity and permission evidence.
 
 ## 8. Post-Exploitation
 
-Post-access evidence is retained in the source notes.
+### Recorded session output
+```text
+bash: /root/.bashrc: Permission denied
+www-data@ip-10-145-167-5:~$
+```
+The prompt identifies the session as `www-data`. The shell reported a permission error when reading the root account’s startup file.
 
 ## 9. Privilege Escalation
 
-Review local privilege exposure where it applies to the finding described above.
+The supplied transcript ends at the `www-data` prompt. It contains no subsequent identity check showing elevated privileges.
 
 ## 10. Pivoting and Internal Network Enumeration
 
