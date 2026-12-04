@@ -70,6 +70,10 @@ PORT   STATE SERVICE VERSION
 
 Comparing both listings mattered because it showed that the write permissions on the FTP side could affect what the web server served.
 
+![Gobuster results for the Startup lab showing a 301 response for the files directory, 200 for index.html and 403 for server-status.](../assets/evidence/startup-directory-enumeration.png)
+
+The directory scan showed a redirect for the files directory. That result explained why the HTTP listing was worth comparing with the FTP listing.
+
 ## 6. Vulnerability Identification
 
 | Finding | Root cause | Observed impact |
