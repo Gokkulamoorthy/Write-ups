@@ -152,3 +152,20 @@ PORT      STATE SERVICE         REASON         VERSION
 13403/tcp open  unknown         syn-ack ttl 62
 13404/tcp open  unknown         syn-ack ttl 62
 ```
+
+## Notion scan evidence
+
+Service observations in source order.
+
+```text
+22/tcp    open  ssh
+80/tcp    open  http
+8000/tcp  open  http-alt
+8080/tcp  open  http
+9001/tcp  open  tor-orport?
+13400/tcp open  hadoop-datanode
+13401/tcp open  http
+13402/tcp open  http
+13403/tcp open  unknown
+13404/tcp open  unknown
+```

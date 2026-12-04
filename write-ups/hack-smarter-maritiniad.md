@@ -181,3 +181,40 @@ PORT      STATE SERVICE       REASON          VERSION
 49709/tcp open  msrpc
 49926/tcp open  msrpc
 ```
+
+## Notion scan evidence
+
+Recorded scan command; punctuation follows the notes.
+
+```text
+rustscan -a <IP> — -A
+rustscan -a 10.0.31.33 -- -A
+```
+
+Service observations in source order.
+
+```text
+53/tcp    open  domain
+88/tcp    open  kerberos-sec
+135/tcp   open  msrpc
+139/tcp   open  netbios-ssn
+389/tcp   open  ldap
+445/tcp   open  microsoft-ds?
+464/tcp   open  kpasswd5?
+593/tcp   open  ncacn_http
+636/tcp   open  tcpwrapped
+3268/tcp  open  ldap
+3269/tcp  open  tcpwrapped
+3389/tcp  open  ms-wbt-server
+5985/tcp  open  http
+9389/tcp  open  mc-nmf
+49664/tcp open  msrpc
+49666/tcp open  msrpc
+49670/tcp open  msrpc
+49672/tcp open  msrpc
+49677/tcp open  msrpc
+49678/tcp open  ncacn_http
+49697/tcp open  msrpc
+49709/tcp open  msrpc
+49926/tcp open  msrpc
+```

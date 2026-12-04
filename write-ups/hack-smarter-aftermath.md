@@ -127,3 +127,19 @@ PORT   STATE SERVICE REASON         VERSION
 ```text
 uid=0(root) gid=0(root) groups=0(root)
 ```
+
+## Notion scan evidence
+
+Recorded scan command; punctuation follows the notes.
+
+```text
+rustscan -a 10.0.18.160 -- -A
+```
+
+Service observations in source order.
+
+```text
+22/tcp open  ssh
+25/tcp open  smtp
+80/tcp open  http
+```

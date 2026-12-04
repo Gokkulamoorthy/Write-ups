@@ -130,3 +130,19 @@ PORT   STATE SERVICE REASON         VERSION
 ## Room images
 
 ![Team room artwork](../assets/evidence/tryhackme-team-3.webp)
+
+## Notion scan evidence
+
+Recorded scan command; punctuation follows the notes.
+
+```text
+rustscan -a <IP> — -A
+```
+
+Service observations in source order.
+
+```text
+21/tcp open  ftp
+22/tcp open  ssh
+80/tcp open  http
+```

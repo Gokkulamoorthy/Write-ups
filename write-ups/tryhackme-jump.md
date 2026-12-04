@@ -123,3 +123,18 @@ PORT   STATE SERVICE REASON         VERSION
 | ftp-anon: Anonymous FTP login allowed (FTP code 230)
 22/tcp open  ssh     syn-ack ttl 62 OpenSSH 9.6p1 Ubuntu 3ubuntu13.16 (Ubuntu Linux; protocol 2.0)
 ```
+
+## Notion scan evidence
+
+Recorded scan command; punctuation follows the notes.
+
+```text
+rustscan -a 10.145.186.179 -- -A
+```
+
+Service observations in source order.
+
+```text
+21/tcp open  ftp
+22/tcp open  ssh
+```

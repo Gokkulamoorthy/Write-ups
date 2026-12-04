@@ -127,3 +127,12 @@ PORT   STATE SERVICE REASON  VERSION
 ![Pickle Rick room artwork](../assets/evidence/tryhackme-pickle-rick-5.webp)
 
 ![Pickle Rick room banner](../assets/evidence/tryhackme-pickle-rick-46.webp)
+
+## Notion scan evidence
+
+Service observations in source order.
+
+```text
+22/tcp open  ssh
+80/tcp open  http
+```

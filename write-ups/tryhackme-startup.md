@@ -163,3 +163,19 @@ uid=33(www-data) gid=33(www-data) groups=33(www-data)
 ## Room images
 
 ![Startup chilli pepper artwork](../assets/evidence/tryhackme-startup-2.webp)
+
+## Notion scan evidence
+
+Recorded scan command; punctuation follows the notes.
+
+```text
+rustscan -a <IP> -- -A
+```
+
+Service observations in source order.
+
+```text
+21/tcp open  ftp
+22/tcp open  ssh
+80/tcp open  http
+```

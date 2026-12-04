@@ -146,3 +146,20 @@ PORT     STATE SERVICE       REASON          VERSION
 ![Touch assessment summary showing configuration and hardening findings](../assets/evidence/htb-touch-32.webp)
 
 ![Touch Windows directory permissions output](../assets/evidence/htb-touch-38.webp)
+
+## Notion scan evidence
+
+Recorded scan command; punctuation follows the notes.
+
+```text
+rustscan -a 10.129.3.207 -- -A
+```
+
+Service observations in source order.
+
+```text
+135/tcp  open  msrpc
+3389/tcp open  ms-wbt-server
+5985/tcp open  http
+8443/tcp open  http
+```

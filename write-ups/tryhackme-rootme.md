@@ -132,3 +132,18 @@ PORT   STATE SERVICE REASON         VERSION
 ![RootMe terminal artwork](../assets/evidence/tryhackme-rootme-4.webp)
 
 ![RootMe lab upload form confirming a successful upload](../assets/evidence/tryhackme-rootme-43.webp)
+
+## Notion scan evidence
+
+Recorded scan command; punctuation follows the notes.
+
+```text
+rustscan -a 10.48.181.103 -- -A
+```
+
+Service observations in source order.
+
+```text
+22/tcp open  ssh
+80/tcp open  http
+```

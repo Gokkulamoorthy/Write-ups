@@ -190,3 +190,34 @@ PORT      STATE SERVICE       REASON          VERSION
 54306/tcp open  msrpc
 61378/tcp open  msrpc
 ```
+
+## Notion scan evidence
+
+Service observations in source order.
+
+```text
+53/tcp    open  domain
+80/tcp    open  http
+88/tcp    open  kerberos-sec
+135/tcp   open  msrpc
+139/tcp   open  netbios-ssn
+389/tcp   open  ldap
+445/tcp   open  microsoft-ds?
+464/tcp   open  kpasswd5?
+593/tcp   open  ncacn_http
+636/tcp   open  ssl/ldap
+3268/tcp  open  ldap
+3269/tcp  open  ssl/ldap
+3389/tcp  open  ms-wbt-server
+5985/tcp  open  http
+9389/tcp  open  mc-nmf
+49664/tcp open  msrpc
+49667/tcp open  msrpc
+49668/tcp open  msrpc
+54262/tcp open  ncacn_http
+54264/tcp open  msrpc
+54276/tcp open  msrpc
+54290/tcp open  msrpc
+54306/tcp open  msrpc
+61378/tcp open  msrpc
+```

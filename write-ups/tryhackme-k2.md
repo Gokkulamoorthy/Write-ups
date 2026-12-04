@@ -196,3 +196,37 @@ PORT      STATE SERVICE       REASON          VERSION
 ## Room images
 
 ![K2 ticket form confirming a submission](../assets/evidence/tryhackme-k2-53.webp)
+
+## Notion scan evidence
+
+Recorded scan command; punctuation follows the notes.
+
+```text
+rustscan -a 10.146.162.32 -- -A
+```
+
+Service observations in source order.
+
+```text
+22/tcp open  ssh
+80/tcp open  http
+53/tcp    open  domain
+88/tcp    open  kerberos-sec
+135/tcp   open  msrpc
+139/tcp   open  netbios-ssn
+389/tcp   open  ldap
+445/tcp   open  microsoft-ds?
+464/tcp   open  kpasswd5?
+593/tcp   open  ncacn_http
+636/tcp   open  tcpwrapped
+3268/tcp  open  ldap
+3269/tcp  open  tcpwrapped
+3389/tcp  open  ms-wbt-server
+9389/tcp  open  mc-nmf
+49668/tcp open  msrpc
+49670/tcp open  ncacn_http
+49671/tcp open  msrpc
+49674/tcp open  msrpc
+49678/tcp open  msrpc
+49711/tcp open  msrpc
+```

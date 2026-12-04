@@ -167,3 +167,31 @@ PORT      STATE SERVICE       REASON          VERSION
 ## Room images
 
 ![Jump Windows lab desktop](../assets/evidence/tryhackme-jump-windows-71.webp)
+
+## Notion scan evidence
+
+Recorded scan command; punctuation follows the notes.
+
+```text
+rustscan -a 10.144.162.109 -- -A
+```
+
+Service observations in source order.
+
+```text
+135/tcp   open  msrpc
+139/tcp   open  netbios-ssn?
+445/tcp   open  microsoft-ds?
+3389/tcp  open  ms-wbt-server
+5985/tcp  open  http
+7680/tcp  open  pando-pub?
+47001/tcp open  http
+49664/tcp open  msrpc
+49665/tcp open  msrpc
+49666/tcp open  msrpc
+49667/tcp open  msrpc
+49668/tcp open  msrpc
+49670/tcp open  msrpc
+49672/tcp open  msrpc
+49675/tcp open  msrpc
+```

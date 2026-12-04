@@ -126,3 +126,18 @@ PORT   STATE SERVICE REASON         VERSION
 ![Lo-Fi headphones artwork](../assets/evidence/tryhackme-lo-fi-7.webp)
 
 ![Lo-Fi music application landing page](../assets/evidence/tryhackme-lo-fi-49.webp)
+
+## Notion scan evidence
+
+Recorded scan command; punctuation follows the notes.
+
+```text
+rustscan -a <IP> — -A
+```
+
+Service observations in source order.
+
+```text
+22/tcp open  ssh
+80/tcp open  http
+```

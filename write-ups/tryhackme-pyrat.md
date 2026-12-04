@@ -125,3 +125,12 @@ PORT     STATE SERVICE  REASON         VERSION
 8000/tcp open  http-alt
 |_  Supported Methods: GET HEAD POST OPTIONS
 ```
+
+## Notion scan evidence
+
+Service observations in source order.
+
+```text
+22/tcp   open  ssh
+8000/tcp open  http-alt
+```

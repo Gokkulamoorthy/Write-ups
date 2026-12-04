@@ -85,3 +85,11 @@ This assessment was conducted in an authorized educational lab environment for c
 ## Room images
 
 ![Expressway TCP scan showing SSH on port 22](../assets/evidence/htb-expressway-16.webp)
+
+## Notion scan evidence
+
+Service observations in source order.
+
+```text
+Port 500 open isakmp - Internet Key Exchange (IKE) protocol in IPsec VPNs
+```

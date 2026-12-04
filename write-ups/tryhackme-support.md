@@ -125,3 +125,18 @@ PORT   STATE SERVICE REASON         VERSION
 80/tcp open  http    syn-ack ttl 62 Apache httpd 2.4.58 ((Ubuntu))
 |_  Supported Methods: GET HEAD POST OPTIONS
 ```
+
+## Notion scan evidence
+
+Recorded scan command; punctuation follows the notes.
+
+```text
+rustscan -a 10.49.155.55 -- -A
+```
+
+Service observations in source order.
+
+```text
+22/tcp open  ssh
+80/tcp open  http
+```

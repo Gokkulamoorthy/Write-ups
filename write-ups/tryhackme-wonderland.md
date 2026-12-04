@@ -129,3 +129,18 @@ PORT   STATE SERVICE REASON         VERSION
 ## Room images
 
 ![Wonderland room artwork](../assets/evidence/tryhackme-wonderland-9.webp)
+
+## Notion scan evidence
+
+Recorded scan command; punctuation follows the notes.
+
+```text
+rustscan -a <IP> — -A
+```
+
+Service observations in source order.
+
+```text
+22/tcp open  ssh
+80/tcp open  http
+```

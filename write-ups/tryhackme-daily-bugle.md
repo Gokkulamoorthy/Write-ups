@@ -136,3 +136,19 @@ uid=0(root) gid=0(root) groups=0(root)
 ## Room images
 
 ![Daily Bugle room artwork](../assets/evidence/tryhackme-daily-bugle-6.webp)
+
+## Notion scan evidence
+
+Recorded scan command; punctuation follows the notes.
+
+```text
+rustscan -a <IP> — -A
+```
+
+Service observations in source order.
+
+```text
+22/tcp   open  ssh
+80/tcp   open  http
+3306/tcp open  mysql
+```

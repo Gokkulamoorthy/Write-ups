@@ -85,3 +85,19 @@ Source: uploaded Notion HTML export, HTB / Cap. The write-up uses text evidence 
 ## Disclaimer
 
 This assessment was conducted in an authorized educational lab environment for cybersecurity learning purposes.
+
+## Notion scan evidence
+
+Command transcribed from the room screenshot.
+
+```text
+nmap -Pn 10.10.10.245
+```
+
+Service observations in source order.
+
+```text
+21/tcp open ftp
+22/tcp open ssh
+80/tcp open http
+```

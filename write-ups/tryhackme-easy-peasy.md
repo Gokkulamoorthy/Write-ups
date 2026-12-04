@@ -133,3 +133,19 @@ PORT      STATE SERVICE REASON         VERSION
 ## Room images
 
 ![Easy Peasy room artwork](../assets/evidence/tryhackme-easy-peasy-10.webp)
+
+## Notion scan evidence
+
+Recorded scan command; punctuation follows the notes.
+
+```text
+rustscan -a 10.48.154.153 -- -A
+```
+
+Service observations in source order.
+
+```text
+80/tcp    open  http
+6498/tcp  open  ssh
+65524/tcp open  http
+```
