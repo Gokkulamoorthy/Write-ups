@@ -1,0 +1,100 @@
+# Touch — Write-up
+
+By D4rkMaN · HTB
+
+## 1. Lab Overview
+
+| Parameter | Details |
+| --- | --- |
+| Platform | HTB |
+| Room | Touch |
+| Category | Web application |
+| Target | Authorized lab environment |
+| Difficulty and date | Not established in this extract |
+
+## 2. Objective
+
+Review how the web service exposes application functionality.
+
+## 3. Tools Used
+
+Tools named in the notes: RustScan.
+
+## 4. Reconnaissance
+
+**Objective** Identify the services observed in the lab scan.
+
+**Output** Normalized excerpt from the room notes.
+
+
+
+```
+PORT         SERVICE              VERSION
+135/tcp      msrpc                
+3389/tcp     ms-wbt-server        
+5985/tcp     http                 Microsoft HTTPAPI httpd 2.0
+8443/tcp     http                 Microsoft HTTPAPI httpd 2.0
+```
+
+**Observation** 4 distinct open port/protocol entries were recorded.
+
+**Analysis** Review how the web service exposes application functionality. The result is a record of service exposure.
+
+**Next step** Use the service observations to scope the configuration review below.
+
+## 5. Enumeration
+
+| Port | Service | Version |
+| --- | --- | --- |
+| 135/tcp | msrpc | Version not shown |
+| 3389/tcp | ms-wbt-server | Version not shown |
+| 5985/tcp | http | Microsoft HTTPAPI httpd 2.0 |
+| 8443/tcp | http | Microsoft HTTPAPI httpd 2.0 |
+
+
+- RPC was reachable. The scan output alone does not establish interface permissions.
+- HTTP provided an application surface for further review. Where HTTP appears on multiple ports, the notes may describe different endpoints.
+
+## 6. Vulnerability Identification
+
+HTTP discovery establishes the application surface. The public evidence does not establish a specific root cause.
+
+## 7. Exploitation / Initial Access
+
+Public evidence focuses on the underlying control and potential impact.
+
+## 8. Post-Exploitation
+
+Post-access evidence is retained in the source notes.
+
+## 9. Privilege Escalation
+
+Review local privilege exposure where it applies to the finding described above.
+
+## 10. Pivoting and Internal Network Enumeration
+
+The public write-up contains no internal targets or pivoting procedure.
+
+## 11. Flag Summary
+
+Flag values are redacted.
+
+## 12. Vulnerability Remediation
+
+Review HTTP routes and access controls. Confirm that sensitive functions require the intended privileges.
+
+## 13. Challenges and Troubleshooting
+
+Check observed configuration and installed versions before drawing conclusions from service banners or advisory references.
+
+## 14. Key Takeaways
+
+An exposed HTTP service identifies an assessment surface. Application behavior and authorization determine the impact.
+
+## 15. References
+
+Source: HTB room notes in the original Notion CTF archive.
+
+## Disclaimer
+
+This assessment was conducted in an authorized educational lab environment for cybersecurity learning purposes.

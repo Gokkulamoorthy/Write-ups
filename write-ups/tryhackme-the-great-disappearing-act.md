@@ -1,0 +1,113 @@
+# The Great Disappearing Act — Write-up
+
+By D4rkMaN · TryHackMe
+
+## 1. Lab Overview
+
+| Parameter | Details |
+| --- | --- |
+| Platform | TryHackMe |
+| Room | The Great Disappearing Act |
+| Category | Linux application and host controls |
+| Target | Authorized lab environment |
+| Difficulty and date | Not established in this extract |
+
+## 2. Objective
+
+Review the relationship between the exposed application and host privileges.
+
+## 3. Tools Used
+
+No diagnostic tool is identified in this public summary.
+
+## 4. Reconnaissance
+
+**Objective** Identify the services observed in the lab scan.
+
+**Output** Normalized excerpt from the room notes.
+
+
+
+```
+PORT         SERVICE              VERSION
+22/tcp       ssh                  OpenSSH 9.6p1
+80/tcp       http                 nginx 1.24.0
+8000/tcp     http-alt             
+8080/tcp     http                 SimpleHTTPServer 0.6
+9001/tcp     tor-orport?          
+13400/tcp    hadoop-datanode      
+13401/tcp    http                 
+13402/tcp    http                 nginx 1.24.0
+13403/tcp    unknown              
+13404/tcp    unknown              
+```
+
+**Observation** 10 distinct open port/protocol entries were recorded.
+
+**Analysis** Review the relationship between the exposed application and host privileges. The result is a record of service exposure.
+
+**Next step** Use the service observations to scope the configuration review below.
+
+## 5. Enumeration
+
+| Port | Service | Version |
+| --- | --- | --- |
+| 22/tcp | ssh | OpenSSH 9.6p1 |
+| 80/tcp | http | nginx 1.24.0 |
+| 8000/tcp | http-alt | Version not shown |
+| 8080/tcp | http | SimpleHTTPServer 0.6 |
+| 9001/tcp | tor-orport? | Version not shown |
+| 13400/tcp | hadoop-datanode | Version not shown |
+| 13401/tcp | http | Version not shown |
+| 13402/tcp | http | nginx 1.24.0 |
+| 13403/tcp | unknown | Version not shown |
+| 13404/tcp | unknown | Version not shown |
+
+
+- SSH mapped an administrative access surface. Its presence alone did not establish a weakness.
+- HTTP provided an application surface for further review. Where HTTP appears on multiple ports, the notes may describe different endpoints.
+- The scan identified a possible alternate HTTP endpoint.
+
+## 6. Vulnerability Identification
+
+The notes cover HTTP, SSH and sudo. The public evidence here supports a review of the application-to-host boundary.
+
+## 7. Exploitation / Initial Access
+
+Public evidence focuses on the underlying control and potential impact.
+
+## 8. Post-Exploitation
+
+Post-access evidence is retained in the source notes.
+
+## 9. Privilege Escalation
+
+Review local privilege exposure where it applies to the finding described above.
+
+## 10. Pivoting and Internal Network Enumeration
+
+The public write-up contains no internal targets or pivoting procedure.
+
+## 11. Flag Summary
+
+Flag values are redacted.
+
+## 12. Vulnerability Remediation
+
+Restrict administrative access and periodically audit the rights assigned to application identities.
+
+## 13. Challenges and Troubleshooting
+
+Check observed configuration and installed versions before drawing conclusions from service banners or advisory references.
+
+## 14. Key Takeaways
+
+Linux application and host controls should be assessed using evidence that ties the observed configuration to its security impact.
+
+## 15. References
+
+Source: TryHackMe room notes in the original Notion CTF archive.
+
+## Disclaimer
+
+This assessment was conducted in an authorized educational lab environment for cybersecurity learning purposes.

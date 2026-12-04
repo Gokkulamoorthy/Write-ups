@@ -1,0 +1,98 @@
+# Easy Peasy — Write-up
+
+By D4rkMaN · TryHackMe
+
+## 1. Lab Overview
+
+| Parameter | Details |
+| --- | --- |
+| Platform | TryHackMe |
+| Room | Easy Peasy |
+| Category | Web exposure and scheduled jobs |
+| Target | Authorized lab environment |
+| Difficulty and date | Not established in this extract |
+
+## 2. Objective
+
+Review the web service and integrity of scheduled execution.
+
+## 3. Tools Used
+
+Tools named in the notes: RustScan, Nmap.
+
+## 4. Reconnaissance
+
+**Objective** Identify the services observed in the lab scan.
+
+**Output** Normalized excerpt from the room notes.
+
+
+
+```
+PORT         SERVICE              VERSION
+80/tcp       http                 nginx 1.16.1
+6498/tcp     ssh                  OpenSSH 7.6p1
+65524/tcp    http                 Apache httpd 2.4.43
+```
+
+**Observation** 3 distinct open port/protocol entries were recorded.
+
+**Analysis** Review the web service and integrity of scheduled execution. The result is a record of service exposure.
+
+**Next step** Use the service observations to scope the configuration review below.
+
+## 5. Enumeration
+
+| Port | Service | Version |
+| --- | --- | --- |
+| 80/tcp | http | nginx 1.16.1 |
+| 6498/tcp | ssh | OpenSSH 7.6p1 |
+| 65524/tcp | http | Apache httpd 2.4.43 |
+
+
+- HTTP provided an application surface for further review. Where HTTP appears on multiple ports, the notes may describe different endpoints.
+- SSH mapped an administrative access surface. Its presence alone did not establish a weakness.
+
+## 6. Vulnerability Identification
+
+Privileged scheduled execution becomes unsafe when a lower-privileged identity can change a job or dependency.
+
+## 7. Exploitation / Initial Access
+
+Public evidence focuses on the underlying control and potential impact.
+
+## 8. Post-Exploitation
+
+Post-access evidence is retained in the source notes.
+
+## 9. Privilege Escalation
+
+Review local privilege exposure where it applies to the finding described above.
+
+## 10. Pivoting and Internal Network Enumeration
+
+The public write-up contains no internal targets or pivoting procedure.
+
+## 11. Flag Summary
+
+Flag values are redacted.
+
+## 12. Vulnerability Remediation
+
+Restrict job permissions, review parent directory ownership and monitor changes to scheduling configuration.
+
+## 13. Challenges and Troubleshooting
+
+Check observed configuration and installed versions before drawing conclusions from service banners or advisory references.
+
+## 14. Key Takeaways
+
+Web exposure and scheduled jobs should be assessed using evidence that ties the observed configuration to its security impact.
+
+## 15. References
+
+Source: TryHackMe room notes in the original Notion CTF archive.
+
+## Disclaimer
+
+This assessment was conducted in an authorized educational lab environment for cybersecurity learning purposes.
