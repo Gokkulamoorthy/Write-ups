@@ -55,6 +55,10 @@ PORT         SERVICE              VERSION
 - SSH mapped an administrative access surface. Its presence alone did not establish a weakness.
 - The scan identified a possible alternate HTTP endpoint.
 
+### Exported scan observations
+
+- The exported HTTP scan records [GET, HEAD, OPTIONS, POST]. These are observed method advertisements for the scanned endpoints.
+
 ## 6. Vulnerability Identification
 
 ### Assessment and reasoning
@@ -98,6 +102,8 @@ Python service and access controls should be assessed using evidence that ties t
 ## 15. References
 
 Source: TryHackMe room notes in the original Notion CTF archive.
+
+Source: uploaded Notion HTML export, TryHackMe / Pyrat. The write-up uses text evidence from that room.
 
 ## Disclaimer
 

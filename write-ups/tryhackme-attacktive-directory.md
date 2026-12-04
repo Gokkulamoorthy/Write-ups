@@ -107,6 +107,10 @@ PORT         SERVICE              VERSION
 - LDAP identified a directory service and prompted an identity and access-control review.
 - The scan suggested SMB. The question mark indicates that service identification was tentative.
 
+### Exported scan observations
+
+- The exported HTTP scan records [GET, HEAD, OPTIONS, POST, TRACE]. These are observed method advertisements for the scanned endpoints.
+
 ## 6. Vulnerability Identification
 
 ### Assessment and reasoning
@@ -150,6 +154,8 @@ Active Directory authentication should be assessed using evidence that ties the 
 ## 15. References
 
 Source: TryHackMe room notes in the original Notion CTF archive.
+
+Source: uploaded Notion HTML export, TryHackMe / Attacktive Directory. The write-up uses text evidence from that room.
 
 ## Disclaimer
 

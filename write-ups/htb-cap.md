@@ -76,6 +76,8 @@ Network diagnostics should be assessed using evidence that ties the observed con
 
 Source: HTB room notes in the original Notion CTF archive.
 
+Source: uploaded Notion HTML export, HTB / Cap. The write-up uses text evidence from that room and omits unreviewed figures.
+
 ## Disclaimer
 
 This assessment was conducted in an authorized educational lab environment for cybersecurity learning purposes.

@@ -59,6 +59,10 @@ PORT         SERVICE              VERSION
 - HTTP provided an application surface for further review. Where HTTP appears on multiple ports, the notes may describe different endpoints.
 - SSH mapped an administrative access surface. Its presence alone did not establish a weakness.
 
+### Exported scan observations
+
+- The exported HTTP scan records [GET, HEAD] and [GET, HEAD, OPTIONS, POST]. These are observed method advertisements for the scanned endpoints.
+
 ## 6. Vulnerability Identification
 
 ### Assessment and reasoning
@@ -102,6 +106,8 @@ Web exposure and scheduled jobs should be assessed using evidence that ties the 
 ## 15. References
 
 Source: TryHackMe room notes in the original Notion CTF archive.
+
+Source: uploaded Notion HTML export, TryHackMe / Easy Peasy. The write-up uses text evidence from that room and omits unreviewed figures.
 
 ## Disclaimer
 

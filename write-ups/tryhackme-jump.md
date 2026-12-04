@@ -55,6 +55,10 @@ PORT         SERVICE              VERSION
 - File-transfer access and permissions were relevant to the room’s exposed storage.
 - SSH mapped an administrative access surface. Its presence alone did not establish a weakness.
 
+### Exported scan observations
+
+- The exported FTP scan reports that anonymous login was accepted.
+
 ## 6. Vulnerability Identification
 
 ### Assessment and reasoning
@@ -98,6 +102,8 @@ Linux host and kernel maintenance should be assessed using evidence that ties th
 ## 15. References
 
 Source: TryHackMe room notes in the original Notion CTF archive.
+
+Source: uploaded Notion HTML export, TryHackMe / Jump. The write-up uses text evidence from that room.
 
 ## Disclaimer
 

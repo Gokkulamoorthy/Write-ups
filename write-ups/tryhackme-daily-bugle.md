@@ -59,6 +59,10 @@ PORT         SERVICE              VERSION
 - SSH mapped an administrative access surface. Its presence alone did not establish a weakness.
 - HTTP provided an application surface for further review. Where HTTP appears on multiple ports, the notes may describe different endpoints.
 
+### Exported scan observations
+
+- The exported HTTP scan records [GET, HEAD, OPTIONS, POST]. These are observed method advertisements for the scanned endpoints.
+
 ## 6. Vulnerability Identification
 
 ### Assessment and reasoning
@@ -74,6 +78,10 @@ Public evidence focuses on the underlying control and potential impact.
 ## 8. Post-Exploitation
 
 Post-access evidence is retained in the source notes.
+
+### Identity evidence
+
+- A separate identity result in the export records root (UID 0).
 
 ## 9. Privilege Escalation
 
@@ -102,6 +110,8 @@ Joomla and database security should be assessed using evidence that ties the obs
 ## 15. References
 
 Source: TryHackMe room notes in the original Notion CTF archive.
+
+Source: uploaded Notion HTML export, TryHackMe / Daily Bugle. The write-up uses text evidence from that room and omits unreviewed figures.
 
 ## Disclaimer
 

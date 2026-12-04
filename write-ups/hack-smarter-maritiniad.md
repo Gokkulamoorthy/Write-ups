@@ -145,6 +145,8 @@ Directory and management services should be assessed using evidence that ties th
 
 Source: Hack Smarter room notes in the original Notion CTF archive.
 
+Source: uploaded Notion HTML export, Hack Smarter / MaritiniAD. The write-up uses text evidence from that room and omits unreviewed figures.
+
 ## Disclaimer
 
 This assessment was conducted in an authorized educational lab environment for cybersecurity learning purposes.

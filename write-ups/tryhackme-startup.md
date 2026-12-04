@@ -74,6 +74,11 @@ Comparing both listings mattered because it showed that the write permissions on
 
 The directory scan showed a redirect for the files directory. That result explained why the HTTP listing was worth comparing with the FTP listing.
 
+### Exported scan observations
+
+- The exported HTTP scan records [GET, HEAD, OPTIONS, POST]. These are observed method advertisements for the scanned endpoints.
+- The exported FTP scan reports that anonymous login was accepted.
+
 ## 6. Vulnerability Identification
 
 | Finding | Root cause | Observed impact |
@@ -91,6 +96,10 @@ The anonymous FTP permissions and matching HTTP files made the shared storage th
 ## 8. Post-Exploitation
 
 The web service identity could read incident diagnostics but was denied direct access to a user’s home directory. A packet capture in the incident area contained cleartext authentication data. The capture and its credentials are omitted from the public write-up.
+
+### Identity evidence
+
+- The exported transcript shows the web service identity www-data (UID 33).
 
 ## 9. Privilege Escalation
 
@@ -127,6 +136,8 @@ Correlate evidence across services, treat packet captures as sensitive, and insp
 [TryHackMe Startup room](https://tryhackme.com/room/startup)
 
 Source: supplied Startup notes, including the scan transcript and recorded lab observations.
+
+Source: uploaded Notion HTML export, TryHackMe / Startup. The write-up uses text evidence from that room and omits unreviewed figures.
 
 ## Disclaimer
 

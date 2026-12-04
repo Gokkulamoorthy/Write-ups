@@ -60,6 +60,10 @@ PORT         SERVICE              VERSION
 - RPC was reachable. The scan output alone does not establish interface permissions.
 - HTTP provided an application surface for further review. Where HTTP appears on multiple ports, the notes may describe different endpoints.
 
+### Exported scan observations
+
+- The exported HTTP scan records [GET, HEAD, OPTIONS, POST]. These are observed method advertisements for the scanned endpoints.
+
 ## 6. Vulnerability Identification
 
 ### Assessment and reasoning
@@ -103,6 +107,8 @@ An exposed HTTP service identifies an assessment surface. Application behavior a
 ## 15. References
 
 Source: HTB room notes in the original Notion CTF archive.
+
+Source: uploaded Notion HTML export, HTB / Touch. The write-up uses text evidence from that room and omits unreviewed figures.
 
 ## Disclaimer
 

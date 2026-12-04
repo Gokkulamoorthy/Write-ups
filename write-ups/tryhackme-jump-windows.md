@@ -99,6 +99,10 @@ Public evidence focuses on the underlying control and potential impact.
 
 Post-access evidence is retained in the source notes.
 
+### Identity evidence
+
+- The exported transcript references the Windows SYSTEM security principal.
+
 ## 9. Privilege Escalation
 
 Review local privilege exposure where it applies to the finding described above.
@@ -126,6 +130,8 @@ Windows network services should be assessed using evidence that ties the observe
 ## 15. References
 
 Source: TryHackMe room notes in the original Notion CTF archive.
+
+Source: uploaded Notion HTML export, TryHackMe / Jump Windows. The write-up uses text evidence from that room and omits unreviewed figures.
 
 ## Disclaimer
 
