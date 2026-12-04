@@ -2,6 +2,10 @@
 
 By D4rkMaN · TryHackMe
 
+## Room walkthrough
+
+The investigation moved from SSH and HTTP discovery into the helpdesk application. The screenshots distinguish an ordinary helpdesk screen, a visible admin-panel entry, and a later administrative-access confirmation. Those are three different observations: seeing a link alone does not prove access. The source records a flag-format value, which is redacted.
+
 ## 1. Lab Overview
 
 | Parameter | Details |

@@ -2,6 +2,10 @@
 
 By D4rkMaN · Hack Smarter
 
+## Room walkthrough
+
+The recorded DNS, Kerberos, LDAP, SMB and HTTP services placed the web server in a directory authentication environment. The notes identify ESC8 in certificate enrollment. The meaningful assessment question was whether the enrollment endpoint protected the identity requesting a certificate. The service inventory and the noted enrollment weakness support a configuration review; the public extract does not confirm a final flag capture.
+
 ## 1. Lab Overview
 
 | Parameter | Details |

@@ -2,6 +2,10 @@
 
 By D4rkMaN · TryHackMe
 
+## Room walkthrough
+
+The scan located HTTP on ports 80 and 65524 and SSH on 6498. Checking each application separately mattered because the two HTTP responses advertised different method sets. The source screenshot shows several possible encodings for a short input; that ranking was a lead, not a verified decoding. The later transcript moves to scheduled jobs and references user and root objectives.
+
 ## 1. Lab Overview
 
 | Parameter | Details |

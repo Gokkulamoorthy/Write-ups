@@ -2,6 +2,10 @@
 
 By D4rkMaN · TryHackMe
 
+## Room walkthrough
+
+The FTP scan explicitly reported that anonymous login was allowed. That was direct evidence about access policy. SSH was also reachable. Later notes considered a kernel advisory, but the CVE reference alone does not establish the host’s patch status. The transcript contains a flag-file reference and flag-format evidence; the value is omitted.
+
 ## 1. Lab Overview
 
 | Parameter | Details |

@@ -2,6 +2,10 @@
 
 By D4rkMaN · TryHackMe
 
+## Room walkthrough
+
+The Windows scan identified RPC, file-sharing and remote-management endpoints. The desktop screenshot establishes an interactive Windows session. A separate directory listing shows a flag file, and the transcript records both SYSTEM identity and flag-format evidence. These observations support different claims: an ordinary desktop session alone would not demonstrate SYSTEM access.
+
 ## 1. Lab Overview
 
 | Parameter | Details |

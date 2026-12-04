@@ -2,6 +2,10 @@
 
 By D4rkMaN · HTB
 
+## Room walkthrough
+
+The service scan showed two HTTP endpoints alongside Windows management services. The device-status response identified the firmware and online state, and the dashboard screenshots recorded both online and offline devices. Those observations explain what the kiosk exposed. The Windows permissions output separately documents which accounts could modify application files. Treat these as distinct findings on the same host.
+
 ## 1. Lab Overview
 
 | Parameter | Details |

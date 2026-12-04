@@ -2,6 +2,10 @@
 
 By D4rkMaN · TryHackMe
 
+## Room walkthrough
+
+The Base Camp and later-stage notes record different service inventories. The ticket screenshot confirms that the application accepted a submission. The JWT and directory-service material belongs to later identity checks; it cannot establish which host accepted the ticket. The notes contain flag-format evidence, but the extract does not tie every objective to a specific stage.
+
 ## 1. Lab Overview
 
 | Parameter | Details |

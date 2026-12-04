@@ -2,6 +2,10 @@
 
 By D4rkMaN · TryHackMe
 
+## Room walkthrough
+
+SSH, DNS and HTTP appeared in the scan. The source screenshots then follow the candidate application workflow. The administrative view displays candidate records and approval and rejection controls, making unauthorized access to that view significant for both confidentiality and integrity. The screenshots support an application-access finding; service banners alone could not establish it.
+
 ## 1. Lab Overview
 
 | Parameter | Details |

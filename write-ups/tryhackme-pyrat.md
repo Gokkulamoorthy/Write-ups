@@ -2,6 +2,10 @@
 
 By D4rkMaN · TryHackMe
 
+## Room walkthrough
+
+The service inventory showed SSH on port 22 and a possible HTTP service on port 8000. The notes discuss a Python service, making application behavior more informative than the scanner’s tentative protocol label. The useful security question is which operations the service accepts and which privileges its process has. The public evidence does not establish the final flag outcome.
+
 ## 1. Lab Overview
 
 | Parameter | Details |

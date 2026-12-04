@@ -2,6 +2,10 @@
 
 By D4rkMaN · HTB
 
+## Room walkthrough
+
+The strongest evidence in this room is the packet capture. The Wireshark screenshots show FTP traffic and a login exchange. This explains the impact of exposing another user’s diagnostic capture: the disclosure extends to the contents of the captured session. The screenshots support a confidentiality finding; the export does not independently document a flag capture in prose.
+
 ## 1. Lab Overview
 
 | Parameter | Details |

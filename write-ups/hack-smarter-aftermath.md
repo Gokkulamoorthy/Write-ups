@@ -2,6 +2,10 @@
 
 By D4rkMaN · Hack Smarter
 
+## Room walkthrough
+
+Postfix and the Roundcube web interface pointed to the same mail environment. The application’s About dialog reports Roundcube 1.5.9. The transcript later records execution as the web service account and a successful read of the user objective. A final identity check reports UID 0. This establishes root access, while a root flag read remains undocumented.
+
 ## 1. Lab Overview
 
 | Parameter | Details |

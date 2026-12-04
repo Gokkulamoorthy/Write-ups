@@ -2,6 +2,10 @@
 
 By D4rkMaN · Hack Smarter
 
+## Room walkthrough
+
+The web investigation identified WordPress. A dashboard screenshot shows an update notice, which establishes that an update was offered but does not establish the installed version. The scan and advisory list therefore need to be read separately from the host transcript, where UID 0 provides direct evidence of root access. The notes reference user and root objectives.
+
 ## 1. Lab Overview
 
 | Parameter | Details |

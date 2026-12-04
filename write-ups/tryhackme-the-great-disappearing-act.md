@@ -2,6 +2,10 @@
 
 By D4rkMaN · TryHackMe
 
+## Room walkthrough
+
+The scan listed SSH and web services, including several high-numbered ports. Some labels were tentative. The HTTP method responses varied across endpoints, which makes a single host-wide description misleading. The later transcript turned to local execution and sudo. It supports a review of host permissions, while the flag outcome remains unconfirmed.
+
 ## 1. Lab Overview
 
 | Parameter | Details |
