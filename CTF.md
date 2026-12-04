@@ -2,6 +2,8 @@
 
 ## Cap · HTB
 
+[Open the room page](rooms/htb-cap.html)
+
 ### 1. Lab Overview
 
 HTB · Authorized educational lab · Network diagnostics.
@@ -63,6 +65,8 @@ Network diagnostics should be assessed using evidence that ties the observed con
 Source: HTB room notes in the original Notion CTF archive.
 
 ## Expressway · HTB
+
+[Open the room page](rooms/htb-expressway.html)
 
 ### 1. Lab Overview
 
@@ -126,6 +130,8 @@ Source: HTB room notes in the original Notion CTF archive.
 
 ## Touch · HTB
 
+[Open the room page](rooms/htb-touch.html)
+
 ### 1. Lab Overview
 
 HTB · Authorized educational lab · Web application.
@@ -187,6 +193,8 @@ An exposed HTTP service identifies an assessment surface. Application behavior a
 Source: HTB room notes in the original Notion CTF archive.
 
 ## Lookup · TryHackMe
+
+[Open the room page](rooms/tryhackme-lookup.html)
 
 ### 1. Lab Overview
 
@@ -250,6 +258,8 @@ Source: TryHackMe room notes in the original Notion CTF archive.
 
 ## Startup · TryHackMe
 
+[Open the room page](rooms/tryhackme-startup.html)
+
 ### 1. Lab Overview
 
 TryHackMe · Authorized educational lab · File transfer and scheduled tasks.
@@ -311,6 +321,8 @@ File transfer and scheduled tasks should be assessed using evidence that ties th
 Source: TryHackMe room notes in the original Notion CTF archive.
 
 ## Team · TryHackMe
+
+[Open the room page](rooms/tryhackme-team.html)
 
 ### 1. Lab Overview
 
@@ -374,6 +386,8 @@ Source: TryHackMe room notes in the original Notion CTF archive.
 
 ## RootMe · TryHackMe
 
+[Open the room page](rooms/tryhackme-rootme.html)
+
 ### 1. Lab Overview
 
 TryHackMe · Authorized educational lab · Upload handling and local privileges.
@@ -435,6 +449,8 @@ Upload handling and local privileges should be assessed using evidence that ties
 Source: TryHackMe room notes in the original Notion CTF archive.
 
 ## Pickle Rick · TryHackMe
+
+[Open the room page](rooms/tryhackme-pickle-rick.html)
 
 ### 1. Lab Overview
 
@@ -498,6 +514,8 @@ Source: TryHackMe room notes in the original Notion CTF archive.
 
 ## Daily Bugle · TryHackMe
 
+[Open the room page](rooms/tryhackme-daily-bugle.html)
+
 ### 1. Lab Overview
 
 TryHackMe · Authorized educational lab · Joomla and database security.
@@ -559,6 +577,8 @@ Joomla and database security should be assessed using evidence that ties the obs
 Source: TryHackMe room notes in the original Notion CTF archive.
 
 ## Lo-Fi · TryHackMe
+
+[Open the room page](rooms/tryhackme-lo-fi.html)
 
 ### 1. Lab Overview
 
@@ -622,6 +642,8 @@ Source: TryHackMe room notes in the original Notion CTF archive.
 
 ## Basic Pentesting · TryHackMe
 
+[Open the room page](rooms/tryhackme-basic-pentesting.html)
+
 ### 1. Lab Overview
 
 TryHackMe · Authorized educational lab · SMB and host access.
@@ -683,6 +705,8 @@ SMB and host access should be assessed using evidence that ties the observed con
 Source: TryHackMe room notes in the original Notion CTF archive.
 
 ## Wonderland · TryHackMe
+
+[Open the room page](rooms/tryhackme-wonderland.html)
 
 ### 1. Lab Overview
 
@@ -746,6 +770,8 @@ Source: TryHackMe room notes in the original Notion CTF archive.
 
 ## Attacktive Directory · TryHackMe
 
+[Open the room page](rooms/tryhackme-attacktive-directory.html)
+
 ### 1. Lab Overview
 
 TryHackMe · Authorized educational lab · Active Directory authentication.
@@ -807,6 +833,8 @@ Active Directory authentication should be assessed using evidence that ties the 
 Source: TryHackMe room notes in the original Notion CTF archive.
 
 ## K2 · TryHackMe
+
+[Open the room page](rooms/tryhackme-k2.html)
 
 ### 1. Lab Overview
 
@@ -870,6 +898,8 @@ Source: TryHackMe room notes in the original Notion CTF archive.
 
 ## The Great Disappearing Act · TryHackMe
 
+[Open the room page](rooms/tryhackme-the-great-disappearing-act.html)
+
 ### 1. Lab Overview
 
 TryHackMe · Authorized educational lab · Linux application and host controls.
@@ -931,6 +961,8 @@ Linux application and host controls should be assessed using evidence that ties 
 Source: TryHackMe room notes in the original Notion CTF archive.
 
 ## Pyrat · TryHackMe
+
+[Open the room page](rooms/tryhackme-pyrat.html)
 
 ### 1. Lab Overview
 
@@ -994,6 +1026,8 @@ Source: TryHackMe room notes in the original Notion CTF archive.
 
 ## Easy Peasy · TryHackMe
 
+[Open the room page](rooms/tryhackme-easy-peasy.html)
+
 ### 1. Lab Overview
 
 TryHackMe · Authorized educational lab · Web exposure and scheduled jobs.
@@ -1055,6 +1089,8 @@ Web exposure and scheduled jobs should be assessed using evidence that ties the 
 Source: TryHackMe room notes in the original Notion CTF archive.
 
 ## Recruit · TryHackMe
+
+[Open the room page](rooms/tryhackme-recruit.html)
 
 ### 1. Lab Overview
 
@@ -1118,6 +1154,8 @@ Source: TryHackMe room notes in the original Notion CTF archive.
 
 ## Support · TryHackMe
 
+[Open the room page](rooms/tryhackme-support.html)
+
 ### 1. Lab Overview
 
 TryHackMe · Authorized educational lab · Web and remote administration.
@@ -1179,6 +1217,8 @@ Web and remote administration should be assessed using evidence that ties the ob
 Source: TryHackMe room notes in the original Notion CTF archive.
 
 ## Jump · TryHackMe
+
+[Open the room page](rooms/tryhackme-jump.html)
 
 ### 1. Lab Overview
 
@@ -1242,6 +1282,8 @@ Source: TryHackMe room notes in the original Notion CTF archive.
 
 ## Jump Windows · TryHackMe
 
+[Open the room page](rooms/tryhackme-jump-windows.html)
+
 ### 1. Lab Overview
 
 TryHackMe · Authorized educational lab · Windows network services.
@@ -1303,6 +1345,8 @@ Windows network services should be assessed using evidence that ties the observe
 Source: TryHackMe room notes in the original Notion CTF archive.
 
 ## Aftermath · Hack Smarter
+
+[Open the room page](rooms/hack-smarter-aftermath.html)
 
 ### 1. Lab Overview
 
@@ -1366,6 +1410,8 @@ Source: Hack Smarter room notes in the original Notion CTF archive.
 
 ## MaritiniAD · Hack Smarter
 
+[Open the room page](rooms/hack-smarter-maritiniad.html)
+
 ### 1. Lab Overview
 
 Hack Smarter · Authorized educational lab · Directory and management services.
@@ -1428,6 +1474,8 @@ Source: Hack Smarter room notes in the original Notion CTF archive.
 
 ## Dark · Hack Smarter
 
+[Open the room page](rooms/hack-smarter-dark.html)
+
 ### 1. Lab Overview
 
 Hack Smarter · Authorized educational lab · WordPress and host security.
@@ -1489,6 +1537,8 @@ WordPress and host security should be assessed using evidence that ties the obse
 Source: Hack Smarter room notes in the original Notion CTF archive.
 
 ## ShadowGate · Hack Smarter
+
+[Open the room page](rooms/hack-smarter-shadowgate.html)
 
 ### 1. Lab Overview
 
