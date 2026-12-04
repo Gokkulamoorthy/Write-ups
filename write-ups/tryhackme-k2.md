@@ -18,9 +18,15 @@ Review how exposed services and configuration affect boundaries across lab stage
 
 ## 3. Tools Used
 
-Tools named in the notes: RustScan, Nmap.
+- **ffuf** — Review web discovery results
+- **rustscan** — Discover exposed ports
+- **nmap** — Identify services and versions
 
 ## 4. Reconnaissance
+
+### Enumeration
+
+The notes separate Base Camp from later stages. Treat service observations as stage-specific so evidence from Linux services does not get merged with directory services as though it came from a single host.
 
 **Objective** Identify the services observed in the lab scan.
 
@@ -95,6 +101,10 @@ PORT         SERVICE              VERSION
 
 ## 6. Vulnerability Identification
 
+### Assessment and reasoning
+
+The review broadened from application and database configuration to directory-oriented services. Each stage needs its own scope and evidence trail.
+
 The notes mention database, web and directory services. Track exposure and privilege separately for each stage.
 
 ## 7. Exploitation / Initial Access
@@ -115,7 +125,7 @@ The public write-up contains no internal targets or pivoting procedure.
 
 ## 11. Flag Summary
 
-Flag values are redacted.
+Flag-format evidence and user/root references appear in the source. The values and stage-specific access details are omitted.
 
 ## 12. Vulnerability Remediation
 

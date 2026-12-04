@@ -18,9 +18,16 @@ Assess web file handling and the privileges of scheduled tasks.
 
 ## 3. Tools Used
 
-Tools named in the notes: RustScan, Nmap.
+- **rustscan** — Discover exposed ports
+- **nmap** — Identify services and versions
+- **gobuster** — Review web directory discovery
+- **ffuf** — Review web discovery results
 
 ## 4. Reconnaissance
+
+### Enumeration
+
+The notes move from FTP, SSH and HTTP discovery into web directory and virtual-host enumeration. This helped establish that a port scan alone had not described the entire application surface.
 
 **Objective** Identify the services observed in the lab scan.
 
@@ -56,6 +63,10 @@ PORT         SERVICE              VERSION
 
 ## 6. Vulnerability Identification
 
+### Assessment and reasoning
+
+Local file inclusion was a separate file-access finding. The later review of scheduled execution focused on who could modify privileged dependencies.
+
 The notes identify local file inclusion and discuss privileged jobs. File access and task integrity require separate controls.
 
 ## 7. Exploitation / Initial Access
@@ -76,7 +87,7 @@ The public write-up contains no internal targets or pivoting procedure.
 
 ## 11. Flag Summary
 
-Flag values are redacted.
+User and root objectives appear in the notes, along with a redacted flag-format match. The extract does not associate that match with both objectives.
 
 ## 12. Vulnerability Remediation
 

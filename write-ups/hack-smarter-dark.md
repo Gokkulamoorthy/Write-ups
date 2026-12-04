@@ -18,9 +18,14 @@ Review the CMS, installed components and host execution boundaries.
 
 ## 3. Tools Used
 
-Tools named in the notes: RustScan, Nmap.
+- **rustscan** — Discover exposed ports
+- **nmap** — Identify services and versions
 
 ## 4. Reconnaissance
+
+### Enumeration
+
+The notes begin with SSH and HTTP discovery and identify a WordPress application. The CMS and installed extensions are more informative than the generic HTTP banner.
 
 **Objective** Identify the services observed in the lab scan.
 
@@ -53,6 +58,10 @@ PORT         SERVICE              VERSION
 
 ## 6. Vulnerability Identification
 
+### Assessment and reasoning
+
+Multiple advisories were considered. Candidate advisories are distinguished from verified findings, and local scheduled-task and permission observations are considered separately.
+
 The notes list several candidate advisories. Evaluate each against the installed component and version before assigning a finding.
 
 ## 7. Exploitation / Initial Access
@@ -73,7 +82,7 @@ The public write-up contains no internal targets or pivoting procedure.
 
 ## 11. Flag Summary
 
-Flag values are redacted.
+The transcript records UID 0 and references user and root objectives. Any flag values are omitted.
 
 ## 12. Vulnerability Remediation
 

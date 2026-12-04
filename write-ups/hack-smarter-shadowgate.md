@@ -18,9 +18,13 @@ Review certificate enrollment as a directory identity boundary.
 
 ## 3. Tools Used
 
-No diagnostic tool is identified in this public summary.
+Tools are not independently identified in this text extract.
 
 ## 4. Reconnaissance
+
+### Enumeration
+
+The notes record DNS, Kerberos, LDAP, SMB and IIS-related observations. The investigation focused on the role of web enrollment in the directory environment.
 
 **Objective** Identify the services observed in the lab scan.
 
@@ -100,6 +104,10 @@ PORT         SERVICE              VERSION
 
 ## 6. Vulnerability Identification
 
+### Assessment and reasoning
+
+ESC8 concerns the protections on enrollment endpoints and the effect of NTLM relay on certificate-based identity. The write-up presents the trust-boundary finding and the defensive controls.
+
 The notes identify ESC8, an NTLM relay exposure associated with improperly protected AD CS web enrollment.
 
 ## 7. Exploitation / Initial Access
@@ -120,7 +128,7 @@ The public write-up contains no internal targets or pivoting procedure.
 
 ## 11. Flag Summary
 
-Flag values are redacted.
+The source identifies the enrollment finding. A separate flag result is not established by this extract.
 
 ## 12. Vulnerability Remediation
 

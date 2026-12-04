@@ -18,9 +18,15 @@ Assess web exposure and local administrative permissions.
 
 ## 3. Tools Used
 
-Tools named in the notes: RustScan, Nmap.
+- **rustscan** — Discover exposed ports
+- **nmap** — Identify services and versions
+- **gobuster** — Review web directory discovery
 
 ## 4. Reconnaissance
+
+### Enumeration
+
+The scan exposed HTTP and SSH, and the notes focused on web directories before moving to access and local permissions.
 
 **Objective** Identify the services observed in the lab scan.
 
@@ -53,6 +59,10 @@ PORT         SERVICE              VERSION
 
 ## 6. Vulnerability Identification
 
+### Assessment and reasoning
+
+The notes treat sudo review as a separate local stage. The web finding and the administrative delegation must both be considered when assessing the impact.
+
 The notes cover HTTP, SSH and sudo. Web service accounts should have tightly constrained administrative rights.
 
 ## 7. Exploitation / Initial Access
@@ -73,7 +83,7 @@ The public write-up contains no internal targets or pivoting procedure.
 
 ## 11. Flag Summary
 
-Flag values are redacted.
+The write-up records an escalation stage. The available public extract does not verify an individual flag value or count.
 
 ## 12. Vulnerability Remediation
 

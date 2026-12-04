@@ -18,9 +18,15 @@ Map the HTTP and SSH services and assess trust boundaries.
 
 ## 3. Tools Used
 
-Tools named in the notes: RustScan, Nmap.
+- **rustscan** — Discover exposed ports
+- **nmap** — Identify services and versions
+- **gobuster** — Review web directory discovery
 
 ## 4. Reconnaissance
+
+### Enumeration
+
+The scan recorded SSH and HTTP. The notes then shifted to application enumeration, since an open SSH port gave no basis for concluding that administrative access was weak.
 
 **Objective** Identify the services observed in the lab scan.
 
@@ -53,6 +59,10 @@ PORT         SERVICE              VERSION
 
 ## 6. Vulnerability Identification
 
+### Assessment and reasoning
+
+Web discovery narrows attention to pages and controls that can be assessed independently of SSH.
+
 HTTP and SSH serve distinct application and administrative roles. A service listing alone cannot establish a vulnerability.
 
 ## 7. Exploitation / Initial Access
@@ -73,7 +83,7 @@ The public write-up contains no internal targets or pivoting procedure.
 
 ## 11. Flag Summary
 
-Flag values are redacted.
+No flag capture is confirmed in the published evidence.
 
 ## 12. Vulnerability Remediation
 

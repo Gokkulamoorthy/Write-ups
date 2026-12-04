@@ -18,9 +18,14 @@ Review directory, file-sharing and remote management exposure.
 
 ## 3. Tools Used
 
-Tools named in the notes: RustScan, Nmap.
+- **rustscan** — Discover exposed ports
+- **nmap** — Identify services and versions
 
 ## 4. Reconnaissance
+
+### Enumeration
+
+LDAP, Kerberos, SMB and Windows management observations suggested a directory-centered review. The notes separate initial host access from later domain enumeration.
 
 **Objective** Identify the services observed in the lab scan.
 
@@ -98,6 +103,10 @@ PORT         SERVICE              VERSION
 
 ## 6. Vulnerability Identification
 
+### Assessment and reasoning
+
+The source discusses service-account authentication and delegated access. These describe different privilege boundaries from the initial host finding.
+
 The notes discuss Kerberos, LDAP, SMB and WinRM. Each exposes a distinct identity or management boundary.
 
 ## 7. Exploitation / Initial Access
@@ -118,7 +127,7 @@ The public write-up contains no internal targets or pivoting procedure.
 
 ## 11. Flag Summary
 
-Flag values are redacted.
+A user objective is referenced in the source. The published evidence does not independently confirm capture.
 
 ## 12. Vulnerability Remediation
 

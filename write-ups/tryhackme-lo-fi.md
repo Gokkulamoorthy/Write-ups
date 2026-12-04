@@ -18,9 +18,14 @@ Review how the web application handles requests for files.
 
 ## 3. Tools Used
 
-Tools named in the notes: RustScan, Nmap.
+- **rustscan** — Discover exposed ports
+- **nmap** — Identify services and versions
 
 ## 4. Reconnaissance
+
+### Enumeration
+
+The scan identified SSH and HTTP. The investigation narrowed to web requests that select files.
 
 **Objective** Identify the services observed in the lab scan.
 
@@ -53,6 +58,10 @@ PORT         SERVICE              VERSION
 
 ## 6. Vulnerability Identification
 
+### Assessment and reasoning
+
+The notes describe local file inclusion. The finding concerns which files the application can read on behalf of an unauthenticated client.
+
 Local file inclusion indicates that a request can reach files outside the intended application resource set.
 
 ## 7. Exploitation / Initial Access
@@ -73,7 +82,7 @@ The public write-up contains no internal targets or pivoting procedure.
 
 ## 11. Flag Summary
 
-Flag values are redacted.
+The notes reference a flag file. The public evidence records the file-read finding and omits the flag value.
 
 ## 12. Vulnerability Remediation
 

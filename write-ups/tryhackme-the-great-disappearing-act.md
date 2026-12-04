@@ -18,9 +18,13 @@ Review the relationship between the exposed application and host privileges.
 
 ## 3. Tools Used
 
-No diagnostic tool is identified in this public summary.
+Tools are not independently identified in this text extract.
 
 ## 4. Reconnaissance
+
+### Enumeration
+
+The recorded services extend beyond standard HTTP and SSH ports. Some entries were labeled unknown or tentative by the scanner, so those labels were starting points for inspection.
 
 **Objective** Identify the services observed in the lab scan.
 
@@ -70,6 +74,10 @@ PORT         SERVICE              VERSION
 
 ## 6. Vulnerability Identification
 
+### Assessment and reasoning
+
+The notes discuss local application and host permissions. Compare what each service exposes with the rights of its process identity.
+
 The notes cover HTTP, SSH and sudo. The public evidence here supports a review of the application-to-host boundary.
 
 ## 7. Exploitation / Initial Access
@@ -90,7 +98,7 @@ The public write-up contains no internal targets or pivoting procedure.
 
 ## 11. Flag Summary
 
-Flag values are redacted.
+No flag capture is confirmed in the published evidence.
 
 ## 12. Vulnerability Remediation
 

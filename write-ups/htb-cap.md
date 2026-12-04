@@ -18,9 +18,13 @@ Review visibility of diagnostic data.
 
 ## 3. Tools Used
 
-No diagnostic tool is identified in this public summary.
+Tools are not independently identified in this text extract.
 
 ## 4. Reconnaissance
+
+### Enumeration
+
+The notes begin with enumeration and turn to exposed diagnostic data. Packet captures matter because they can contain traffic that was never intended for the application's ordinary users.
 
 Scope is limited to the room’s designated environment.
 
@@ -29,6 +33,10 @@ Scope is limited to the room’s designated environment.
 Service details are not included in the public evidence.
 
 ## 6. Vulnerability Identification
+
+### Assessment and reasoning
+
+Check whether access to diagnostic artifacts follows record ownership and whether captures can disclose secrets.
 
 Packet captures can disclose sensitive traffic when diagnostic artifacts are exposed.
 
@@ -50,7 +58,7 @@ The public write-up contains no internal targets or pivoting procedure.
 
 ## 11. Flag Summary
 
-Flag values are redacted.
+The public evidence supports a diagnostic-data finding. It does not establish a specific flag result.
 
 ## 12. Vulnerability Remediation
 

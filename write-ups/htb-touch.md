@@ -18,9 +18,14 @@ Review how the web service exposes application functionality.
 
 ## 3. Tools Used
 
-Tools named in the notes: RustScan.
+- **rustscan** — Discover exposed ports
+- **ffuf** — Review web discovery results
 
 ## 4. Reconnaissance
+
+### Enumeration
+
+The recorded scan distinguished RPC, Remote Desktop and HTTP endpoints. The service mix gave a reason to review both remote administration and the separate HTTP surface.
 
 **Objective** Identify the services observed in the lab scan.
 
@@ -57,6 +62,10 @@ PORT         SERVICE              VERSION
 
 ## 6. Vulnerability Identification
 
+### Assessment and reasoning
+
+The notes mention web enumeration alongside Windows services. Keep the results tied to their respective ports so assumptions about one endpoint do not carry over to another.
+
 HTTP discovery establishes the application surface. The public evidence does not establish a specific root cause.
 
 ## 7. Exploitation / Initial Access
@@ -77,7 +86,7 @@ The public write-up contains no internal targets or pivoting procedure.
 
 ## 11. Flag Summary
 
-Flag values are redacted.
+The notes reference a root objective. A reference alone does not establish capture.
 
 ## 12. Vulnerability Remediation
 

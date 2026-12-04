@@ -18,9 +18,14 @@ Review webmail application exposure and host privileges.
 
 ## 3. Tools Used
 
-Tools named in the notes: RustScan.
+- **rustscan** — Discover exposed ports
+- **gobuster** — Review web directory discovery
 
 ## 4. Reconnaissance
+
+### Enumeration
+
+SSH, SMTP and HTTP were visible. The source identifies Roundcube, which focused the application review on the webmail service.
 
 **Objective** Identify the services observed in the lab scan.
 
@@ -55,6 +60,10 @@ PORT         SERVICE              VERSION
 
 ## 6. Vulnerability Identification
 
+### Assessment and reasoning
+
+The notes reference CVE-2025-49113 and later review host privileges. The webmail trust boundary and local account privileges are assessed separately.
+
 The notes reference CVE-2025-49113 in Roundcube. Treat exposed webmail as a sensitive authentication and session boundary.
 
 ## 7. Exploitation / Initial Access
@@ -75,7 +84,7 @@ The public write-up contains no internal targets or pivoting procedure.
 
 ## 11. Flag Summary
 
-Flag values are redacted.
+The transcript records UID 0 and references a user objective. The extract does not reproduce any flag value.
 
 ## 12. Vulnerability Remediation
 

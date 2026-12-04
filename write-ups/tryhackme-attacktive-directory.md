@@ -18,9 +18,14 @@ Review directory services and Kerberos account settings.
 
 ## 3. Tools Used
 
-Tools named in the notes: RustScan, Nmap.
+- **rustscan** — Discover exposed ports
+- **nmap** — Identify services and versions
 
 ## 4. Reconnaissance
+
+### Enumeration
+
+DNS, Kerberos, LDAP and SMB showed that the environment needed directory-focused enumeration. HTTP and remote management endpoints represented additional service boundaries.
 
 **Objective** Identify the services observed in the lab scan.
 
@@ -104,6 +109,10 @@ PORT         SERVICE              VERSION
 
 ## 6. Vulnerability Identification
 
+### Assessment and reasoning
+
+The notes discuss Kerberos preauthentication and later Windows access. Account settings and management permissions determine the impact beyond service exposure.
+
 The notes discuss accounts without Kerberos preauthentication. Such configurations make certain account secrets more exposed to offline guessing.
 
 ## 7. Exploitation / Initial Access
@@ -124,7 +133,7 @@ The public write-up contains no internal targets or pivoting procedure.
 
 ## 11. Flag Summary
 
-Flag values are redacted.
+User and root objective references appear in the notes. Individual captures are not confirmed in this extract.
 
 ## 12. Vulnerability Remediation
 

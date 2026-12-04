@@ -18,9 +18,15 @@ Review the web service and integrity of scheduled execution.
 
 ## 3. Tools Used
 
-Tools named in the notes: RustScan, Nmap.
+- **rustscan** — Discover exposed ports
+- **nmap** — Identify services and versions
+- **gobuster** — Review web directory discovery
 
 ## 4. Reconnaissance
+
+### Enumeration
+
+The scan reported HTTP and SSH on both conventional and nonstandard ports. That made per-port enumeration more useful than assuming services from port numbers alone.
 
 **Objective** Identify the services observed in the lab scan.
 
@@ -55,6 +61,10 @@ PORT         SERVICE              VERSION
 
 ## 6. Vulnerability Identification
 
+### Assessment and reasoning
+
+The later notes review scheduled execution and the ownership of content a privileged job depends on.
+
 Privileged scheduled execution becomes unsafe when a lower-privileged identity can change a job or dependency.
 
 ## 7. Exploitation / Initial Access
@@ -75,7 +85,7 @@ The public write-up contains no internal targets or pivoting procedure.
 
 ## 11. Flag Summary
 
-Flag values are redacted.
+The source references user and root objectives. This extract does not independently verify both captures.
 
 ## 12. Vulnerability Remediation
 

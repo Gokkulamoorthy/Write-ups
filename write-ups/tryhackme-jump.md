@@ -18,9 +18,13 @@ Review service exposure and local operating system posture.
 
 ## 3. Tools Used
 
-Tools named in the notes: RustScan.
+- **rustscan** — Discover exposed ports
 
 ## 4. Reconnaissance
+
+### Enumeration
+
+The notes start with FTP and SSH discovery. The later host review references a Linux kernel advisory.
 
 **Objective** Identify the services observed in the lab scan.
 
@@ -53,6 +57,10 @@ PORT         SERVICE              VERSION
 
 ## 6. Vulnerability Identification
 
+### Assessment and reasoning
+
+The kernel reference is a research lead. Verify the running build and maintenance status before interpreting it as a confirmed vulnerability.
+
 The notes reference CVE-2025-38236. A CVE reference in a lab does not establish affected versions or patch status by itself.
 
 ## 7. Exploitation / Initial Access
@@ -73,7 +81,7 @@ The public write-up contains no internal targets or pivoting procedure.
 
 ## 11. Flag Summary
 
-Flag values are redacted.
+The source records a flag-format value and a flag-file reference. The value is redacted.
 
 ## 12. Vulnerability Remediation
 

@@ -18,9 +18,15 @@ Review the web stack and the consequences of database exposure.
 
 ## 3. Tools Used
 
-Tools named in the notes: RustScan, Nmap.
+- **rustscan** — Discover exposed ports
+- **nmap** — Identify services and versions
+- **gobuster** — Review web directory discovery
 
 ## 4. Reconnaissance
+
+### Enumeration
+
+HTTP, SSH and MySQL were visible in the scan. Identifying Joomla focused the next review on the application and its database boundary.
 
 **Objective** Identify the services observed in the lab scan.
 
@@ -55,6 +61,10 @@ PORT         SERVICE              VERSION
 
 ## 6. Vulnerability Identification
 
+### Assessment and reasoning
+
+The notes identify Joomla SQL injection under CVE-2017-8917 and later record a local permission review. Database exposure and host escalation are separate findings.
+
 The notes identify Joomla SQL injection under CVE-2017-8917. A database query boundary failure can expose application data.
 
 ## 7. Exploitation / Initial Access
@@ -75,7 +85,7 @@ The public write-up contains no internal targets or pivoting procedure.
 
 ## 11. Flag Summary
 
-Flag values are redacted.
+The transcript records root identity and references user and root objectives. No flag values are published.
 
 ## 12. Vulnerability Remediation
 

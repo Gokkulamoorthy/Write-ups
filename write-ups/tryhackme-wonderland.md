@@ -18,9 +18,15 @@ Review local execution under different user privileges.
 
 ## 3. Tools Used
 
-Tools named in the notes: RustScan, Nmap.
+- **rustscan** — Discover exposed ports
+- **nmap** — Identify services and versions
+- **gobuster** — Review web directory discovery
 
 ## 4. Reconnaissance
+
+### Enumeration
+
+The notes move from HTTP and SSH discovery into web directory enumeration and then review local permissions under different accounts.
 
 **Objective** Identify the services observed in the lab scan.
 
@@ -53,6 +59,10 @@ PORT         SERVICE              VERSION
 
 ## 6. Vulnerability Identification
 
+### Assessment and reasoning
+
+The local findings involve elevated execution and trust in program dependencies. Review each privilege boundary independently.
+
 The notes cover sudo, SUID and Python. Privileged execution can inherit untrusted paths or dependencies.
 
 ## 7. Exploitation / Initial Access
@@ -73,7 +83,7 @@ The public write-up contains no internal targets or pivoting procedure.
 
 ## 11. Flag Summary
 
-Flag values are redacted.
+The transcript records UID 0 and a flag-format match. The value is redacted.
 
 ## 12. Vulnerability Remediation
 

@@ -18,9 +18,15 @@ Map the services described in the lab notes and review access controls.
 
 ## 3. Tools Used
 
-Tools named in the notes: RustScan.
+- **rustscan** — Discover exposed ports
+- **gobuster** — Review web directory discovery
+- **ffuf** — Review web discovery results
 
 ## 4. Reconnaissance
+
+### Enumeration
+
+The notes record SSH and HTTP and refer to web discovery tooling. This separated reachable administrative access from the application review.
 
 **Objective** Identify the services observed in the lab scan.
 
@@ -53,6 +59,10 @@ PORT         SERVICE              VERSION
 
 ## 6. Vulnerability Identification
 
+### Assessment and reasoning
+
+The service evidence describes the accessible surface. Specific access or permission claims require corroboration from the later transcript.
+
 The notes identify HTTP and SSH. The public record here does not establish a specific vulnerability.
 
 ## 7. Exploitation / Initial Access
@@ -73,7 +83,7 @@ The public write-up contains no internal targets or pivoting procedure.
 
 ## 11. Flag Summary
 
-Flag values are redacted.
+A flag-format value is present in the source notes and omitted here.
 
 ## 12. Vulnerability Remediation
 

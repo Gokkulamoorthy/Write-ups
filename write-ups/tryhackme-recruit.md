@@ -18,9 +18,15 @@ Distinguish the public application surface from remote administration.
 
 ## 3. Tools Used
 
-Tools named in the notes: RustScan, Nmap.
+- **rustscan** — Discover exposed ports
+- **nmap** — Identify services and versions
+- **gobuster** — Review web directory discovery
 
 ## 4. Reconnaissance
+
+### Enumeration
+
+The scan recorded SSH, DNS and HTTP. DNS indicated an additional discovery surface alongside the web application.
 
 **Objective** Identify the services observed in the lab scan.
 
@@ -55,6 +61,10 @@ PORT         SERVICE              VERSION
 
 ## 6. Vulnerability Identification
 
+### Assessment and reasoning
+
+Keep public application observations separate from remote-administration findings. The notes provide service evidence, but the banner list alone does not establish the cause of a weakness.
+
 The notes show HTTP and SSH discovery. Tool references and open services alone do not confirm a root cause.
 
 ## 7. Exploitation / Initial Access
@@ -75,7 +85,7 @@ The public write-up contains no internal targets or pivoting procedure.
 
 ## 11. Flag Summary
 
-Flag values are redacted.
+No verified flag result is shown in the public extract.
 
 ## 12. Vulnerability Remediation
 

@@ -18,9 +18,14 @@ Review HTTP and SMB service exposure and authentication.
 
 ## 3. Tools Used
 
-Tools named in the notes: RustScan, Nmap.
+- **rustscan** — Discover exposed ports
+- **nmap** — Identify services and versions
 
 ## 4. Reconnaissance
+
+### Enumeration
+
+The recorded Windows scan includes RPC, SMB-related ports, Remote Desktop, and HTTP endpoints. This helps distinguish management services from application-facing endpoints.
 
 **Objective** Identify the services observed in the lab scan.
 
@@ -80,6 +85,10 @@ PORT         SERVICE              VERSION
 
 ## 6. Vulnerability Identification
 
+### Assessment and reasoning
+
+The notes discuss SMB and NTLM. Review authentication and signing controls alongside network exposure.
+
 The notes mention NTLM and SMB. Signing, authentication policy and network reachability shape exposure.
 
 ## 7. Exploitation / Initial Access
@@ -100,7 +109,7 @@ The public write-up contains no internal targets or pivoting procedure.
 
 ## 11. Flag Summary
 
-Flag values are redacted.
+The transcript records a SYSTEM identity and a flag-format value. The value is redacted.
 
 ## 12. Vulnerability Remediation
 

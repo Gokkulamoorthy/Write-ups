@@ -18,9 +18,13 @@ Review the behavior and permissions of the exposed service.
 
 ## 3. Tools Used
 
-No diagnostic tool is identified in this public summary.
+Tools are not independently identified in this text extract.
 
 ## 4. Reconnaissance
+
+### Enumeration
+
+The scan identified SSH and a possible alternate HTTP endpoint. The notes then considered the behavior of a Python service instead of treating the scanner's service guess as definitive.
 
 **Objective** Identify the services observed in the lab scan.
 
@@ -53,6 +57,10 @@ PORT         SERVICE              VERSION
 
 ## 6. Vulnerability Identification
 
+### Assessment and reasoning
+
+The service's authentication and authorization decisions matter independently of which protocol the scanner guessed.
+
 The notes discuss a Python service. Its security depends on authenticating operations and constraining what the service identity can access.
 
 ## 7. Exploitation / Initial Access
@@ -73,7 +81,7 @@ The public write-up contains no internal targets or pivoting procedure.
 
 ## 11. Flag Summary
 
-Flag values are redacted.
+The published evidence does not confirm a flag result.
 
 ## 12. Vulnerability Remediation
 
