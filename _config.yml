@@ -1,0 +1,16 @@
+title: CTF Write-ups
+baseurl: /Write-ups
+url: https://gokkulamoorthy.github.io
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: none
+exclude:
+  - README.md
+  - scripts
+  - templates
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - tests
+  - CTF.md

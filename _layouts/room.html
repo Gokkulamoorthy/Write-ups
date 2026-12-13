@@ -1,0 +1,14 @@
+---
+layout: default
+---
+<main id="main" class="wrap room" tabindex="-1">
+  <article>
+    <div class="tag">{{ page.platform | escape }} / {{ page.topic | escape }}</div>
+    <h1>{{ page.title | escape }} — Write-up</h1>
+    <p>By D4rkMaN</p>
+    <p>{{ page.summary | escape }}</p>
+    <p><a href="#section-4">Jump to scan results</a> · <a href="#section-11">Flag summary</a></p>
+    {{ content }}
+  </article>
+  <a href="{{ '/#archive' | relative_url }}">Back to lab archive</a>
+</main>

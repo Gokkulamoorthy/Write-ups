@@ -1,8 +1,19 @@
-# Team — Write-up
+---
+layout: "room"
+title: "Team"
+platform: "TryHackMe"
+topic: "File access and task permissions"
+summary: "A default Apache page initially hid the role of the development site. Later evidence tied file access and scheduled jobs to different accounts."
+permalink: "/rooms/tryhackme-team.html"
+---
 
-By D4rkMaN · TryHackMe
+**On this page**
 
-## 1. Lab Overview
+* Contents
+{:toc .toc}
+
+## Lab Overview
+{: #section-1}
 
 | Parameter | Details |
 | --- | --- |
@@ -10,45 +21,49 @@ By D4rkMaN · TryHackMe
 | Room | Team |
 | Category | File access and task permissions |
 | Target | Authorized lab environment |
-| Difficulty and date | Not established in this extract |
 
-## 2. Objective
+## Objective
+{: #section-2}
 
 Assess web file handling and the privileges of scheduled tasks.
 
-## 3. Tools Used
+## Tools Used
+{: #section-3}
 
 - **rustscan** — Discover exposed ports
 - **nmap** — Identify services and versions
 - **gobuster** — Review web directory discovery
 - **ffuf** — Review web discovery results
 
-## 4. Reconnaissance
+<a id="notion-scan"></a>
 
-### Enumeration
+## Reconnaissance
+{: #section-4}
 
-The notes move from FTP, SSH and HTTP discovery into web directory and virtual-host enumeration. This helped establish that a port scan alone had not described the entire application surface.
+**Recorded command**
 
-**Objective** Identify the services observed in the lab scan.
-
-**Output** Normalized excerpt from the room notes.
-
-
-
-```
-PORT         SERVICE              VERSION
-21/tcp       ftp                  vsftpd 3.0.5
-22/tcp       ssh                  OpenSSH 8.2p1
-80/tcp       http                 Apache httpd 2.4.41
+```text
+rustscan -a <IP> — -A
 ```
 
-**Observation** 3 distinct open port/protocol entries were recorded.
+The original notes use a typographic dash. This block preserves that transcription.
 
-**Analysis** Assess web file handling and the privileges of scheduled tasks. The result is a record of service exposure.
+**Selected scan output**
 
-**Next step** Use the service observations to scope the configuration review below.
+```text
+PORT   STATE SERVICE REASON         VERSION
+21/tcp open  ftp     syn-ack ttl 62 vsftpd 3.0.5
+22/tcp open  ssh     syn-ack ttl 62 OpenSSH 8.2p1 Ubuntu 4ubuntu0.13 (Ubuntu Linux; protocol 2.0)
+80/tcp open  http    syn-ack ttl 62 Apache httpd 2.4.41 ((Ubuntu))
+|_http-server-header: Apache/2.4.41 (Ubuntu)
+|_http-title: Apache2 Ubuntu Default Page: It works! If you see this add 'te...
+|_  Supported Methods: OPTIONS HEAD GET POST
+```
 
-## 5. Enumeration
+The default page and the development site responded to different hostnames. That explained why a single landing page gave an incomplete picture.
+
+## Enumeration
+{: #section-5}
 
 | Port | Service | Version |
 | --- | --- | --- |
@@ -56,16 +71,15 @@ PORT         SERVICE              VERSION
 | 22/tcp | ssh | OpenSSH 8.2p1 |
 | 80/tcp | http | Apache httpd 2.4.41 |
 
-
 - File-transfer access and permissions were relevant to the room’s exposed storage.
-- SSH mapped an administrative access surface. Its presence alone did not establish a weakness.
-- HTTP provided an application surface for further review. Where HTTP appears on multiple ports, the notes may describe different endpoints.
 
-### Exported scan observations
+### Room images
+{: #room-evidence}
 
-- The exported HTTP scan records [GET, HEAD, OPTIONS, POST]. These are observed method advertisements for the scanned endpoints.
+![Team room artwork](../assets/evidence/tryhackme-team-3.webp)
 
-## 6. Vulnerability Identification
+## Vulnerability Identification
+{: #section-6}
 
 ### Assessment and reasoning
 
@@ -73,76 +87,26 @@ Local file inclusion was a separate file-access finding. The later review of sch
 
 The notes identify local file inclusion and discuss privileged jobs. File access and task integrity require separate controls.
 
-## 7. Exploitation / Initial Access
-
-Public evidence focuses on the underlying control and potential impact.
-
-## 8. Post-Exploitation
-
-Post-access evidence is retained in the source notes.
-
-## 9. Privilege Escalation
-
-Review local privilege exposure where it applies to the finding described above.
-
-## 10. Pivoting and Internal Network Enumeration
-
-The public write-up contains no internal targets or pivoting procedure.
-
-## 11. Flag Summary
+## Flag Summary
+{: #section-11}
 
 User and root objectives appear in the notes, along with a redacted flag-format match. The extract does not associate that match with both objectives.
 
-## 12. Vulnerability Remediation
+## Vulnerability Remediation
+{: #section-12}
 
 Allowlist application file identifiers and remove untrusted write access from privileged jobs and their parent directories.
 
-## 13. Challenges and Troubleshooting
+## Key Takeaways
+{: #section-14}
 
-Check observed configuration and installed versions before drawing conclusions from service banners or advisory references.
+Check which account owns a job and who can edit each file it uses.
 
-## 14. Key Takeaways
-
-File access and task permissions should be assessed using evidence that ties the observed configuration to its security impact.
-
-## 15. References
+## References
+{: #section-15}
 
 Source: TryHackMe room notes in the original Notion CTF archive.
-
-Source: uploaded Notion HTML export, TryHackMe / Team. The write-up uses text evidence from that room.
 
 ## Disclaimer
 
 This assessment was conducted in an authorized educational lab environment for cybersecurity learning purposes.
-
-## Source transcript excerpts
-
-Selected lines from the uploaded room export. Each block comes from a separate transcript in the source.
-
-```text
-PORT   STATE SERVICE REASON         VERSION
-21/tcp open  ftp     syn-ack ttl 62 vsftpd 3.0.5
-22/tcp open  ssh     syn-ack ttl 62 OpenSSH 8.2p1 Ubuntu 4ubuntu0.13 (Ubuntu Linux; protocol 2.0)
-80/tcp open  http    syn-ack ttl 62 Apache httpd 2.4.41 ((Ubuntu))
-|_  Supported Methods: OPTIONS HEAD GET POST
-```
-
-## Room images
-
-![Team room artwork](../assets/evidence/tryhackme-team-3.webp)
-
-## Notion scan evidence
-
-Recorded scan command; punctuation follows the notes.
-
-```text
-rustscan -a <IP> — -A
-```
-
-Service observations in source order.
-
-```text
-21/tcp open  ftp
-22/tcp open  ssh
-80/tcp open  http
-```

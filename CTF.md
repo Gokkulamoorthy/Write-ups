@@ -1,29 +1,5 @@
-# CTF write-ups
+# D4rkMaN’s CTF write-ups
 
-By D4rkMaN
+[Browse and search the live archive](https://gokkulamoorthy.github.io/Write-ups/#archive) or [open the Markdown source directory](write-ups/).
 
-- [Cap · HTB](write-ups/htb-cap.md)
-- [Expressway · HTB](write-ups/htb-expressway.md)
-- [Touch · HTB](write-ups/htb-touch.md)
-- [Lookup · TryHackMe](write-ups/tryhackme-lookup.md)
-- [Startup · TryHackMe](write-ups/tryhackme-startup.md)
-- [Team · TryHackMe](write-ups/tryhackme-team.md)
-- [RootMe · TryHackMe](write-ups/tryhackme-rootme.md)
-- [Pickle Rick · TryHackMe](write-ups/tryhackme-pickle-rick.md)
-- [Daily Bugle · TryHackMe](write-ups/tryhackme-daily-bugle.md)
-- [Lo-Fi · TryHackMe](write-ups/tryhackme-lo-fi.md)
-- [Basic Pentesting · TryHackMe](write-ups/tryhackme-basic-pentesting.md)
-- [Wonderland · TryHackMe](write-ups/tryhackme-wonderland.md)
-- [Attacktive Directory · TryHackMe](write-ups/tryhackme-attacktive-directory.md)
-- [K2 · TryHackMe](write-ups/tryhackme-k2.md)
-- [The Great Disappearing Act · TryHackMe](write-ups/tryhackme-the-great-disappearing-act.md)
-- [Pyrat · TryHackMe](write-ups/tryhackme-pyrat.md)
-- [Easy Peasy · TryHackMe](write-ups/tryhackme-easy-peasy.md)
-- [Recruit · TryHackMe](write-ups/tryhackme-recruit.md)
-- [Support · TryHackMe](write-ups/tryhackme-support.md)
-- [Jump · TryHackMe](write-ups/tryhackme-jump.md)
-- [Jump Windows · TryHackMe](write-ups/tryhackme-jump-windows.md)
-- [Aftermath · Hack Smarter](write-ups/hack-smarter-aftermath.md)
-- [MaritiniAD · Hack Smarter](write-ups/hack-smarter-maritiniad.md)
-- [Dark · Hack Smarter](write-ups/hack-smarter-dark.md)
-- [ShadowGate · Hack Smarter](write-ups/hack-smarter-shadowgate.md)
+[Publishing guide](README.md) · [New room template](templates/new-room.md)

@@ -1,8 +1,19 @@
-# Daily Bugle — Write-up
+---
+layout: "room"
+title: "Daily Bugle"
+platform: "TryHackMe"
+topic: "Joomla and database security"
+summary: "The homepage identified Joomla. I needed separate evidence for the database finding and for the later root session."
+permalink: "/rooms/tryhackme-daily-bugle.html"
+---
 
-By D4rkMaN · TryHackMe
+**On this page**
 
-## 1. Lab Overview
+* Contents
+{:toc .toc}
+
+## Lab Overview
+{: #section-1}
 
 | Parameter | Details |
 | --- | --- |
@@ -10,44 +21,48 @@ By D4rkMaN · TryHackMe
 | Room | Daily Bugle |
 | Category | Joomla and database security |
 | Target | Authorized lab environment |
-| Difficulty and date | Not established in this extract |
 
-## 2. Objective
+## Objective
+{: #section-2}
 
 Review the web stack and the consequences of database exposure.
 
-## 3. Tools Used
+## Tools Used
+{: #section-3}
 
 - **rustscan** — Discover exposed ports
 - **nmap** — Identify services and versions
 - **gobuster** — Review web directory discovery
 
-## 4. Reconnaissance
+<a id="notion-scan"></a>
 
-### Enumeration
+## Reconnaissance
+{: #section-4}
 
-HTTP, SSH and MySQL were visible in the scan. Identifying Joomla focused the next review on the application and its database boundary.
+**Recorded command**
 
-**Objective** Identify the services observed in the lab scan.
-
-**Output** Normalized excerpt from the room notes.
-
-
-
-```
-PORT         SERVICE              VERSION
-22/tcp       ssh                  OpenSSH 7.4
-80/tcp       http                 Apache httpd 2.4.6
-3306/tcp     mysql                
+```text
+rustscan -a <IP> — -A
 ```
 
-**Observation** 3 distinct open port/protocol entries were recorded.
+The original notes use a typographic dash. This block preserves that transcription.
 
-**Analysis** Review the web stack and the consequences of database exposure. The result is a record of service exposure.
+**Selected scan output**
 
-**Next step** Use the service observations to scope the configuration review below.
+```text
+PORT     STATE SERVICE REASON         VERSION
+22/tcp   open  ssh     syn-ack ttl 62 OpenSSH 7.4 (protocol 2.0)
+80/tcp   open  http    syn-ack ttl 62 Apache httpd 2.4.6 ((CentOS) PHP/5.6.40)
+|_http-server-header: Apache/2.4.6 (CentOS) PHP/5.6.40
+|_http-title: Home
+|_  Supported Methods: GET HEAD POST OPTIONS
+3306/tcp open  mysql   syn-ack ttl 62 MariaDB 10.3.23 or earlier (unauthorized)
+```
 
-## 5. Enumeration
+The initial version check was inconclusive. The notes identify Joomla 3.7.0 separately, and the final identity output records root access.
+
+## Enumeration
+{: #section-5}
 
 | Port | Service | Version |
 | --- | --- | --- |
@@ -55,15 +70,13 @@ PORT         SERVICE              VERSION
 | 80/tcp | http | Apache httpd 2.4.6 |
 | 3306/tcp | mysql | Version not shown |
 
+### Room images
+{: #room-evidence}
 
-- SSH mapped an administrative access surface. Its presence alone did not establish a weakness.
-- HTTP provided an application surface for further review. Where HTTP appears on multiple ports, the notes may describe different endpoints.
+![Daily Bugle room artwork](../assets/evidence/tryhackme-daily-bugle-6.webp)
 
-### Exported scan observations
-
-- The exported HTTP scan records [GET, HEAD, OPTIONS, POST]. These are observed method advertisements for the scanned endpoints.
-
-## 6. Vulnerability Identification
+## Vulnerability Identification
+{: #section-6}
 
 ### Assessment and reasoning
 
@@ -71,84 +84,32 @@ The notes identify Joomla SQL injection under CVE-2017-8917 and later record a l
 
 The notes identify Joomla SQL injection under CVE-2017-8917. A database query boundary failure can expose application data.
 
-## 7. Exploitation / Initial Access
-
-Public evidence focuses on the underlying control and potential impact.
-
-## 8. Post-Exploitation
-
-Post-access evidence is retained in the source notes.
-
-### Identity evidence
-
-- A separate identity result in the export records root (UID 0).
-
-## 9. Privilege Escalation
-
-Review local privilege exposure where it applies to the finding described above.
-
-## 10. Pivoting and Internal Network Enumeration
-
-The public write-up contains no internal targets or pivoting procedure.
-
-## 11. Flag Summary
-
-The transcript records root identity and references user and root objectives. No flag values are published.
-
-## 12. Vulnerability Remediation
-
-Upgrade Joomla, review credential exposure, and enforce least privilege for application database accounts.
-
-## 13. Challenges and Troubleshooting
-
-Check observed configuration and installed versions before drawing conclusions from service banners or advisory references.
-
-## 14. Key Takeaways
-
-Joomla and database security should be assessed using evidence that ties the observed configuration to its security impact.
-
-## 15. References
-
-Source: TryHackMe room notes in the original Notion CTF archive.
-
-Source: uploaded Notion HTML export, TryHackMe / Daily Bugle. The write-up uses text evidence from that room and omits unreviewed figures.
-
-## Disclaimer
-
-This assessment was conducted in an authorized educational lab environment for cybersecurity learning purposes.
-
-## Source transcript excerpts
-
-Selected lines from the uploaded room export. Each block comes from a separate transcript in the source.
-
-```text
-PORT     STATE SERVICE REASON         VERSION
-22/tcp   open  ssh
-80/tcp   open  http
-|_  Supported Methods: GET HEAD POST OPTIONS
-3306/tcp open  mysql
-```
+### Final identity recorded in the lab
 
 ```text
 uid=0(root) gid=0(root) groups=0(root)
 ```
 
-## Room images
+## Flag Summary
+{: #section-11}
 
-![Daily Bugle room artwork](../assets/evidence/tryhackme-daily-bugle-6.webp)
+The transcript records root identity and references user and root objectives. No flag values are published.
 
-## Notion scan evidence
+## Vulnerability Remediation
+{: #section-12}
 
-Recorded scan command; punctuation follows the notes.
+Upgrade Joomla, review credential exposure, and enforce least privilege for application database accounts.
 
-```text
-rustscan -a <IP> — -A
-```
+## Key Takeaways
+{: #section-14}
 
-Service observations in source order.
+An application finding describes database exposure. A system identity check establishes the later host impact.
 
-```text
-22/tcp   open  ssh
-80/tcp   open  http
-3306/tcp open  mysql
-```
+## References
+{: #section-15}
+
+Source: TryHackMe room notes in the original Notion CTF archive.
+
+## Disclaimer
+
+This assessment was conducted in an authorized educational lab environment for cybersecurity learning purposes.

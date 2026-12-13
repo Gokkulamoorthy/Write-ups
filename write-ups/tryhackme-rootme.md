@@ -1,8 +1,19 @@
-# RootMe — Write-up
+---
+layout: "room"
+title: "RootMe"
+platform: "TryHackMe"
+topic: "Upload handling and local privileges"
+summary: "The application accepted an upload. The later identity output shows why file handling and local permissions both mattered."
+permalink: "/rooms/tryhackme-rootme.html"
+---
 
-By D4rkMaN · TryHackMe
+**On this page**
 
-## 1. Lab Overview
+* Contents
+{:toc .toc}
+
+## Lab Overview
+{: #section-1}
 
 | Parameter | Details |
 | --- | --- |
@@ -10,58 +21,60 @@ By D4rkMaN · TryHackMe
 | Room | RootMe |
 | Category | Upload handling and local privileges |
 | Target | Authorized lab environment |
-| Difficulty and date | Not established in this extract |
 
-## 2. Objective
+## Objective
+{: #section-2}
 
 Assess whether uploads and elevated executables preserve privilege boundaries.
 
-## 3. Tools Used
+## Tools Used
+{: #section-3}
 
 - **rustscan** — Discover exposed ports
 - **nmap** — Identify services and versions
 - **gobuster** — Review web directory discovery
 
-## 4. Reconnaissance
+<a id="notion-scan"></a>
 
-### Enumeration
+## Reconnaissance
+{: #section-4}
 
-SSH and HTTP were visible. Directory enumeration led the investigation toward the web application's upload capability.
+**Recorded command**
 
-**Objective** Identify the services observed in the lab scan.
-
-**Output** Normalized excerpt from the room notes.
-
-
-
-```
-PORT         SERVICE              VERSION
-22/tcp       ssh                  OpenSSH 8.2p1
-80/tcp       http                 Apache httpd 2.4.41
+```text
+rustscan -a 10.48.181.103 -- -A
 ```
 
-**Observation** 2 distinct open port/protocol entries were recorded.
+**Selected scan output**
 
-**Analysis** Assess whether uploads and elevated executables preserve privilege boundaries. The result is a record of service exposure.
+```text
+PORT   STATE SERVICE REASON         VERSION
+22/tcp open  ssh     syn-ack ttl 62 OpenSSH 8.2p1 Ubuntu 4ubuntu0.13 (Ubuntu Linux; protocol 2.0)
+80/tcp open  http    syn-ack ttl 62 Apache httpd 2.4.41 ((Ubuntu))
+|_http-title: HackIT - Home
+|_  Supported Methods: GET HEAD POST OPTIONS
+|_http-server-header: Apache/2.4.41 (Ubuntu)
+```
 
-**Next step** Use the service observations to scope the configuration review below.
+The green upload confirmation establishes storage. The session evidence is what establishes execution, and the final identity check establishes root access.
 
-## 5. Enumeration
+## Enumeration
+{: #section-5}
 
 | Port | Service | Version |
 | --- | --- | --- |
 | 22/tcp | ssh | OpenSSH 8.2p1 |
 | 80/tcp | http | Apache httpd 2.4.41 |
 
+### Room images
+{: #room-evidence}
 
-- SSH mapped an administrative access surface. Its presence alone did not establish a weakness.
-- HTTP provided an application surface for further review. Where HTTP appears on multiple ports, the notes may describe different endpoints.
+![RootMe terminal artwork](../assets/evidence/tryhackme-rootme-4.webp)
 
-### Exported scan observations
+![RootMe lab upload form confirming a successful upload](../assets/evidence/tryhackme-rootme-43.webp)
 
-- The exported HTTP scan records [GET, HEAD, OPTIONS, POST]. These are observed method advertisements for the scanned endpoints.
-
-## 6. Vulnerability Identification
+## Vulnerability Identification
+{: #section-6}
 
 ### Assessment and reasoning
 
@@ -69,81 +82,32 @@ The initial finding crossed the upload-to-execution boundary. Local review then 
 
 An upload feature can create code execution risk when storage and execution are combined. Elevated file permissions increase local impact.
 
-## 7. Exploitation / Initial Access
+### Final identity recorded in the lab
 
-Public evidence focuses on the underlying control and potential impact.
+```text
+uid=0(root)
+```
 
-## 8. Post-Exploitation
-
-Post-access evidence is retained in the source notes.
-
-### Identity evidence
-
-- The exported transcript shows the web service identity www-data (UID 33).
-- A separate identity result in the export records root (UID 0).
-
-## 9. Privilege Escalation
-
-Review local privilege exposure where it applies to the finding described above.
-
-## 10. Pivoting and Internal Network Enumeration
-
-The public write-up contains no internal targets or pivoting procedure.
-
-## 11. Flag Summary
+## Flag Summary
+{: #section-11}
 
 The transcript records UID 0 and contains a flag-format value. The value is redacted.
 
-## 12. Vulnerability Remediation
+## Vulnerability Remediation
+{: #section-12}
 
 Store uploads outside executable paths and review SUID assignments against an approved baseline.
 
-## 13. Challenges and Troubleshooting
+## Key Takeaways
+{: #section-14}
 
-Check observed configuration and installed versions before drawing conclusions from service banners or advisory references.
+Separate file storage from executable content and review elevated programs independently.
 
-## 14. Key Takeaways
-
-Upload handling and local privileges should be assessed using evidence that ties the observed configuration to its security impact.
-
-## 15. References
+## References
+{: #section-15}
 
 Source: TryHackMe room notes in the original Notion CTF archive.
-
-Source: uploaded Notion HTML export, TryHackMe / RootMe. The write-up uses text evidence from that room and omits unreviewed figures.
 
 ## Disclaimer
 
 This assessment was conducted in an authorized educational lab environment for cybersecurity learning purposes.
-
-## Source transcript excerpts
-
-Selected lines from the uploaded room export. Each block comes from a separate transcript in the source.
-
-```text
-PORT   STATE SERVICE REASON         VERSION
-22/tcp open  ssh     syn-ack ttl 62 OpenSSH 8.2p1 Ubuntu 4ubuntu0.13 (Ubuntu Linux; protocol 2.0)
-80/tcp open  http    syn-ack ttl 62 Apache httpd 2.4.41 ((Ubuntu))
-|_  Supported Methods: GET HEAD POST OPTIONS
-```
-
-## Room images
-
-![RootMe terminal artwork](../assets/evidence/tryhackme-rootme-4.webp)
-
-![RootMe lab upload form confirming a successful upload](../assets/evidence/tryhackme-rootme-43.webp)
-
-## Notion scan evidence
-
-Recorded scan command; punctuation follows the notes.
-
-```text
-rustscan -a 10.48.181.103 -- -A
-```
-
-Service observations in source order.
-
-```text
-22/tcp open  ssh
-80/tcp open  http
-```

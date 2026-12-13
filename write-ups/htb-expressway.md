@@ -1,8 +1,19 @@
-# Expressway — Write-up
+---
+layout: "room"
+title: "Expressway"
+platform: "HTB"
+topic: "Linux privilege management"
+summary: "The TCP scan showed SSH. The UDP results added an IPsec service on port 500 and changed the picture of the host."
+permalink: "/rooms/htb-expressway.html"
+---
 
-By D4rkMaN · HTB
+**On this page**
 
-## 1. Lab Overview
+* Contents
+{:toc .toc}
+
+## Lab Overview
+{: #section-1}
 
 | Parameter | Details |
 | --- | --- |
@@ -10,29 +21,54 @@ By D4rkMaN · HTB
 | Room | Expressway |
 | Category | Linux privilege management |
 | Target | Authorized lab environment |
-| Difficulty and date | Not established in this extract |
 
-## 2. Objective
+## Objective
+{: #section-2}
 
 Assess exposed services and local privilege boundaries.
 
-## 3. Tools Used
+## Tools Used
+{: #section-3}
 
-Tools are not independently identified in this text extract.
+Nmap recorded the TCP and UDP results. The room notes also identify ike-scan.
 
-## 4. Reconnaissance
+<a id="notion-scan"></a>
 
-### Enumeration
+## Reconnaissance
+{: #section-4}
 
-The notes start by mapping network exposure before moving to the local sudo package. Once examining local privileges, package identity and vendor patch status become more important than the remote service banners.
+**Recorded command**
 
-Scope is limited to the room’s designated environment.
+```text
+nmap -sU 10.10.11.87
+```
 
-## 5. Enumeration
+**Selected scan output**
 
-Services or protocols referenced in the notes: HTTP, SSH.
+```text
+PORT     STATE         SERVICE
+68/udp   open|filtered dhcpc
+69/udp   open|filtered tftp
+500/udp  open          isakmp
+4500/udp open|filtered nat-t-ike
+```
 
-## 6. Vulnerability Identification
+The UDP screenshot distinguishes open from open-or-filtered. Only port 500 has an unambiguous open result among the listed UDP ports.
+
+## Enumeration
+{: #section-5}
+
+The TCP screenshot records SSH on port 22. The UDP scan adds ISAKMP on port 500.
+
+### Room images
+{: #room-evidence}
+
+![UDP results distinguish open port 500 from open or filtered ports 68, 69 and 4500](../assets/evidence/htb-expressway-udp.webp)
+
+![Expressway TCP scan showing SSH on port 22](../assets/evidence/htb-expressway-16.webp)
+
+## Vulnerability Identification
+{: #section-6}
 
 ### Assessment and reasoning
 
@@ -40,56 +76,26 @@ CVE-2025-32463 is the issue named in the notes. Review the installed sudo build 
 
 The notes identify CVE-2025-32463 in sudo. Local privilege impact depends on the installed build and vendor patch status.
 
-## 7. Exploitation / Initial Access
-
-Public evidence focuses on the underlying control and potential impact.
-
-## 8. Post-Exploitation
-
-Post-access evidence is retained in the source notes.
-
-## 9. Privilege Escalation
-
-Review local privilege exposure where it applies to the finding described above.
-
-## 10. Pivoting and Internal Network Enumeration
-
-The public write-up contains no internal targets or pivoting procedure.
-
-## 11. Flag Summary
+## Flag Summary
+{: #section-11}
 
 The source extract identifies the local privilege finding. It does not independently confirm a flag outcome.
 
-## 12. Vulnerability Remediation
+## Vulnerability Remediation
+{: #section-12}
 
 Update sudo using vendor packages and verify the installed build and sudo policy.
 
-## 13. Challenges and Troubleshooting
+## Key Takeaways
+{: #section-14}
 
-Check observed configuration and installed versions before drawing conclusions from service banners or advisory references.
+Record protocol and state together. A tentative UDP response carries less weight than a confirmed open service.
 
-## 14. Key Takeaways
-
-Linux privilege management should be assessed using evidence that ties the observed configuration to its security impact.
-
-## 15. References
+## References
+{: #section-15}
 
 Source: HTB room notes in the original Notion CTF archive.
-
-Source: uploaded Notion HTML export, HTB / Expressway. The write-up uses text evidence from that room and omits unreviewed figures.
 
 ## Disclaimer
 
 This assessment was conducted in an authorized educational lab environment for cybersecurity learning purposes.
-
-## Room images
-
-![Expressway TCP scan showing SSH on port 22](../assets/evidence/htb-expressway-16.webp)
-
-## Notion scan evidence
-
-Service observations in source order.
-
-```text
-Port 500 open isakmp - Internet Key Exchange (IKE) protocol in IPsec VPNs
-```

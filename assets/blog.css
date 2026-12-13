@@ -1,0 +1,71 @@
+
+:root{color-scheme:dark;--bg:#090f14;--panel:#101b23;--line:#29434c;--bright:#7ef5c0;--ink:#e9f4f1;--muted:#a1b7b8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 system-ui,sans-serif}
+a{color:var(--bright)}
+a:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--bright);outline-offset:4px}
+.wrap{width:min(1100px,92%);margin:auto}
+header{border-bottom:1px solid var(--line)}
+nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:1rem 0}
+nav a{text-decoration:none}
+nav div{display:flex;gap:1rem;flex-wrap:wrap}
+.brand,h2,h3,small,label,.tag{font-family:ui-monospace,monospace}
+.hero{padding:5rem 0 4rem;background:radial-gradient(ellipse at 75% 40%,#14352e,transparent 55%),repeating-linear-gradient(0deg,transparent 0 31px,#15242c 32px),repeating-linear-gradient(90deg,transparent 0 31px,#15242c 32px)}
+h1{font-size:clamp(3rem,11vw,7.5rem);line-height:1;margin:.2em 0;letter-spacing:-.08em}
+.hero p{max-width:42rem}
+.tag,small{color:var(--bright)}
+.hero a{display:inline-block;background:var(--bright);color:#07140f;padding:.55rem 1rem;text-decoration:none;font-weight:700}
+.collection,#templates{padding:1.4rem 0;scroll-margin:1rem}
+h2{font-size:1.65rem;margin:0 0 .8rem}
+h3{color:var(--bright);font-size:1rem;margin-bottom:.2rem}
+p{margin:.35rem 0 1rem}
+label{display:block;margin:2rem 0 .3rem}
+input{width:min(100%,36rem);padding:.65rem;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:4px;font:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:.75rem;align-items:start}
+.card,.template{background:var(--panel);border:1px solid var(--line);border-radius:6px}
+.template{margin:.8rem 0}
+summary{cursor:pointer;padding:1rem;font-weight:700}
+summary:hover{color:var(--bright)}
+summary small{display:block;margin-left:1rem;font-weight:400}
+.inside{padding:0 1rem 1rem;overflow-x:auto;color:var(--muted)}
+table{width:100%;border-collapse:collapse}
+th,td{border:1px solid var(--line);text-align:left;padding:.45rem;vertical-align:top}
+footer{border-top:1px solid var(--line);color:var(--muted);padding:1.5rem 0;margin-top:2rem}
+[hidden]{display:none!important}
+
+.skip{position:absolute;left:1rem;top:0;transform:translateY(-160%);background:var(--bg);padding:.5rem;z-index:2}
+.skip:focus{transform:none}
+.room{max-width:850px;padding:2rem 0}
+.room h1{font-size:clamp(2.3rem,7vw,4.5rem);letter-spacing:-.045em}
+.room section{margin:2rem 0;scroll-margin-top:1rem}
+.room h2{font-size:1.35rem}
+.toc{display:block;background:var(--panel);border:1px solid var(--line);padding:1rem 1.5rem;margin-top:2rem}
+.toc a{text-decoration:underline}
+.toc ol{columns:2;padding-left:1.4rem}
+.table-wrap{overflow-x:auto}
+pre{overflow:auto;background:var(--panel);border:1px solid var(--line);padding:1rem}
+a:focus-visible{outline-offset:4px}
+@media(max-width:620px){.toc ol{columns:1}
+}
+.lab-cards{list-style:none;margin:0;padding:0}
+.lab-cards a{display:block;padding:1rem;text-decoration:none;color:var(--ink);border-radius:6px}
+.lab-cards a:hover{text-decoration:underline}
+.lab-cards small{display:block;margin-top:.3rem}
+
+#certificate iframe { display:block; width:min(100%,800px); height:auto; aspect-ratio:4/3; min-height:340px; border:1px solid var(--line); border-radius:6px }
+.room img { display:block; max-width:100%; height:auto; margin:1rem 0 }
+.room h2 { margin-top:2rem; scroll-margin-top:1rem }
+.room { overflow-wrap:anywhere }
+.room pre { width:max-content; min-width:100%; margin:0; overflow:visible; box-sizing:border-box }
+.room .table-wrap { margin:1rem 0 }
+.table-wrap:focus-visible { outline:2px solid var(--bright) }
+.toc li { break-inside:avoid }
+.lab-cards .card, .lab-cards a { height:100% }
+.lab-cards p { color:var(--muted); margin:.5rem 0 0 }
+.lab-cards { align-items:stretch }
+#archive, #certificate { scroll-margin-top:1rem }
+@media(max-width:620px) {
+  .hero { padding:3rem 0 }
+  .room h1 { font-size:clamp(2rem,9vw,3rem) }
+  nav div { gap:.75rem }
+}

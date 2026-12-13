@@ -1,8 +1,19 @@
-# Lo-Fi — Write-up
+---
+layout: "room"
+title: "Lo-Fi"
+platform: "TryHackMe"
+topic: "Local file inclusion"
+summary: "The music site returned files beyond its intended song pages. The failed filename guesses helped explain what the application was actually reading."
+permalink: "/rooms/tryhackme-lo-fi.html"
+---
 
-By D4rkMaN · TryHackMe
+**On this page**
 
-## 1. Lab Overview
+* Contents
+{:toc .toc}
+
+## Lab Overview
+{: #section-1}
 
 | Parameter | Details |
 | --- | --- |
@@ -10,57 +21,61 @@ By D4rkMaN · TryHackMe
 | Room | Lo-Fi |
 | Category | Local file inclusion |
 | Target | Authorized lab environment |
-| Difficulty and date | Not established in this extract |
 
-## 2. Objective
+## Objective
+{: #section-2}
 
 Review how the web application handles requests for files.
 
-## 3. Tools Used
+## Tools Used
+{: #section-3}
 
 - **rustscan** — Discover exposed ports
 - **nmap** — Identify services and versions
 
-## 4. Reconnaissance
+<a id="notion-scan"></a>
 
-### Enumeration
+## Reconnaissance
+{: #section-4}
 
-The scan identified SSH and HTTP. The investigation narrowed to web requests that select files.
+**Recorded command**
 
-**Objective** Identify the services observed in the lab scan.
-
-**Output** Normalized excerpt from the room notes.
-
-
-
-```
-PORT         SERVICE              VERSION
-22/tcp       ssh                  OpenSSH 8.2p1
-80/tcp       http                 Apache httpd 2.2.22
+```text
+rustscan -a <IP> — -A
 ```
 
-**Observation** 2 distinct open port/protocol entries were recorded.
+The original notes use a typographic dash. This block preserves that transcription.
 
-**Analysis** Review how the web application handles requests for files. The result is a record of service exposure.
+**Selected scan output**
 
-**Next step** Use the service observations to scope the configuration review below.
+```text
+PORT   STATE SERVICE REASON         VERSION
+22/tcp open  ssh     syn-ack ttl 62 OpenSSH 8.2p1 Ubuntu 4ubuntu0.4 (Ubuntu Linux; protocol 2.0)
+80/tcp open  http    syn-ack ttl 61 Apache httpd 2.2.22 ((Ubuntu))
+|_  Supported Methods: GET POST OPTIONS
+|_http-title: Lo-Fi Music
+|_http-server-header: Apache/2.2.22 (Ubuntu)
+```
 
-## 5. Enumeration
+My first guesses about the objective filename failed. The application’s response differentiated a missing file from a successful read.
+
+## Enumeration
+{: #section-5}
 
 | Port | Service | Version |
 | --- | --- | --- |
 | 22/tcp | ssh | OpenSSH 8.2p1 |
 | 80/tcp | http | Apache httpd 2.2.22 |
 
+### Room images
+{: #room-evidence}
 
-- SSH mapped an administrative access surface. Its presence alone did not establish a weakness.
-- HTTP provided an application surface for further review. Where HTTP appears on multiple ports, the notes may describe different endpoints.
+![Lo-Fi headphones artwork](../assets/evidence/tryhackme-lo-fi-7.webp)
 
-### Exported scan observations
+![Lo-Fi music application landing page](../assets/evidence/tryhackme-lo-fi-49.webp)
 
-- The exported HTTP scan records [GET, OPTIONS, POST]. These are observed method advertisements for the scanned endpoints.
-
-## 6. Vulnerability Identification
+## Vulnerability Identification
+{: #section-6}
 
 ### Assessment and reasoning
 
@@ -68,76 +83,26 @@ The notes describe local file inclusion. The finding concerns which files the ap
 
 Local file inclusion indicates that a request can reach files outside the intended application resource set.
 
-## 7. Exploitation / Initial Access
+## Flag Summary
+{: #section-11}
 
-Public evidence focuses on the underlying control and potential impact.
+The room notes report a successful read of the flag file. The value is redacted.
 
-## 8. Post-Exploitation
-
-Post-access evidence is retained in the source notes.
-
-## 9. Privilege Escalation
-
-Review local privilege exposure where it applies to the finding described above.
-
-## 10. Pivoting and Internal Network Enumeration
-
-The public write-up contains no internal targets or pivoting procedure.
-
-## 11. Flag Summary
-
-The notes reference a flag file. The public evidence records the file-read finding and omits the flag value.
-
-## 12. Vulnerability Remediation
+## Vulnerability Remediation
+{: #section-12}
 
 Map input to fixed resource identifiers and limit filesystem permissions of the web service.
 
-## 13. Challenges and Troubleshooting
+## Key Takeaways
+{: #section-14}
 
-Check observed configuration and installed versions before drawing conclusions from service banners or advisory references.
+Map a short list of track identifiers to approved files and keep application data outside that set.
 
-## 14. Key Takeaways
-
-Local file inclusion should be assessed using evidence that ties the observed configuration to its security impact.
-
-## 15. References
+## References
+{: #section-15}
 
 Source: TryHackMe room notes in the original Notion CTF archive.
-
-Source: uploaded Notion HTML export, TryHackMe / Lo-Fi. The write-up uses text evidence from that room and omits unreviewed figures.
 
 ## Disclaimer
 
 This assessment was conducted in an authorized educational lab environment for cybersecurity learning purposes.
-
-## Source transcript excerpts
-
-Selected lines from the uploaded room export. Each block comes from a separate transcript in the source.
-
-```text
-PORT   STATE SERVICE REASON         VERSION
-22/tcp open  ssh     syn-ack ttl 62 OpenSSH 8.2p1 Ubuntu 4ubuntu0.4 (Ubuntu Linux; protocol 2.0)
-80/tcp open  http    syn-ack ttl 61 Apache httpd 2.2.22 ((Ubuntu))
-|_  Supported Methods: GET POST OPTIONS
-```
-
-## Room images
-
-![Lo-Fi headphones artwork](../assets/evidence/tryhackme-lo-fi-7.webp)
-
-![Lo-Fi music application landing page](../assets/evidence/tryhackme-lo-fi-49.webp)
-
-## Notion scan evidence
-
-Recorded scan command; punctuation follows the notes.
-
-```text
-rustscan -a <IP> — -A
-```
-
-Service observations in source order.
-
-```text
-22/tcp open  ssh
-80/tcp open  http
-```

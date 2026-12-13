@@ -1,12 +1,19 @@
-# The Great Disappearing Act — Write-up
+---
+layout: "room"
+title: "The Great Disappearing Act"
+platform: "TryHackMe"
+topic: "Linux application and host controls"
+summary: "Several ports returned the HopSec Asylum console title. Their HTTP responses differed even when the titles matched."
+permalink: "/rooms/tryhackme-the-great-disappearing-act.html"
+---
 
-By D4rkMaN · TryHackMe
+**On this page**
 
-## Room walkthrough
+* Contents
+{:toc .toc}
 
-The scan listed SSH and web services, including several high-numbered ports. Some labels were tentative. The HTTP method responses varied across endpoints, which makes a single host-wide description misleading. The later transcript turned to local execution and sudo. It supports a review of host permissions, while the flag outcome remains unconfirmed.
-
-## 1. Lab Overview
+## Lab Overview
+{: #section-1}
 
 | Parameter | Details |
 | --- | --- |
@@ -14,49 +21,57 @@ The scan listed SSH and web services, including several high-numbered ports. Som
 | Room | The Great Disappearing Act |
 | Category | Linux application and host controls |
 | Target | Authorized lab environment |
-| Difficulty and date | Not established in this extract |
 
-## 2. Objective
+## Objective
+{: #section-2}
 
 Review the relationship between the exposed application and host privileges.
 
-## 3. Tools Used
+## Tools Used
+{: #section-3}
 
-Tools are not independently identified in this text extract.
+The export includes service results without a scanner invocation.
 
-## 4. Reconnaissance
+<a id="room-evidence"></a>
+<a id="notion-scan"></a>
 
-### Enumeration
+## Reconnaissance
+{: #section-4}
 
-The recorded services extend beyond standard HTTP and SSH ports. Some entries were labeled unknown or tentative by the scanner, so those labels were starting points for inspection.
+**Selected scan output**
 
-**Objective** Identify the services observed in the lab scan.
-
-**Output** Normalized excerpt from the room notes.
-
-
-
+```text
+PORT      STATE SERVICE         REASON         VERSION
+22/tcp    open  ssh             syn-ack ttl 62 OpenSSH 9.6p1 Ubuntu 3ubuntu13.14 (Ubuntu Linux; protocol 2.0)
+80/tcp    open  http            syn-ack ttl 62 nginx 1.24.0 (Ubuntu)
+|_  Supported Methods: GET HEAD
+|_http-server-header: nginx/1.24.0 (Ubuntu)
+|_http-title: HopSec Asylum - Security Console
+8000/tcp  open  http-alt        syn-ack ttl 61
+|_  Supported Methods: GET HEAD OPTIONS
+8080/tcp  open  http            syn-ack ttl 62 SimpleHTTPServer 0.6 (Python 3.12.3)
+|_  Supported Methods: GET HEAD
+|_http-server-header: SimpleHTTP/0.6 Python/3.12.3
+|_http-title: HopSec Asylum - Security Console
+9001/tcp  open  tor-orport?     syn-ack ttl 62
+13400/tcp open  hadoop-datanode syn-ack ttl 62 Apache Hadoop 1.24.0 (Ubuntu)
+|_  Supported Methods: GET HEAD
+|_http-title: HopSec Asylum \xE2\x80\x93 Facility Video Portal
+13401/tcp open  http            syn-ack ttl 62 Werkzeug httpd 3.1.3 (Python 3.12.3)
+|_http-server-header: Werkzeug/3.1.3 Python/3.12.3
+|_http-title: 404 Not Found
+13402/tcp open  http            syn-ack ttl 62 nginx 1.24.0 (Ubuntu)
+|_  Supported Methods: GET HEAD
+|_http-title: Welcome to nginx!
+|_http-server-header: nginx/1.24.0 (Ubuntu)
+13403/tcp open  unknown         syn-ack ttl 62
+13404/tcp open  unknown         syn-ack ttl 62
 ```
-PORT         SERVICE              VERSION
-22/tcp       ssh                  OpenSSH 9.6p1
-80/tcp       http                 nginx 1.24.0
-8000/tcp     http-alt             
-8080/tcp     http                 SimpleHTTPServer 0.6
-9001/tcp     tor-orport?          
-13400/tcp    hadoop-datanode      
-13401/tcp    http                 
-13402/tcp    http                 nginx 1.24.0
-13403/tcp    unknown              
-13404/tcp    unknown              
-```
 
-**Observation** 10 distinct open port/protocol entries were recorded.
+Matching page titles made the endpoints look interchangeable. I kept the per-port responses together to preserve the differences.
 
-**Analysis** Review the relationship between the exposed application and host privileges. The result is a record of service exposure.
-
-**Next step** Use the service observations to scope the configuration review below.
-
-## 5. Enumeration
+## Enumeration
+{: #section-5}
 
 | Port | Service | Version |
 | --- | --- | --- |
@@ -71,101 +86,33 @@ PORT         SERVICE              VERSION
 | 13403/tcp | unknown | Version not shown |
 | 13404/tcp | unknown | Version not shown |
 
-
-- SSH mapped an administrative access surface. Its presence alone did not establish a weakness.
-- HTTP provided an application surface for further review. Where HTTP appears on multiple ports, the notes may describe different endpoints.
 - The scan identified a possible alternate HTTP endpoint.
 
-### Exported scan observations
+## Vulnerability Identification
+{: #section-6}
 
-- The exported HTTP scan records [GET, HEAD] and [GET, HEAD, OPTIONS]. These are observed method advertisements for the scanned endpoints.
+The scan listed SSH and web services, including several high-numbered ports. Some labels were tentative. The HTTP method responses varied across endpoints, which makes a single host-wide description misleading. The later transcript turned to local execution and sudo. It supports a review of host permissions, while the flag outcome remains unconfirmed.
 
-## 6. Vulnerability Identification
-
-### Assessment and reasoning
-
-The notes discuss local application and host permissions. Compare what each service exposes with the rights of its process identity.
-
-The notes cover HTTP, SSH and sudo. The public evidence here supports a review of the application-to-host boundary.
-
-## 7. Exploitation / Initial Access
-
-Public evidence focuses on the underlying control and potential impact.
-
-## 8. Post-Exploitation
-
-Post-access evidence is retained in the source notes.
-
-## 9. Privilege Escalation
-
-Review local privilege exposure where it applies to the finding described above.
-
-## 10. Pivoting and Internal Network Enumeration
-
-The public write-up contains no internal targets or pivoting procedure.
-
-## 11. Flag Summary
+## Flag Summary
+{: #section-11}
 
 No flag capture is confirmed in the published evidence.
 
-## 12. Vulnerability Remediation
+## Vulnerability Remediation
+{: #section-12}
 
 Restrict administrative access and periodically audit the rights assigned to application identities.
 
-## 13. Challenges and Troubleshooting
+## Key Takeaways
+{: #section-14}
 
-Check observed configuration and installed versions before drawing conclusions from service banners or advisory references.
+Tie observations to a specific endpoint before drawing conclusions about the whole host.
 
-## 14. Key Takeaways
-
-Linux application and host controls should be assessed using evidence that ties the observed configuration to its security impact.
-
-## 15. References
+## References
+{: #section-15}
 
 Source: TryHackMe room notes in the original Notion CTF archive.
-
-Source: uploaded Notion HTML export, TryHackMe / The Great Disappearing Act. The write-up uses text evidence from that room.
 
 ## Disclaimer
 
 This assessment was conducted in an authorized educational lab environment for cybersecurity learning purposes.
-
-## Source transcript excerpts
-
-Selected lines from the uploaded room export. Each block comes from a separate transcript in the source.
-
-```text
-PORT      STATE SERVICE         REASON         VERSION
-22/tcp    open  ssh             syn-ack ttl 62 OpenSSH 9.6p1 Ubuntu 3ubuntu13.14 (Ubuntu Linux; protocol 2.0)
-80/tcp    open  http            syn-ack ttl 62 nginx 1.24.0 (Ubuntu)
-|_  Supported Methods: GET HEAD
-8000/tcp  open  http-alt        syn-ack ttl 61
-|_  Supported Methods: GET HEAD OPTIONS
-8080/tcp  open  http
-|_  Supported Methods: GET HEAD
-9001/tcp  open  tor-orport?     syn-ack ttl 62
-13400/tcp open  hadoop-datanode
-|_  Supported Methods: GET HEAD
-13401/tcp open  http
-13402/tcp open  http            syn-ack ttl 62 nginx 1.24.0 (Ubuntu)
-|_  Supported Methods: GET HEAD
-13403/tcp open  unknown         syn-ack ttl 62
-13404/tcp open  unknown         syn-ack ttl 62
-```
-
-## Notion scan evidence
-
-Service observations in source order.
-
-```text
-22/tcp    open  ssh
-80/tcp    open  http
-8000/tcp  open  http-alt
-8080/tcp  open  http
-9001/tcp  open  tor-orport?
-13400/tcp open  hadoop-datanode
-13401/tcp open  http
-13402/tcp open  http
-13403/tcp open  unknown
-13404/tcp open  unknown
-```

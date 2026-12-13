@@ -1,12 +1,19 @@
-# Support — Write-up
+---
+layout: "room"
+title: "Support"
+platform: "TryHackMe"
+topic: "Web and remote administration"
+summary: "A helpdesk user could see an admin link. A later confirmation banner provided stronger evidence of administrative access."
+permalink: "/rooms/tryhackme-support.html"
+---
 
-By D4rkMaN · TryHackMe
+**On this page**
 
-## Room walkthrough
+* Contents
+{:toc .toc}
 
-The investigation moved from SSH and HTTP discovery into the helpdesk application. The screenshots distinguish an ordinary helpdesk screen, a visible admin-panel entry, and a later administrative-access confirmation. Those are three different observations: seeing a link alone does not prove access. The source records a flag-format value, which is redacted.
-
-## 1. Lab Overview
+## Lab Overview
+{: #section-1}
 
 | Parameter | Details |
 | --- | --- |
@@ -14,129 +21,81 @@ The investigation moved from SSH and HTTP discovery into the helpdesk applicatio
 | Room | Support |
 | Category | Web and remote administration |
 | Target | Authorized lab environment |
-| Difficulty and date | Not established in this extract |
 
-## 2. Objective
+## Objective
+{: #section-2}
 
 Map the services described in the lab notes and review access controls.
 
-## 3. Tools Used
+## Tools Used
+{: #section-3}
 
 - **rustscan** — Discover exposed ports
 - **gobuster** — Review web directory discovery
 - **ffuf** — Review web discovery results
 
-## 4. Reconnaissance
+<a id="notion-scan"></a>
 
-### Enumeration
+## Reconnaissance
+{: #section-4}
 
-The notes record SSH and HTTP and refer to web discovery tooling. This separated reachable administrative access from the application review.
+**Recorded command**
 
-**Objective** Identify the services observed in the lab scan.
-
-**Output** Normalized excerpt from the room notes.
-
-
-
-```
-PORT         SERVICE              VERSION
-22/tcp       ssh                  OpenSSH 9.6p1
-80/tcp       http                 Apache httpd 2.4.58
+```text
+rustscan -a 10.49.155.55 -- -A
 ```
 
-**Observation** 2 distinct open port/protocol entries were recorded.
-
-**Analysis** Map the services described in the lab notes and review access controls. The result is a record of service exposure.
-
-**Next step** Use the service observations to scope the configuration review below.
-
-## 5. Enumeration
-
-| Port | Service | Version |
-| --- | --- | --- |
-| 22/tcp | ssh | OpenSSH 9.6p1 |
-| 80/tcp | http | Apache httpd 2.4.58 |
-
-
-- SSH mapped an administrative access surface. Its presence alone did not establish a weakness.
-- HTTP provided an application surface for further review. Where HTTP appears on multiple ports, the notes may describe different endpoints.
-
-### Exported scan observations
-
-- The exported HTTP scan records [GET, HEAD, OPTIONS, POST]. These are observed method advertisements for the scanned endpoints.
-
-## 6. Vulnerability Identification
-
-### Assessment and reasoning
-
-The service evidence describes the accessible surface. Specific access or permission claims require corroboration from the later transcript.
-
-The notes identify HTTP and SSH. The public record here does not establish a specific vulnerability.
-
-## 7. Exploitation / Initial Access
-
-Public evidence focuses on the underlying control and potential impact.
-
-## 8. Post-Exploitation
-
-Post-access evidence is retained in the source notes.
-
-## 9. Privilege Escalation
-
-Review local privilege exposure where it applies to the finding described above.
-
-## 10. Pivoting and Internal Network Enumeration
-
-The public write-up contains no internal targets or pivoting procedure.
-
-## 11. Flag Summary
-
-A flag-format value is present in the source notes and omitted here.
-
-## 12. Vulnerability Remediation
-
-Restrict administration, harden authentication and review service logs for unusual access.
-
-## 13. Challenges and Troubleshooting
-
-Check observed configuration and installed versions before drawing conclusions from service banners or advisory references.
-
-## 14. Key Takeaways
-
-Web and remote administration should be assessed using evidence that ties the observed configuration to its security impact.
-
-## 15. References
-
-Source: TryHackMe room notes in the original Notion CTF archive.
-
-Source: uploaded Notion HTML export, TryHackMe / Support. The write-up uses text evidence from that room and omits unreviewed figures.
-
-## Disclaimer
-
-This assessment was conducted in an authorized educational lab environment for cybersecurity learning purposes.
-
-## Source transcript excerpts
-
-Selected lines from the uploaded room export. Each block comes from a separate transcript in the source.
+**Selected scan output**
 
 ```text
 PORT   STATE SERVICE REASON         VERSION
 22/tcp open  ssh     syn-ack ttl 62 OpenSSH 9.6p1 Ubuntu 3ubuntu13.11 (Ubuntu Linux; protocol 2.0)
 80/tcp open  http    syn-ack ttl 62 Apache httpd 2.4.58 ((Ubuntu))
 |_  Supported Methods: GET HEAD POST OPTIONS
+|_http-server-header: Apache/2.4.58 (Ubuntu)
+|_http-title: Support Operations Panel
 ```
 
-## Notion scan evidence
+The first dashboard exposed the link. Only the later confirmation showed that the application had accepted the administrator session.
 
-Recorded scan command; punctuation follows the notes.
+## Enumeration
+{: #section-5}
 
-```text
-rustscan -a 10.49.155.55 -- -A
-```
+| Port | Service | Version |
+| --- | --- | --- |
+| 22/tcp | ssh | OpenSSH 9.6p1 |
+| 80/tcp | http | Apache httpd 2.4.58 |
 
-Service observations in source order.
+### Room images
+{: #room-evidence}
 
-```text
-22/tcp open  ssh
-80/tcp open  http
-```
+![Helpdesk dashboard showing the IT Admin Panel link before administrative access was confirmed](../assets/evidence/tryhackme-support-dashboard.webp)
+
+## Vulnerability Identification
+{: #section-6}
+
+The investigation moved from SSH and HTTP discovery into the helpdesk application. The screenshots distinguish an ordinary helpdesk screen, a visible admin-panel entry, and a later administrative-access confirmation. Those are three different observations: seeing a link alone does not prove access. The source records a flag-format value, which is redacted.
+
+## Flag Summary
+{: #section-11}
+
+The dashboard confirms administrator access and displays the admin flag. Its value is redacted.
+
+## Vulnerability Remediation
+{: #section-12}
+
+Restrict administration, harden authentication and review service logs for unusual access.
+
+## Key Takeaways
+{: #section-14}
+
+Enforce authorization on every privileged action, including requests made outside the dashboard.
+
+## References
+{: #section-15}
+
+Source: TryHackMe room notes in the original Notion CTF archive.
+
+## Disclaimer
+
+This assessment was conducted in an authorized educational lab environment for cybersecurity learning purposes.

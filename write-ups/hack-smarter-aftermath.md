@@ -1,12 +1,20 @@
-# Aftermath — Write-up
+---
+layout: "room"
+title: "Aftermath"
+platform: "Hack Smarter"
+topic: "Roundcube webmail"
+summary: "The Roundcube About dialog identified version 1.5.9. Later terminal output recorded both the web account and root access."
+permalink: "/rooms/hack-smarter-aftermath.html"
+featured: 3
+---
 
-By D4rkMaN · Hack Smarter
+**On this page**
 
-## Room walkthrough
+* Contents
+{:toc .toc}
 
-Postfix and the Roundcube web interface pointed to the same mail environment. The application’s About dialog reports Roundcube 1.5.9. The transcript later records execution as the web service account and a successful read of the user objective. A final identity check reports UID 0. This establishes root access, while a root flag read remains undocumented.
-
-## 1. Lab Overview
+## Lab Overview
+{: #section-1}
 
 | Parameter | Details |
 | --- | --- |
@@ -14,44 +22,49 @@ Postfix and the Roundcube web interface pointed to the same mail environment. Th
 | Room | Aftermath |
 | Category | Roundcube webmail |
 | Target | Authorized lab environment |
-| Difficulty and date | Not established in this extract |
 
-## 2. Objective
+## Objective
+{: #section-2}
 
 Review webmail application exposure and host privileges.
 
-## 3. Tools Used
+## Tools Used
+{: #section-3}
 
 - **RustScan and Nmap** — Identify ports, service versions, and advertised SMTP and HTTP capabilities.
 - **Gobuster** — Discover the Roundcube webmail route.
 - **SMTP verification and local permission review** — Check account disclosure and review the web service account’s administrative permissions.
 
-## 4. Reconnaissance
+<a id="notion-scan"></a>
 
-### Enumeration
+## Reconnaissance
+{: #section-4}
 
-SSH, SMTP and HTTP were visible. The source identifies Roundcube, which focused the application review on the webmail service.
+**Recorded command**
 
-**Objective** Identify the services observed in the lab scan.
-
-**Output** Normalized excerpt from the room notes.
-
-
-
-```
-PORT         SERVICE              VERSION
-22/tcp       ssh                  OpenSSH 8.9p1
-25/tcp       smtp                 
-80/tcp       http                 Apache httpd 2.4.52
+```text
+rustscan -a 10.0.18.160 -- -A
 ```
 
-**Observation** 3 distinct open port/protocol entries were recorded.
+**Selected scan output**
 
-**Analysis** Review webmail application exposure and host privileges. The result is a record of service exposure.
+```text
+PORT   STATE SERVICE REASON         VERSION
+22/tcp open  ssh     syn-ack ttl 62 OpenSSH 8.9p1 Ubuntu 3ubuntu0.13 (Ubuntu Linux; protocol 2.0)
+25/tcp open  smtp    syn-ack ttl 62 Postfix smtpd
+| Public Key type: rsa
+| Public Key bits: 2048
+| Signature Algorithm: sha256WithRSAEncryption
+80/tcp open  http    syn-ack ttl 62 Apache httpd 2.4.52 ((Ubuntu))
+|_http-server-header: Apache/2.4.52 (Ubuntu)
+|_  Supported Methods: GET POST OPTIONS HEAD
+|_http-title: Home
+```
 
-**Next step** Use the service observations to scope the configuration review below.
+The email, local user file and root identity check answer three different questions. Only the first two show flag values in the supplied material.
 
-## 5. Enumeration
+## Enumeration
+{: #section-5}
 
 | Port | Service | Observed version or evidence |
 | --- | --- | --- |
@@ -61,49 +74,61 @@ PORT         SERVICE              VERSION
 
 Directory discovery returned HTTP 301 for `/roundcube/`. Requests for `.htaccess`, `.htpasswd`, and `server-status` returned 403. The mail server also confirmed two account names during the authorized assessment. This established an account-disclosure finding without demonstrating access to either account.
 
-## 6. Vulnerability Identification
+### Room images
+{: #room-evidence}
+
+![Roundcube About dialog showing Webmail 1.5.9](../assets/evidence/hack-smarter-aftermath-about.webp)
+
+## Vulnerability Identification
+{: #section-6}
 
 The lab transcript identifies CVE-2025-49113, an authenticated Roundcube remote code execution issue involving unsafe PHP object deserialization. The observed application outcome was execution under the web service account. A separate local finding involved passwordless administrative permissions assigned to that account.
 
-## 7. Exploitation / Initial Access
+## Exploitation / Initial Access
+{: #section-7}
 
 The notes record authentication to the webmail application and subsequent execution as `www-data` (UID 33). This confirmed that the application weakness crossed from an authenticated webmail session into the underlying service identity.
 
-## 8. Post-Exploitation
+## Post-Exploitation
+{: #section-8}
 
 The transcript shows the web service account inspecting the application directory and finding the user objective in `/usr/user.txt`. The transcript confirms that the objective was read. Its value is redacted.
 
-## 9. Privilege Escalation
+## Privilege Escalation
+{: #section-9}
 
 The service account had passwordless administrative authorization for a package-management utility with capabilities beyond ordinary package operations. The lab transcript confirms that this configuration crossed the local privilege boundary, with the final identity reported as `uid=0(root)`.
 
-## 10. Pivoting and Internal Network Enumeration
+### Final identity recorded in the lab
 
-The supplied transcript records activity on the original lab host. It does not document a pivot to another system.
+```text
+uid=0(root) gid=0(root) groups=0(root)
+```
 
-## 11. Flag Summary
+## Flag Summary
+{: #section-11}
 
 | Objective | Evidence | Status |
 | --- | --- | --- |
+| Mail flag | Roundcube inbox screenshot | Confirmed, value redacted |
 | User flag | `/usr/user.txt` | Retrieved in the lab; value redacted |
 | Root access | Local identity output reported UID 0 | Confirmed |
 | Root flag | No root flag read appears in the supplied transcript | Not confirmed |
 
-## 12. Vulnerability Remediation
+## Vulnerability Remediation
+{: #section-12}
 
 - Upgrade Roundcube to a supported patched release. The vendor published fixes in 1.6.11 and 1.5.10.
 - Remove passwordless package-management privileges from the web service account and verify its remaining administrative permissions.
 - Restrict SMTP account-verification responses and review mail logs for bulk verification attempts.
 
-## 13. Challenges and Troubleshooting
+## Key Takeaways
+{: #section-14}
 
-Check observed configuration and installed versions before drawing conclusions from service banners or advisory references.
+Track application access, local privileges and each flag separately.
 
-## 14. Key Takeaways
-
-Roundcube webmail should be assessed using evidence that ties the observed configuration to its security impact.
-
-## 15. References
+## References
+{: #section-15}
 
 - [Roundcube security update for versions 1.6.11 and 1.5.10](https://roundcube.net/news/2025/06/01/security-updates-1.6.11-and-1.5.10)
 - Source: D4rkMaN’s Aftermath transcript and the uploaded Hack Smarter room export.
@@ -111,35 +136,3 @@ Roundcube webmail should be assessed using evidence that ties the observed confi
 ## Disclaimer
 
 This assessment was conducted in an authorized educational lab environment for cybersecurity learning purposes.
-
-## Source transcript excerpts
-
-Selected lines from the uploaded room export. Each block comes from a separate transcript in the source.
-
-```text
-PORT   STATE SERVICE REASON         VERSION
-22/tcp open  ssh     syn-ack ttl 62 OpenSSH 8.9p1 Ubuntu 3ubuntu0.13 (Ubuntu Linux; protocol 2.0)
-25/tcp open  smtp
-80/tcp open  http    syn-ack ttl 62 Apache httpd 2.4.52 ((Ubuntu))
-|_  Supported Methods: GET POST OPTIONS HEAD
-```
-
-```text
-uid=0(root) gid=0(root) groups=0(root)
-```
-
-## Notion scan evidence
-
-Recorded scan command; punctuation follows the notes.
-
-```text
-rustscan -a 10.0.18.160 -- -A
-```
-
-Service observations in source order.
-
-```text
-22/tcp open  ssh
-25/tcp open  smtp
-80/tcp open  http
-```

@@ -1,8 +1,19 @@
-# Lookup — Write-up
+---
+layout: "room"
+title: "Lookup"
+platform: "TryHackMe"
+topic: "Web and Linux services"
+summary: "The HTTP response redirected to lookup.thm. That explained why the scan had no final page title."
+permalink: "/rooms/tryhackme-lookup.html"
+---
 
-By D4rkMaN · TryHackMe
+**On this page**
 
-## 1. Lab Overview
+* Contents
+{:toc .toc}
+
+## Lab Overview
+{: #section-1}
 
 | Parameter | Details |
 | --- | --- |
@@ -10,58 +21,60 @@ By D4rkMaN · TryHackMe
 | Room | Lookup |
 | Category | Web and Linux services |
 | Target | Authorized lab environment |
-| Difficulty and date | Not established in this extract |
 
-## 2. Objective
+## Objective
+{: #section-2}
 
 Map the HTTP and SSH services and assess trust boundaries.
 
-## 3. Tools Used
+## Tools Used
+{: #section-3}
 
 - **rustscan** — Discover exposed ports
 - **nmap** — Identify services and versions
 - **gobuster** — Review web directory discovery
 
-## 4. Reconnaissance
+<a id="notion-scan"></a>
 
-### Enumeration
+## Reconnaissance
+{: #section-4}
 
-The scan recorded SSH and HTTP. The notes then shifted to application enumeration, since an open SSH port gave no basis for concluding that administrative access was weak.
+**Recorded command**
 
-**Objective** Identify the services observed in the lab scan.
-
-**Output** Normalized excerpt from the room notes.
-
-
-
-```
-PORT         SERVICE              VERSION
-22/tcp       ssh                  OpenSSH 8.2p1
-80/tcp       http                 Apache httpd 2.4.41
+```text
+rustscan -a <IP> — -A
 ```
 
-**Observation** 2 distinct open port/protocol entries were recorded.
+The original notes use a typographic dash. This block preserves that transcription.
 
-**Analysis** Map the HTTP and SSH services and assess trust boundaries. The result is a record of service exposure.
+**Selected scan output**
 
-**Next step** Use the service observations to scope the configuration review below.
+```text
+PORT   STATE SERVICE REASON         VERSION
+22/tcp open  ssh     syn-ack ttl 62 OpenSSH 8.2p1 Ubuntu 4ubuntu0.9 (Ubuntu Linux; protocol 2.0)
+80/tcp open  http    syn-ack ttl 62 Apache httpd 2.4.41 ((Ubuntu))
+|  Supported Methods: GET HEAD POST OPTIONS
+|_http-title: Did not follow redirect to http://lookup.thm
+|_http-server-header: Apache/2.4.41 (Ubuntu)
+```
 
-## 5. Enumeration
+The scanner stopped at the redirect. The destination hostname was the strongest application clue in this portion of the transcript.
+
+## Enumeration
+{: #section-5}
 
 | Port | Service | Version |
 | --- | --- | --- |
 | 22/tcp | ssh | OpenSSH 8.2p1 |
 | 80/tcp | http | Apache httpd 2.4.41 |
 
+### Room images
+{: #room-evidence}
 
-- SSH mapped an administrative access surface. Its presence alone did not establish a weakness.
-- HTTP provided an application surface for further review. Where HTTP appears on multiple ports, the notes may describe different endpoints.
+![Lookup room artwork](../assets/evidence/tryhackme-lookup-1.webp)
 
-### Exported scan observations
-
-- The exported HTTP scan records [GET, HEAD, OPTIONS, POST]. These are observed method advertisements for the scanned endpoints.
-
-## 6. Vulnerability Identification
+## Vulnerability Identification
+{: #section-6}
 
 ### Assessment and reasoning
 
@@ -69,74 +82,26 @@ Web discovery narrows attention to pages and controls that can be assessed indep
 
 HTTP and SSH serve distinct application and administrative roles. A service listing alone cannot establish a vulnerability.
 
-## 7. Exploitation / Initial Access
-
-Public evidence focuses on the underlying control and potential impact.
-
-## 8. Post-Exploitation
-
-Post-access evidence is retained in the source notes.
-
-## 9. Privilege Escalation
-
-Review local privilege exposure where it applies to the finding described above.
-
-## 10. Pivoting and Internal Network Enumeration
-
-The public write-up contains no internal targets or pivoting procedure.
-
-## 11. Flag Summary
+## Flag Summary
+{: #section-11}
 
 No flag capture is confirmed in the published evidence.
 
-## 12. Vulnerability Remediation
+## Vulnerability Remediation
+{: #section-12}
 
 Review application access controls and restrict SSH to approved users and networks.
 
-## 13. Challenges and Troubleshooting
+## Key Takeaways
+{: #section-14}
 
-Check observed configuration and installed versions before drawing conclusions from service banners or advisory references.
+Record the redirect destination and distinguish the response from the page a browser eventually displays.
 
-## 14. Key Takeaways
-
-Web and Linux services should be assessed using evidence that ties the observed configuration to its security impact.
-
-## 15. References
+## References
+{: #section-15}
 
 Source: TryHackMe room notes in the original Notion CTF archive.
-
-Source: uploaded Notion HTML export, TryHackMe / Lookup. The write-up uses text evidence from that room.
 
 ## Disclaimer
 
 This assessment was conducted in an authorized educational lab environment for cybersecurity learning purposes.
-
-## Source transcript excerpts
-
-Selected lines from the uploaded room export. Each block comes from a separate transcript in the source.
-
-```text
-PORT   STATE SERVICE REASON         VERSION
-22/tcp open  ssh     syn-ack ttl 62 OpenSSH 8.2p1 Ubuntu 4ubuntu0.9 (Ubuntu Linux; protocol 2.0)
-80/tcp open  http    syn-ack ttl 62 Apache httpd 2.4.41 ((Ubuntu))
-|  Supported Methods: GET HEAD POST OPTIONS
-```
-
-## Room images
-
-![Lookup room artwork](../assets/evidence/tryhackme-lookup-1.webp)
-
-## Notion scan evidence
-
-Recorded scan command; punctuation follows the notes.
-
-```text
-rustscan -a <IP> — -A
-```
-
-Service observations in source order.
-
-```text
-22/tcp open  ssh
-80/tcp open  http
-```
