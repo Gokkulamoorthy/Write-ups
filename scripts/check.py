@@ -22,7 +22,11 @@ class Page(HTMLParser):
             self.ids.add(anchor)
         if tag == "img":
             assert attributes.get("alt", "").strip(), (self.path, "missing alternative text")
-            image = (self.path.parent / unquote(attributes["src"])).resolve()
+            src = unquote(urlsplit(attributes["src"]).path)
+            if src.startswith("/Write-ups/"):
+                image = (output / src.removeprefix("/Write-ups/")).resolve()
+            else:
+                image = (self.path.parent / src).resolve()
             assert image.is_relative_to(output) and image.is_file(), (self.path, image)
         if tag == "iframe":
             assert attributes.get("title")
