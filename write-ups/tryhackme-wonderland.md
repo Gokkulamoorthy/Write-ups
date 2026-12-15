@@ -49,6 +49,7 @@ PORT   STATE SERVICE REASON         VERSION
 22/tcp open  ssh     syn-ack ttl 62 OpenSSH 7.6p1 Ubuntu 4ubuntu0.3 (Ubuntu Linux; protocol 2.0)
 80/tcp open  http    syn-ack ttl 62 Golang net/http server (Go-IPFS json-rpc or InfluxDB API)
 |_http-title: Follow the white rabbit.
+| http-methods:
 |_  Supported Methods: GET HEAD POST OPTIONS
 ```
 
@@ -84,6 +85,11 @@ The notes cover sudo, SUID and Python. Privileged execution can inherit untruste
 rabbit@wonderland:/home/rabbit$ ls -la
 total 40
 drwxr-x--- 2 rabbit rabbit  4096 May 25  2020 .
+drwxr-xr-x 6 root   root    4096 May 25  2020 ..
+lrwxrwxrwx 1 root   root       9 May 25  2020 .bash_history -> /dev/null
+-rw-r--r-- 1 rabbit rabbit   220 May 25  2020 .bash_logout
+-rw-r--r-- 1 rabbit rabbit  3771 May 25  2020 .bashrc
+-rw-r--r-- 1 rabbit rabbit   807 May 25  2020 .profile
 ```
 
 The dot entry represents the current directory. Its owner had full access, its group could read and traverse it, and other users had no permissions.
@@ -93,6 +99,44 @@ The dot entry represents the current directory. Its owner had full access, its g
 ```text
 # id
 uid=0(root) gid=1003(hatter) groups=1003(hatter)
+```
+
+### Login banner
+
+```text
+alice@wonderland.thm's password: PASSWORD
+Welcome to Ubuntu 18.04.4 LTS (GNU/Linux 4.15.0-101-generic x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/advantage
+```
+
+### File type
+
+```text
+┌──(darkman㉿Man)-[~/CTF/Rooms/wonderland]
+└─$ file teaParty
+teaParty: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 3.2.0, BuildID[sha1]=75a832557e341d3f65157c22fafd6d6ed7413474, not stripped
+```
+
+### Local files
+
+```text
+alice@wonderland:/$ cat /root/user.txt
+[FLAG REDACTED]
+
+hatter@wonderland:/home/hatter$ cat password.txt
+PASSWORD
+
+# cd ..
+# ls
+alice  hatter  rabbit  tryhackme
+# cd alice
+# ls
+random.py  root.txt  walrus_and_the_carpenter.py
+# cat root.txt
+[FLAG REDACTED]
 ```
 
 ## Flag Summary

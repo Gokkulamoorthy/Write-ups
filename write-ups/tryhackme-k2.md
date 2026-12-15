@@ -49,6 +49,7 @@ PORT   STATE SERVICE REASON         VERSION
 80/tcp open  http    syn-ack ttl 62 nginx 1.18.0 (Ubuntu)
 |_http-server-header: nginx/1.18.0 (Ubuntu)
 |_http-title: Dimension by HTML5 UP
+| http-methods:
 |_  Supported Methods: HEAD GET OPTIONS
 PORT      STATE SERVICE       REASON          VERSION
 53/tcp    open  domain        syn-ack ttl 126 Simple DNS Plus
@@ -144,10 +145,56 @@ admin_site  ticket_site  user.txt
 
 Both site directories appeared in the same home directory. Their names helped me relate the terminal session to the two web applications.
 
+### Login banner
+
+```text
+james@10.144.138.234's password: PASSWORD
+Welcome to Ubuntu 20.04.6 LTS (GNU/Linux 5.4.0-150-generic x86_64)
+```
+
+### Application configuration · excerpt
+
+```text
+james@k2:~/admin_site$ cat app.py
+from flask import Flask, render_template, request, redirect, url_for, session, make_response
+from flask_mysqldb import MySQL
+import MySQLdb.cursors
+import re
+
+app = Flask(__name__)
+app.config.update(
+        SECRET_KEY=b'[redacted]',
+        SESSION_COOKIE_HTTPONLY=True
+        )
+
+# MySQL configuration
+app.config['MYSQL_HOST'] = '[host]'
+app.config['MYSQL_USER'] = '[account]'
+app.config['MYSQL_PASSWORD'] = 'PASSWORD'
+app.config['MYSQL_DB'] = '[database]'
+mysql = MySQL(app)
+```
+
+### Session identity
+
+```text
+uid=1002(james) gid=1002(james) groups=1002(james),4(adm)
+```
+
+### File reads · values withheld
+
+```text
+james@k2:~$ cat user.txt
+[FLAG REDACTED]
+
+root@k2:~# cat root.txt
+[FLAG REDACTED]
+```
+
 ## Flag Summary
 {: #section-11}
 
-Flag-format evidence and user/root references appear in the source. The values and stage-specific access details are omitted.
+Flag-format evidence and user/root references appear in the source. The file contents are redacted.
 
 ## Vulnerability Remediation
 {: #section-12}

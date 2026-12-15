@@ -45,6 +45,7 @@ Assess web exposure and local administrative permissions.
 PORT   STATE SERVICE REASON  VERSION
 22/tcp open  ssh     syn-ack OpenSSH 8.2p1 Ubuntu 4ubuntu0.11 (Ubuntu Linux; protocol 2.0)
 80/tcp open  http    syn-ack Apache httpd 2.4.41 ((Ubuntu))
+| http-methods:
 |_  Supported Methods: GET POST OPTIONS HEAD
 |_http-server-header: Apache/2.4.41 (Ubuntu)
 |_http-title: Rick is sup4r cool
@@ -87,6 +88,16 @@ While analyzing, I found the 1st flag
 The notes treat sudo review as a separate local stage. The web finding and the administrative delegation must both be considered when assessing the impact.
 
 The notes cover HTTP, SSH and sudo. Web service accounts should have tightly constrained administrative rights.
+
+### Ingredient files
+
+```text
+www-data@ip-10-49-181-147:/var/www/html$ cat Sup3rS3cretPickl3Ingred.txt
+[ANSWER REDACTED]
+
+www-data@ip-10-49-181-147:/home/rick$ cat "second ingredients"
+[ANSWER REDACTED]
+```
 
 ## Flag Summary
 {: #section-11}

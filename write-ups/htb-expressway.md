@@ -41,6 +41,13 @@ Nmap recorded the TCP and UDP results. The room notes also identify ike-scan.
 
 ```text
 nmap -sU 10.10.11.87
+Starting Nmap 7.94SVN ( https://nmap.org ) at 2025-10-06 18:54 IST
+Stats: 0:03:50 elapsed; 0 hosts completed (1 up), 1 undergoing UDP Scan
+UDP Scan Timing: About 22.02% done; ETC: 19:11 (0:13:31 remaining)
+Stats: 0:10:00 elapsed; 0 hosts completed (1 up), 1 undergoing UDP Scan
+UDP Scan Timing: About 54.51% done; ETC: 19:12 (0:08:20 remaining)
+Stats: 0:14:36 elapsed; 0 hosts completed (1 up), 1 undergoing UDP Scan
+UDP Scan Timing: About 79.06% done; ETC: 19:12 (0:03:52 remaining)
 Nmap scan report for 10.10.11.87
 Host is up (0.59s latency).
 Not shown: 996 closed udp ports (port-unreach)
@@ -53,11 +60,22 @@ PORT     STATE         SERVICE
 Nmap done: 1 IP address (1 host up) scanned in 1148.04 seconds
 ```
 
-The UDP screenshot distinguishes open from open-or-filtered. Only port 500 has an unambiguous open result among the listed UDP ports.
-
 **Reading the result**
 
 Only port 500 returned a definite open result. I kept the other three UDP entries marked open|filtered because the scan could not distinguish those states.
+
+### TCP scan output
+
+```text
+Starting Nmap 7.94SVN ( https://nmap.org ) at 2025-10-06 21:29 IST
+Nmap scan report for 10.10.11.87
+Host is up (0.34s latency).
+Not shown: 999 closed tcp ports (reset)
+PORT   STATE SERVICE
+22/tcp open  ssh
+
+Nmap done: 1 IP address (1 host up) scanned in 22.54 seconds
+```
 
 ## Enumeration
 {: #section-5}

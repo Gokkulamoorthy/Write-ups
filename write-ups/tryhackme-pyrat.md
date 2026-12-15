@@ -45,7 +45,9 @@ The export starts at the output header. The scanner invocation and its options w
 PORT     STATE SERVICE  REASON         VERSION
 22/tcp   open  ssh      syn-ack ttl 62 OpenSSH 8.2p1 Ubuntu 4ubuntu0.13 (Ubuntu Linux; protocol 2.0)
 8000/tcp open  http-alt syn-ack ttl 62 SimpleHTTP/0.6 Python/3.11.2
+|_http-open-proxy: Proxy might be redirecting requests
 |_http-server-header: SimpleHTTP/0.6 Python/3.11.2
+| http-methods:
 |_  Supported Methods: GET HEAD POST OPTIONS
 ```
 
@@ -55,6 +57,10 @@ PORT     STATE SERVICE  REASON         VERSION
 ┌──(darkman㉿Man)-[~/CTF/Rooms/Pyrat]
 └─$ nc 10.145.167.5 8000 -v
 pyrat.thm [10.145.167.5] 8000 (?) open
+print(pwd)
+name 'pwd' is not defined
+print(os.listdir('/'))
+['lib', 'boot', 'sbin', 'var', 'lib32', 'media', 'libx32', 'proc', 'etc', 'lost+found', 'opt', 'tmp', 'sys', 'srv', 'home', 'run', 'mnt', 'root', 'dev', 'swap.img', 'usr', 'bin', 'lib64']
 ```
 This confirmed that the client could open a TCP connection. The scan also recorded the response `name 'GET' is not defined` to an HTTP probe. That response was the reason to investigate the application behind the port label.
 
@@ -77,6 +83,12 @@ This confirmed that the client could open a TCP connection. The scan also record
 ### Application responses · terminal excerpt
 
 ```text
+| fingerprint-strings:
+|   DNSStatusRequestTCP, DNSVersionBindReqTCP, JavaRMI, LANDesk-RC, NotesRPC, Socks4, X11Probe, afp, giop:
+|     source code string cannot contain null bytes
+|   FourOhFourRequest, LPDString, SIPOptions:
+|     invalid syntax (<string>, line 1)
+|   GetRequest:
 |     name 'GET' is not defined
 |   HTTPOptions, RTSPRequest:
 |     name 'OPTIONS' is not defined

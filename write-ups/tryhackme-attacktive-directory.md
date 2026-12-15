@@ -48,6 +48,7 @@ rustscan -a <IP> — -A
 PORT      STATE SERVICE       REASON          VERSION
 53/tcp    open  domain        syn-ack ttl 126 Simple DNS Plus
 80/tcp    open  http          syn-ack ttl 126 Microsoft IIS httpd 10.0
+| http-methods:
 |   Supported Methods: OPTIONS TRACE GET HEAD POST
 |_http-title: IIS Windows Server
 |_http-server-header: Microsoft-IIS/10.0
@@ -158,10 +159,20 @@ Mode                LastWriteTime         Length Name
 
 The double extension in user.txt.txt appears in the original listing. The 28-byte entry confirms the file existed without revealing its contents.
 
+### File reads · values withheld
+
+```text
+*Evil-WinRM* PS C:\Users> Get-Content -Path  svc-admin/Desktop/user.txt.txt
+[FLAG REDACTED]
+
+*Evil-WinRM* PS C:\Users> Get-Content -Path Administrator/Desktop/root.txt
+[FLAG REDACTED]
+```
+
 ## Flag Summary
 {: #section-11}
 
-User and root objective references appear in the notes. Individual captures are not confirmed in this extract.
+Both file reads returned values. The transcript does not show the submission results.
 
 ## Vulnerability Remediation
 {: #section-12}

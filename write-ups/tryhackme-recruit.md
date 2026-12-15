@@ -49,6 +49,7 @@ PORT   STATE SERVICE REASON         VERSION
 22/tcp open  ssh     syn-ack ttl 62 OpenSSH 8.2p1 Ubuntu 4ubuntu0.7 (Ubuntu Linux; protocol 2.0)
 53/tcp open  domain  syn-ack ttl 62 ISC BIND 9.16.1 (Ubuntu Linux)
 80/tcp open  http    syn-ack ttl 62 Apache httpd 2.4.41 ((Ubuntu))
+| http-methods:
 |_  Supported Methods: GET HEAD POST OPTIONS
 |_http-title: Recruit
 |_http-server-header: Apache/2.4.41 (Ubuntu)
@@ -62,6 +63,15 @@ The candidate list shows that records were visible. The approval buttons indicat
 Host is up, received echo-reply ttl 62 (0.029s latency).
 Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
 Nmap done: 1 IP address (1 host up) scanned in 23.13 seconds
+```
+
+### Scan diagnostics
+
+```text
+Warning: OSScan results may be unreliable because we could not find at least 1 open and 1 closed port
+Device type: general purpose|phone
+Network Distance: 3 hops
+Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
 ```
 
 ## Enumeration

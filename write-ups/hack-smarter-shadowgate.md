@@ -44,6 +44,7 @@ The export includes service results without a scanner invocation.
 PORT      STATE SERVICE       REASON          VERSION
 53/tcp    open  domain        syn-ack ttl 126 Simple DNS Plus
 80/tcp    open  http          syn-ack ttl 126 Microsoft IIS httpd 10.0
+| http-methods:
 |   Supported Methods: OPTIONS TRACE GET HEAD POST
 |_http-title: IIS Windows Server
 |_http-server-header: Microsoft-IIS/10.0
@@ -142,6 +143,20 @@ The service inventory established the Active Directory context. The notes identi
 {: #section-6}
 
 The recorded DNS, Kerberos, LDAP, SMB and HTTP services placed the web server in a directory authentication environment. The notes identify ESC8 in certificate enrollment. The meaningful assessment question was whether the enrollment endpoint protected the identity requesting a certificate. The service inventory and the noted enrollment weakness support a configuration review; the public extract does not confirm a final flag capture.
+
+### Certificate share listing
+
+```text
+smb: \> dir
+  .                                   D        0  Sun Sep 20 06:21:57 2026
+  ..                                  D        0  Sun Jan 11 22:00:58 2026
+  DC01.shadow.gate_shadow-DC01-CA.crt      A      877  Sun Jan 11 22:00:31 2026
+  nsrev_shadow-DC01-CA.asp            A      323  Sun Jan 11 22:00:58 2026
+  shadow-DC01-CA+.crl                 A      725  Sun Sep 20 06:21:57 2026
+  shadow-DC01-CA.crl                  A      914  Sun Sep 20 06:21:57 2026
+
+                7863807 blocks of size 4096. 3009999 blocks available
+```
 
 ### Windows session · terminal excerpt
 

@@ -53,6 +53,7 @@ PORT   STATE SERVICE REASON         VERSION
 | Signature Algorithm: sha256WithRSAEncryption
 80/tcp open  http    syn-ack ttl 62 Apache httpd 2.4.52 ((Ubuntu))
 |_http-server-header: Apache/2.4.52 (Ubuntu)
+| http-methods:
 |_  Supported Methods: GET POST OPTIONS HEAD
 |_http-title: Home
 ```
@@ -107,8 +108,26 @@ The service account had passwordless administrative authorization for a package-
 ### Web directory · terminal excerpt
 
 ```text
+www-data@kali:/var/www/html/roundcube$ ls
+1258dwd34xyz8ffwrt86ff4.php  INSTALL  README.md    SQL        bin            composer.json-dist  config     logs     program      skins  vendor
+CHANGELOG.md                 LICENSE  SECURITY.md  UPGRADING  composer.json  composer.lock       index.php  plugins  public_html  temp
+www-data@kali:/var/www/html/roundcube$ cd ..
 www-data@kali:/var/www/html$ ls
 22.mp4  index.html  index.html.bak.20260302194522  roundcube
+www-data@kali:/var/www/html$ cd ..
+www-data@kali:/var/www$ ls
+html
+www-data@kali:/var/www$ cd ..
+www-data@kali:/var$ ls
+backups  cache  crash  lib  local  lock  log  mail  opt  run  snap  spool  tmp  www
+www-data@kali:/var$ cd ..
+www-data@kali:/$ ls
+bin  boot  cdrom  dev  etc  home  lib  lib32  lib64  libx32  lost+found  media  mnt  opt  proc  root  run  sbin  snap  srv  sys  tmp  user  usr  var
+www-data@kali:/$ cd usr/
+www-data@kali:/usr$ ls
+bin  games  include  lib  lib32  lib64  libexec  libx32  local  sbin  share  src  user.txt
+www-data@kali:/usr$ cat user.txt
+[FLAG REDACTED]
 ```
 
 The web root held both the live index and a dated backup. I could see the backup on disk. The listing alone does not tell me whether Apache served it.

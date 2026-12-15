@@ -52,6 +52,7 @@ PORT   STATE SERVICE REASON         VERSION
 80/tcp open  http    syn-ack ttl 62 Apache httpd 2.4.41 ((Ubuntu))
 |_http-server-header: Apache/2.4.41 (Ubuntu)
 |_http-title: Apache2 Ubuntu Default Page: It works! If you see this add 'te...
+| http-methods:
 |_  Supported Methods: OPTIONS HEAD GET POST
 ```
 
@@ -89,11 +90,22 @@ The notes identify local file inclusion and discuss privileged jobs. File access
 ### Group membership · terminal excerpt
 
 ```text
+whoami
+gyles
+
 gyles@ip-10-48-131-48:/$ id
 uid=1001(gyles) gid=1001(gyles) groups=1001(gyles),108(lxd),1003(editors),1004(admin)
 ```
 
 The account had UID 1001. I recorded the supplementary groups because a file can grant access through group permissions even when another user owns it.
+
+### File reads · values withheld
+
+```text
+root@ip-10-48-131-48:~# cat /root/root.txt
+cat /root/root.txt
+[FLAG REDACTED]
+```
 
 ## Flag Summary
 {: #section-11}

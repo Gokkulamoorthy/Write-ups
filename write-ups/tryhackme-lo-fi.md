@@ -47,6 +47,7 @@ rustscan -a <IP> — -A
 PORT   STATE SERVICE REASON         VERSION
 22/tcp open  ssh     syn-ack ttl 62 OpenSSH 8.2p1 Ubuntu 4ubuntu0.4 (Ubuntu Linux; protocol 2.0)
 80/tcp open  http    syn-ack ttl 61 Apache httpd 2.2.22 ((Ubuntu))
+| http-methods:
 |_  Supported Methods: GET POST OPTIONS
 |_http-title: Lo-Fi Music
 |_http-server-header: Apache/2.2.22 (Ubuntu)

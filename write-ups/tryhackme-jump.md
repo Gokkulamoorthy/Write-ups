@@ -76,6 +76,17 @@ A network banner describes a service build. The local kernel and account observa
 ### FTP listing · terminal excerpt
 
 ```text
+┌──(darkman㉿Man)-[~]
+└─$ ftp 10.145.186.179
+Connected to 10.145.186.179.
+220 (vsFTPd 3.0.5)
+Name (10.145.186.179:darkman): Anonymous
+331 Please specify the password.
+Password: PASSWORD
+230 Login successful.
+Remote system type is UNIX.
+Using binary mode to transfer files.
+
 ftp> ls
 229 Entering Extended Passive Mode (|||46540|)
 150 Here comes the directory listing.
@@ -90,10 +101,54 @@ The final 226 response confirmed the transfer of the directory listing. The serv
 
 The FTP scan explicitly reported that anonymous login was allowed. That was direct evidence about access policy. SSH was also reachable. Later notes considered a kernel advisory, but the CVE reference alone does not establish the host’s patch status. The transcript contains a flag-file reference and flag-format evidence; the value is omitted.
 
+### Home directory and file reads
+
+```text
+recon_user@tryhackme-2404:~$ cat flag.txt
+cat flag.txt
+[FLAG REDACTED]
+
+recon_user@tryhackme-2404:/home$ ls
+ls
+dev_user
+monitor_user
+ops_user
+recon_user
+ubuntu
+recon_user@tryhackme-2404:/home$ cd dev_user
+cd dev_user
+recon_user@tryhackme-2404:/home/dev_user$ ls
+ls
+flag.txt
+recon_user@tryhackme-2404:/home/dev_user$ cat flag.txt
+cat flag.txt
+[FLAG REDACTED]
+
+dev_user@tryhackme-2404:~$ ls
+ls
+flag.txt
+dev_user@tryhackme-2404:~$ cat flag.txt
+cat flag.txt
+[FLAG REDACTED]
+
+monitor_user@tryhackme-2404:/$ cat /home/monitor_user/flag.txt
+cat /home/monitor_user/flag.txt
+[FLAG REDACTED]
+
+monitor_user@tryhackme-2404:/$ ls /opt/app
+ls /opt/app
+data
+deploy_helper.sh
+
+ops_user@tryhackme-2404:~$ cat flag.txt
+cat flag.txt
+[FLAG REDACTED]
+```
+
 ## Flag Summary
 {: #section-11}
 
-The source records a flag-format value and a flag-file reference. The value is redacted.
+The transcript shows flag files in four user directories. Flag values are redacted.
 
 ## Vulnerability Remediation
 {: #section-12}

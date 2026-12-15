@@ -48,11 +48,21 @@ PORT   STATE SERVICE REASON         VERSION
 22/tcp open  ssh     syn-ack ttl 62 OpenSSH 8.2p1 Ubuntu 4ubuntu0.13 (Ubuntu Linux; protocol 2.0)
 80/tcp open  http    syn-ack ttl 62 Apache httpd 2.4.41 ((Ubuntu))
 |_http-title: HackIT - Home
+| http-methods:
 |_  Supported Methods: GET HEAD POST OPTIONS
 |_http-server-header: Apache/2.4.41 (Ubuntu)
 ```
 
 The green upload confirmation establishes storage. The session evidence is what establishes execution, and the final identity check establishes root access.
+
+### Cookie attributes
+
+```text
+| http-cookie-flags:
+|   /:
+|     PHPSESSID:
+|_      httponly flag not set
+```
 
 ## Enumeration
 {: #section-5}
@@ -94,6 +104,17 @@ The real UID was still 33 while the effective UID was 0. I compared these values
 ```text
 # id
 uid=0(root) gid=33(www-data) groups=33(www-data)
+```
+
+### File reads · values withheld
+
+```text
+www-data@ip-10-48-181-103: cat /var/www/user.txt
+cat /var/www/user.txt
+[FLAG REDACTED]
+
+# cat root/root.txt
+[FLAG REDACTED]
 ```
 
 ## Flag Summary

@@ -77,6 +77,7 @@ PORT   STATE SERVICE VERSION
 | ftp-anon: Anonymous FTP login allowed (FTP code 230)
 |_http-title: Maintenance
 |_http-server-header: Apache/2.4.18 (Ubuntu)
+| http-methods:
 |_  Supported Methods: OPTIONS GET HEAD POST
 ```
 
@@ -111,12 +112,36 @@ The directory scan showed a redirect for the files directory. That result explai
 ### FTP permissions · terminal excerpt
 
 ```text
+┌──(darkman㉿Man)-[~/CTF/Rooms/Startup]
+└─$ ftp 10.48.163.85
+Connected to 10.48.163.85.
+220 (vsFTPd 3.0.3)
+Name (10.48.163.85:darkman): anonymous
+331 Please specify the password.
+Password: PASSWORD
+230 Login successful.
+Remote system type is UNIX.
+Using binary mode to transfer files.
 ftp> ls
 229 Entering Extended Passive Mode (|||35278|)
 150 Here comes the directory listing.
 drwxrwxrwx    2 65534    65534        4096 Nov 12  2020 ftp
 -rw-r--r--    1 0        0          251631 Nov 12  2020 important.jpg
 -rw-r--r--    1 0        0             208 Nov 12  2020 notice.txt
+ftp> get notice.txt
+local: notice.txt remote: notice.txt
+229 Entering Extended Passive Mode (|||7276|)
+150 Opening BINARY mode data connection for notice.txt (208 bytes).
+100% |********************************************************************************|   208      875.53 KiB/s    00:00 ETA
+226 Transfer complete.
+208 bytes received in 00:00 (7.66 KiB/s)
+
+ftp> ls -la
+229 Entering Extended Passive Mode (|||41488|)
+150 Here comes the directory listing.
+drwxrwxrwx    2 65534    65534        4096 Nov 12  2020 .
+drwxr-xr-x    3 65534    65534        4096 Nov 12  2020 ..
+226 Directory send OK.
 ```
 
 The ftp directory had write permission for everyone. The two regular files had different permissions, so I recorded the directory mode separately.
@@ -152,6 +177,60 @@ uid=33(www-data) gid=33(www-data) groups=33(www-data)
 {: #section-9}
 
 The starting point for this stage was a regular local account. The notes show that a root-owned scheduled task trusted a dependency writable by that account. The observed result was root access. Protected ownership of the scheduler entry alone would not have prevented this issue.
+
+### Filesystem and permissions
+
+```text
+$ ls
+bin
+boot
+dev
+etc
+home
+incidents
+initrd.img
+initrd.img.old
+lib
+lib64
+lost+found
+media
+mnt
+opt
+proc
+recipe.txt
+root
+run
+sbin
+snap
+srv
+sys
+tmp
+usr
+vagrant
+var
+vmlinuz
+vmlinuz.old
+$ ls home/lennie
+ls: cannot open directory 'home/lennie': Permission denied
+
+$ ls -ls
+total 32
+32 -rwxr-xr-x 1 www-data www-data 31224 Nov 12  2020 suspicious.pcapng
+
+lennie@startup:~/scripts$ ls
+planner.sh  startup_list.txt
+```
+
+### Recorded file reads
+
+The export contains the commands below without their results.
+
+```text
+cat home/lennie/user.txt
+
+root@startup:~# cat /root/root.txt
+cat /root/root.txt
+```
 
 ## Flag Summary
 {: #section-11}

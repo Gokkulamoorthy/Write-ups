@@ -47,10 +47,12 @@ Review the web service and integrity of scheduled execution.
 PORT      STATE SERVICE REASON         VERSION
 80/tcp    open  http    syn-ack ttl 62 nginx 1.16.1
 |_http-title: Welcome to nginx!
+| http-methods:
 |_  Supported Methods: GET HEAD
 |_http-server-header: nginx/1.16.1
 6498/tcp  open  ssh     syn-ack ttl 62 OpenSSH 7.6p1 Ubuntu 4ubuntu0.3 (Ubuntu Linux; protocol 2.0)
 65524/tcp open  http    syn-ack ttl 62 Apache httpd 2.4.43 ((Ubuntu))
+| http-methods:
 |_  Supported Methods: GET POST OPTIONS HEAD
 |_http-title: Apache2 Debian Default Page: It works
 |_http-server-header: Apache/2.4.43 (Ubuntu)
@@ -94,6 +96,36 @@ The html directory belonged to root. The separate owner and group columns helped
 {: #section-6}
 
 The scan located HTTP on ports 80 and 65524 and SSH on 6498. Checking each application separately mattered because the two HTTP responses advertised different method sets. The source screenshot shows several possible encodings for a short input; that ranking was a lead, not a verified decoding. The later transcript moves to scheduled jobs and references user and root objectives.
+
+### User file
+
+```text
+boring@kral4-PC:~$ cat user.txt
+User Flag But It Seems Wrong Like It`s Rotated Or Something
+[FLAG REDACTED]
+```
+
+### Directory listings
+
+```text
+# ls
+html
+
+# ls -la
+total 40
+drwx------  5 root root 4096 Jun 15  2020 .
+drwxr-xr-x 23 root root 4096 Jun 15  2020 ..
+-rw-------  1 root root  883 Jun 15  2020 .bash_history
+-rw-r--r--  1 root root 3136 Jun 15  2020 .bashrc
+drwx------  2 root root 4096 Jun 13  2020 .cache
+drwx------  3 root root 4096 Jun 13  2020 .gnupg
+drwxr-xr-x  3 root root 4096 Jun 13  2020 .local
+-rw-r--r--  1 root root  148 Aug 17  2015 .profile
+-rw-r--r--  1 root root   39 Jun 15  2020 .root.txt
+-rw-r--r--  1 root root   66 Jun 14  2020 .selected_editor
+# cat .root.txt
+[FLAG REDACTED]
+```
 
 ## Flag Summary
 {: #section-11}

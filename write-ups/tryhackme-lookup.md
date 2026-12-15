@@ -48,6 +48,7 @@ rustscan -a <IP> — -A
 PORT   STATE SERVICE REASON         VERSION
 22/tcp open  ssh     syn-ack ttl 62 OpenSSH 8.2p1 Ubuntu 4ubuntu0.9 (Ubuntu Linux; protocol 2.0)
 80/tcp open  http    syn-ack ttl 62 Apache httpd 2.4.41 ((Ubuntu))
+| http-methods:
 |  Supported Methods: GET HEAD POST OPTIONS
 |_http-title: Did not follow redirect to http://lookup.thm
 |_http-server-header: Apache/2.4.41 (Ubuntu)
@@ -77,6 +78,9 @@ Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
 ### Fingerprint quality · terminal excerpt
 
 ```text
+Warning: OSScan results may be unreliable because we could not find at least 1 open and 1 closed port
+Device type: general purpose|phone|specialized
+Network Distance: 3 hops
 OS fingerprint not ideal because: Missing a closed TCP port so results incomplete
 ```
 

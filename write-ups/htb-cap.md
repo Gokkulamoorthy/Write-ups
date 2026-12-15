@@ -69,10 +69,54 @@ The capture shows FTP login fields in readable form. That means access to the di
 
 The strongest evidence in this room is the packet capture. The Wireshark screenshots show FTP traffic and a login exchange. This explains the impact of exposing another user’s diagnostic capture: the disclosure extends to the contents of the captured session. The screenshots support a confidentiality finding; the export does not independently document a flag capture in prose.
 
+### FTP session · screenshot transcript
+
+```text
+┌──(darkman㉿kali)-[~]
+└─$ ftp 10.10.10.245
+Connected to 10.10.10.245.
+220 (vsFTPd 3.0.3)
+Name (10.10.10.245:darkman): nathan
+331 Please specify the password.
+Password: PASSWORD
+230 Login successful.
+Remote system type is UNIX.
+Using binary mode to transfer files.
+ftp> ls
+229 Entering Extended Passive Mode (|||7904|)
+150 Here comes the directory listing.
+-rwxrwxr-x    1 1001     1001       964554 Oct 05 06:13 linpeas.sh
+drwxr-xr-x    3 1001     1001         4096 Oct 05 06:16 snap
+-r--------    1 1001     1001           33 Oct 05 04:11 user.txt
+226 Directory send OK.
+ftp> getcap linpeas.sh
+?Invalid command.
+```
+
+### Shell session · screenshot transcript
+
+```text
+root@cap:~# whoami
+root
+root@cap:~# pwd
+/home/nathan
+root@cap:~# ls
+linpeas.sh  snap  user.txt
+root@cap:~# cat user.txt
+[FLAG REDACTED]
+root@cap:~# cd ..
+root@cap:/home# cd ..
+root@cap:/# cd root
+root@cap:/root# ls
+root.txt  snap
+root@cap:/root# cat root.txt
+[FLAG REDACTED]
+```
+
 ## Flag Summary
 {: #section-11}
 
-The public evidence supports a diagnostic-data finding. It does not establish a specific flag result.
+The shell screenshot shows both user.txt and root.txt returning values. I have withheld both flags.
 
 ## Vulnerability Remediation
 {: #section-12}

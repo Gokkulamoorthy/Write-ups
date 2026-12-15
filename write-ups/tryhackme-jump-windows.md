@@ -114,19 +114,90 @@ An interactive desktop does not identify the security context of every process. 
 
 The Windows scan identified RPC, file-sharing and remote-management endpoints. The desktop screenshot establishes an interactive Windows session. A separate directory listing shows a flag file, and the transcript records both SYSTEM identity and flag-format evidence. These observations support different claims: an ordinary desktop session alone would not demonstrate SYSTEM access.
 
+### SMB client and welcome file
+
+```text
+smb: \> ls
+  .                                   D        0  Mon May 11 02:40:51 2026
+  ..                                  D        0  Mon May 11 02:40:51 2026
+  welcome.txt                         A      177  Mon May 11 02:40:50 2026
+
+                7863807 blocks of size 4096. 3610650 blocks available
+smb: \> type welcome.txt
+type: command not found
+smb: \> get
+get <filename> [localname]
+smb: \> get welcome.txt
+getting file \welcome.txt of size 177 as welcome.txt (0.2 KiloBytes/sec) (average 0.2 KiloBytes/sec)
+smb: \> ?
+
+┌──(darkman㉿Man)-[~]
+└─$ cat welcome.txt
+Welcome to CORP-NET.
+
+New employee default credentials
+================================
+Username : [account]
+Password : PASSWORD
+```
+
 ### Windows session · terminal excerpt
 
 ```text
+C:\Windows\system32>whoami
 whoami
 privesc\svcadmin
 ```
 
 The desktop screenshot shows an interactive session. The account name here identifies which user was running commands at this point.
 
+### Desktop listings and file reads
+
+```text
+C:\Users\thmuser\Desktop>dir
+ Volume in drive C has no label.
+ Volume Serial Number is [redacted]
+
+ Directory of C:\Users\thmuser\Desktop
+
+05/11/2026  06:41 AM    <DIR>          .
+05/11/2026  06:41 AM    <DIR>          ..
+05/11/2026  06:41 AM                27 flag1.txt
+               1 File(s)             27 bytes
+               2 Dir(s)  14,613,925,888 bytes free
+
+C:\Users\thmuser\Desktop>type flag1.txt
+[FLAG REDACTED]
+
+C:\Users\notadmin\Desktop>type flag2.txt
+[FLAG REDACTED]
+
+C:\Users\svcadmin\Desktop>dir
+dir
+ Volume in drive C has no label.
+ Volume Serial Number is [redacted]
+
+ Directory of C:\Users\svcadmin\Desktop
+
+05/11/2026  06:41 AM    <DIR>          .
+05/11/2026  06:41 AM    <DIR>          ..
+05/11/2026  06:41 AM                28 flag3.txt
+               1 File(s)             28 bytes
+               2 Dir(s)  14,707,757,056 bytes free
+
+C:\Users\svcadmin\Desktop>type flag3.txt
+type flag3.txt
+[FLAG REDACTED]
+
+C:\>type flag4.txt
+type flag4.txt
+[FLAG REDACTED]
+```
+
 ## Flag Summary
 {: #section-11}
 
-The transcript records a SYSTEM identity and a flag-format value. The value is redacted.
+The transcript records four file reads and a SYSTEM identity. Flag values are redacted.
 
 ## Vulnerability Remediation
 {: #section-12}

@@ -50,6 +50,7 @@ PORT     STATE SERVICE       REASON          VERSION
 |_http-server-header: Microsoft-HTTPAPI/2.0
 |_http-title: Not Found
 8443/tcp open  http          syn-ack ttl 127 Microsoft HTTPAPI httpd 2.0 (SSDP/UPnP)
+| http-methods:
 |_  Supported Methods: GET HEAD POST OPTIONS
 |_http-server-header: Microsoft-HTTPAPI/2.0
 ```
@@ -106,10 +107,18 @@ The CORS response listed PUT alongside GET, POST and OPTIONS. An advertised meth
 
 The service scan showed two HTTP endpoints alongside Windows management services. The device-status response identified the firmware and online state, and the dashboard screenshots recorded both online and offline devices. Those observations explain what the kiosk exposed. The Windows permissions output separately documents which accounts could modify application files. Treat these as distinct findings on the same host.
 
+### File reads · values withheld
+
+```text
+C:\Users\Administrator\Desktop>type root.txt
+type root.txt
+[FLAG REDACTED]
+```
+
 ## Flag Summary
 {: #section-11}
 
-The notes reference a root objective. A reference alone does not establish capture.
+The terminal returned a value for root.txt. The screenshot and transcript do not establish submission status.
 
 ## Vulnerability Remediation
 {: #section-12}

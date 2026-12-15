@@ -47,12 +47,22 @@ Map the services described in the lab notes and review access controls.
 PORT   STATE SERVICE REASON         VERSION
 22/tcp open  ssh     syn-ack ttl 62 OpenSSH 9.6p1 Ubuntu 3ubuntu13.11 (Ubuntu Linux; protocol 2.0)
 80/tcp open  http    syn-ack ttl 62 Apache httpd 2.4.58 ((Ubuntu))
+| http-methods:
 |_  Supported Methods: GET HEAD POST OPTIONS
 |_http-server-header: Apache/2.4.58 (Ubuntu)
 |_http-title: Support Operations Panel
 ```
 
 The first dashboard exposed the link. Only the later confirmation showed that the application had accepted the administrator session.
+
+### Cookie attributes
+
+```text
+| http-cookie-flags:
+|   /:
+|     PHPSESSID:
+|_      httponly flag not set
+```
 
 ## Enumeration
 {: #section-5}
@@ -88,6 +98,8 @@ The investigation moved from SSH and HTTP discovery into the helpdesk applicatio
 $ cd ubuntu
 $ ls
 user.txt
+$ cat user.txt
+[FLAG REDACTED]
 ```
 
 The listing showed user.txt after the directory change. The filename alone says nothing about whether a submission was accepted.
