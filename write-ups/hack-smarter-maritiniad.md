@@ -121,11 +121,46 @@ I established a Remote Desktop session using the compromised account.
 ## Privilege Escalation
 {: #section-9}
 
-The Windows account screen confirmed local administrator access. The PowerShell history also contained Domain Admin credentials. I verified the Domain Admin credentials via NetExec.
+After gaining interactive access as `athena.t0`, I searched the system for local privilege escalation vectors. Checking the user's PowerShell history (`ConsoleHost_history.txt`) revealed that the Domain Administrator's password had been passed in cleartext during a previous command execution.
 
-## Domain Compromise
+**PowerShell history · redacted excerpt**
 
-The final output showed that directory replication exposed password hashes for domain accounts. I’ve omitted the account secrets and hash values.
+```text
+[Administrator account command redacted] "[password redacted]"
+New-NetFirewallRule -DisplayName "Allow WinRM Global" [remaining arguments redacted]
+```
+
+The Windows Settings screenshot above shows the Administrator role for the signed-in account. I still needed separate evidence that the domain credentials were valid. A password in an old history entry could have changed since the command ran.
+
+I verified the Domain Admin credentials via NetExec.
+
+**NetExec · authentication result**
+
+```text
+┌──(darkman㉿Man)-[~/CTF/Rooms/MaritiniAD]
+└─$ [credential validation command redacted]
+SMB    10.0.31.33    445    DC01    [*] Windows 11 / Server 2025 Build 26100 x64
+SMB    10.0.31.33    445    DC01    [+] [credentials redacted] (Pwn3d!)
+```
+
+The positive result on `DC01` confirmed that the credentials still worked and that the account had administrative access on the domain controller.
+
+## Domain Compromise (DCSync / NTDS Dump)
+{: #domain-compromise}
+
+After securing Domain Admin privileges, I performed a DCSync operation in the lab. The output contained seven account records. The seven rows match the total in NetExec’s final status line.
+
+**NetExec · directory replication result**
+
+```text
+┌──(darkman㉿Man)-[~/CTF/Rooms/MaritiniAD]
+└─$ [directory replication command redacted]
+SMB    10.0.31.33    445    DC01    [+] Dumping the NTDS [truncated]
+                                     [7 account records and hashes redacted]
+SMB    10.0.31.33    445    DC01    [+] Dumped 7 NTDS hashes [file path redacted]
+```
+
+The earlier result showed what one account could access. The replication output showed the wider impact of the exposed password. Authentication data for seven domain accounts was now exposed, including a machine account.
 
 ## Flag Summary
 {: #section-11}
