@@ -62,6 +62,8 @@ Several local accounts appeared during the session. I used the identity output t
 ## Enumeration
 {: #section-5}
 
+I attempted to analyze the binary with strings, but the tool was not installed on the target.
+
 | Port | Service | Version |
 | --- | --- | --- |
 | 22/tcp | ssh | OpenSSH 7.6p1 |

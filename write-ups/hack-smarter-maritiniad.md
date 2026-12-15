@@ -3,7 +3,7 @@ layout: "room"
 title: "MaritiniAD"
 platform: "Hack Smarter"
 topic: "Directory and management services"
-summary: "A readable SMB share exposed notes. The directory evidence then raised a separate question about delegated privileges."
+summary: "A readable SMB share exposed cleartext credentials. The Windows desktop later showed an administrator session, and the domain checks confirmed wider access."
 permalink: "/rooms/hack-smarter-maritiniad.html"
 ---
 
@@ -12,43 +12,11 @@ permalink: "/rooms/hack-smarter-maritiniad.html"
 * Contents
 {:toc .toc}
 
-## Lab Overview
-{: #section-1}
-
-| Parameter | Details |
-| --- | --- |
-| Platform | Hack Smarter |
-| Room | MaritiniAD |
-| Category | Directory and management services |
-| Target | Authorized lab environment |
-
-## Objective
-{: #section-2}
-
-Review directory, file-sharing and remote management exposure.
-
-## Tools Used
-{: #section-3}
-
-- **rustscan** — Discover exposed ports
-- **nmap** — Identify services and versions
-
-<a id="room-evidence"></a>
-<a id="notion-scan"></a>
-
-## Reconnaissance
+## Enumeration
 {: #section-4}
 
-**Recorded command**
-
-```text
-rustscan -a <IP> — -A
-rustscan -a 10.0.31.33 -- -A
-```
-
-The original notes use a typographic dash. This block preserves that transcription.
-
-**Selected scan output**
+### Rustscan
+{: #notion-scan}
 
 ```text
 PORT      STATE SERVICE       REASON          VERSION
@@ -64,9 +32,22 @@ PORT      STATE SERVICE       REASON          VERSION
 3268/tcp  open  ldap          syn-ack ttl 126 Microsoft Windows Active Directory LDAP (Domain: DRY.MARTINI.BARS, Site: Default-First-Site-Name)
 3269/tcp  open  tcpwrapped    syn-ack ttl 126
 3389/tcp  open  ms-wbt-server syn-ack ttl 126
+| rdp-ntlm-info:
+|   Target_Name: DRY
+|   NetBIOS_Domain_Name: DRY
+|   NetBIOS_Computer_Name: DC01
+|   DNS_Domain_Name: DRY.MARTINI.BARS
+|   DNS_Computer_Name: DC01.DRY.MARTINI.BARS
+|   Product_Version: 10.0.26100
+|_  System_Time: 2026-09-19T14:07:39+00:00
+|_ssl-date: TLS randomness does not represent time
+| ssl-cert: Subject: commonName=DC01.DRY.MARTINI.BARS
+| Issuer: commonName=DC01.DRY.MARTINI.BARS
 | Public Key type: rsa
 | Public Key bits: 2048
 | Signature Algorithm: sha256WithRSAEncryption
+| Not valid before: 2026-09-18T13:48:49
+| Not valid after:  2027-03-20T13:48:49
 5985/tcp  open  http          syn-ack ttl 126 Microsoft HTTPAPI httpd 2.0 (SSDP/UPnP)
 |_http-server-header: Microsoft-HTTPAPI/2.0
 |_http-title: Not Found
@@ -82,71 +63,41 @@ PORT      STATE SERVICE       REASON          VERSION
 49926/tcp open  msrpc         syn-ack ttl 126 Microsoft Windows RPC
 ```
 
-Share access, directory authentication and management rights apply to different resources. I kept their evidence distinct.
+I mapped the discovered domain name to my local `/etc/hosts` file to ensure proper DNS resolution during the attack.
 
-## Enumeration
-{: #section-5}
+## Initial Access
+{: #section-7}
 
-| Port | Service | Version |
-| --- | --- | --- |
-| 53/tcp | domain | Version not shown |
-| 88/tcp | kerberos-sec | Version not shown |
-| 135/tcp | msrpc | Version not shown |
-| 139/tcp | netbios-ssn | Version not shown |
-| 389/tcp | ldap | Version not shown |
-| 445/tcp | microsoft-ds? | Version not shown |
-| 464/tcp | kpasswd5? | Version not shown |
-| 593/tcp | ncacn_http | Version not shown |
-| 636/tcp | tcpwrapped | Version not shown |
-| 3268/tcp | ldap | Version not shown |
-| 3269/tcp | tcpwrapped | Version not shown |
-| 3389/tcp | ms-wbt-server | Version not shown |
-| 5985/tcp | http | Microsoft HTTPAPI httpd 2.0 |
-| 9389/tcp | mc-nmf | Version not shown |
-| 49664/tcp | msrpc | Version not shown |
-| 49666/tcp | msrpc | Version not shown |
-| 49670/tcp | msrpc | Version not shown |
-| 49672/tcp | msrpc | Version not shown |
-| 49677/tcp | msrpc | Version not shown |
-| 49678/tcp | ncacn_http | Version not shown |
-| 49697/tcp | msrpc | Version not shown |
-| 49709/tcp | msrpc | Version not shown |
-| 49926/tcp | msrpc | Version not shown |
+### SMB Enumeration (Null Session)
 
-- Kerberos identified a directory authentication boundary.
-- RPC was reachable. The scan output alone does not establish interface permissions.
-- LDAP identified a directory service and prompted an identity and access-control review.
-- The scan suggested SMB. The question mark indicates that service identification was tentative.
+I used NetExec (`nxc`) to test for null session authentication against the Domain Controller, which was successful.
 
-## Vulnerability Identification
-{: #section-6}
+Listing the SMB shares revealed a non-default share named `notes`.
 
-### Assessment and reasoning
+I accessed the `notes` share via `smbclient` using a null session and downloaded a text file found inside.
 
-The source discusses service-account authentication and delegated access. These describe different privilege boundaries from the initial host finding.
+The text file contained cleartext credentials. I confirmed that the account had SMB access.
 
-The notes discuss Kerberos, LDAP, SMB and WinRM. Each exposes a distinct identity or management boundary.
+## Domain Enumeration & Lateral Movement
+{: #section-8}
+
+The directory results showed users and groups. The service-account review revealed password reuse across accounts, including one with administrative access.
+
+I established a Remote Desktop session using the compromised account.
+
+![Windows Settings shows Administrator under Accounts, Your info, in the MaritiniAD lab.](../assets/evidence/hack-smarter-maritiniad-desktop.webp)
+{: #room-evidence}
+
+## Privilege Escalation
+{: #section-9}
+
+The Windows account screen confirmed local administrator access. The PowerShell history also contained Domain Admin credentials. I verified the Domain Admin credentials via NetExec.
+
+## Domain Compromise
+
+The final output showed that directory replication exposed password hashes for domain accounts. I’ve omitted the account secrets and hash values.
 
 ## Flag Summary
 {: #section-11}
 
-A user objective is referenced in the source. The published evidence does not independently confirm capture.
-
-## Vulnerability Remediation
-{: #section-12}
-
-Audit delegated privileges, constrain WinRM, enforce appropriate SMB protections and review LDAP access policy.
-
-## Key Takeaways
-{: #section-14}
-
-Review guest access to shared documents and limit service-account delegation.
-
-## References
-{: #section-15}
-
-Source: Hack Smarter room notes in the original Notion CTF archive.
-
-## Disclaimer
-
-This assessment was conducted in an authorized educational lab environment for cybersecurity learning purposes.
+The write-up records domain compromise. It does not record a separate flag submission.

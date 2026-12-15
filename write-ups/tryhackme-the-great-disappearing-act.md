@@ -70,6 +70,12 @@ PORT      STATE SERVICE         REASON         VERSION
 
 Matching page titles made the endpoints look interchangeable. I kept the per-port responses together to preserve the differences.
 
+### Additional scan output
+
+```text
+| http-title: Fakebook - Sign In
+```
+
 ## Enumeration
 {: #section-5}
 

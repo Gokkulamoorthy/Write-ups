@@ -62,6 +62,12 @@ My first guesses about the objective filename failed. The application’s respon
 ## Enumeration
 {: #section-5}
 
+While enumerating the web application hosted on port 80, I clicked through the various site functions and identified a parameter that appeared vulnerable to Local File Inclusion (LFI).
+
+To find the flag, I initially attempted to read standard flag file locations (like user.txt), but the server responded with "file does not exist."
+
+After testing a few variations, I simply requested the file named flag.txt, which successfully returned the final challenge flag.
+
 | Port | Service | Version |
 | --- | --- | --- |
 | 22/tcp | ssh | OpenSSH 8.2p1 |

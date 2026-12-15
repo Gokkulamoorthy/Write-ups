@@ -60,6 +60,14 @@ PORT   STATE SERVICE REASON         VERSION
 
 The candidate list shows that records were visible. The approval buttons indicate a possible write action, while the screenshot only records the view.
 
+### Additional scan output
+
+```text
+Host is up, received echo-reply ttl 62 (0.029s latency).
+Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
+Nmap done: 1 IP address (1 host up) scanned in 23.13 seconds
+```
+
 ## Enumeration
 {: #section-5}
 

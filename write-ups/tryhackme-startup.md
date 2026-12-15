@@ -73,8 +73,26 @@ PORT   STATE SERVICE VERSION
 
 **Next step** Compare the FTP listing with the HTTP directory listing to check whether the services share files.
 
+### Additional scan output
+
+```text
+| FTP server status:
+|      Control connection is plain text
+|      Data connections will be plain text
+| ftp-anon: Anonymous FTP login allowed (FTP code 230)
+|_http-title: Maintenance
+|_http-server-header: Apache/2.4.18 (Ubuntu)
+|_  Supported Methods: OPTIONS GET HEAD POST
+```
+
 ## Enumeration
 {: #section-5}
+
+FTP version seems interesting, so I searched vulnerabilities for vsftpd 3.0.3
+
+I got Remote Denial of Service, but we need RCE (Remote Code Execution)
+
+Then I searched online, but I didn’t get proper RCE, so moving to the next approach.
 
 | Port | Service | Version | Observation |
 | --- | --- | --- | --- |

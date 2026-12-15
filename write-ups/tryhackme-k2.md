@@ -81,6 +81,20 @@ PORT      STATE SERVICE       REASON          VERSION
 
 A successful ticket submission proves the application accepted input. It does not identify the account or host shown in a later session.
 
+### Additional scan output
+
+```text
+| Not valid before: 2026-07-31T15:58:23
+| Not valid after:  2027-01-30T15:58:23
+|   Product_Version: 10.0.17763
+|_  System_Time: 2026-08-01T16:03:28+00:00
+|_ssl-date: 2026-08-01T16:04:08+00:00; 0s from scanner time.
+Service Info: Host: K2SERVER; OS: Windows; CPE: cpe:/o:microsoft:windows
+|_clock-skew: mean: 0s, deviation: 0s, median: 0s
+|_    Message signing enabled and required
+Nmap done: 1 IP address (1 host up) scanned in 119.78 seconds
+```
+
 ## Enumeration
 {: #section-5}
 

@@ -60,6 +60,12 @@ PORT   STATE SERVICE REASON         VERSION
 
 The scanner stopped at the redirect. The destination hostname was the strongest application clue in this portion of the transcript.
 
+### Additional scan output
+
+```text
+Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
+```
+
 ## Enumeration
 {: #section-5}
 

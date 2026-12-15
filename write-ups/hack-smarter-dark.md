@@ -57,6 +57,12 @@ PORT   STATE SERVICE REASON         VERSION
 
 The update prompt could easily be mistaken for the installed version. I treated it only as evidence that an update was available.
 
+### Additional scan output
+
+```text
+|_http-generator: WordPress 6.0
+```
+
 ## Enumeration
 {: #section-5}
 

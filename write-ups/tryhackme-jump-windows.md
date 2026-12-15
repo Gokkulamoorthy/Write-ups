@@ -74,6 +74,16 @@ PORT      STATE SERVICE       REASON          VERSION
 
 An interactive desktop does not identify the security context of every process. I used the recorded identity result for that distinction.
 
+### Additional scan output
+
+```text
+|_ssl-date: 2026-09-15T16:46:59+00:00; -2s from scanner time.
+|   Product_Version: 10.0.17763
+|_  System_Time: 2026-09-15T16:46:51+00:00
+| Not valid before: 2026-05-10T06:39:22
+| Not valid after:  2026-11-09T06:39:22
+```
+
 ## Enumeration
 {: #section-5}
 

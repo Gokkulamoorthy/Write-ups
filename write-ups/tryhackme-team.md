@@ -65,6 +65,10 @@ The default page and the development site responded to different hostnames. That
 ## Enumeration
 {: #section-5}
 
+The dev page shows a page= parameter that looks like Local File Inclusion(LFI)
+
+Now I need to check Gyles's group permissions to see what files or directories I have access to.
+
 | Port | Service | Version |
 | --- | --- | --- |
 | 21/tcp | ftp | vsftpd 3.0.5 |

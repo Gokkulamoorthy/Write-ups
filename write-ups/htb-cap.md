@@ -47,10 +47,15 @@ nmap -Pn 10.10.10.245
 **Selected scan output**
 
 ```text
+Nmap scan report for 10.10.10.245
+Host is up (0.27s latency).
+Not shown: 997 closed tcp ports (reset)
 PORT   STATE SERVICE
 21/tcp open  ftp
 22/tcp open  ssh
 80/tcp open  http
+
+Nmap done: 1 IP address (1 host up) scanned in 70.82 seconds
 ```
 
 A list of packets can look harmless until the protocol fields reveal a login exchange. I treated the capture as sensitive and recorded the service names separately.

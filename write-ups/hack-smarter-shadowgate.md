@@ -90,6 +90,19 @@ PORT      STATE SERVICE       REASON          VERSION
 
 The service inventory established the Active Directory context. The notes identify ESC8, while the port data cannot establish individual enrollment settings.
 
+### Additional scan output
+
+```text
+| Not valid before: 2026-01-15T01:10:24
+| Not valid after:  2027-01-15T01:10:24
+|_ssl-date: TLS randomness does not represent time
+|_ssl-date: 2026-09-20T10:30:38+00:00; 0s from scanner time.
+| Not valid before: 2026-09-19T10:21:19
+| Not valid after:  2027-03-21T10:21:19
+|   Product_Version: 10.0.20348
+|_  System_Time: 2026-09-20T10:30:01+00:00
+```
+
 ## Enumeration
 {: #section-5}
 

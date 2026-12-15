@@ -42,6 +42,10 @@ class Page(HTMLParser):
 output = Path("_site").resolve()
 home = Page(output / "index.html")
 assert "certificate" in home.ids and any(url.startswith("https://certs.ine.com/embed/") for url in home.frames)
+assert "templates" not in home.ids
+certificate = "assets/certificates/eJPT_Gokkulamoorthy.pdf"
+assert certificate in (output / "index.html").read_text()
+assert (output / certificate).is_file()
 sources = list(Path("write-ups").glob("*.md"))
 expected = {path.with_suffix(".html").name for path in sources}
 assert expected and expected == set(home.rooms), expected.symmetric_difference(home.rooms)

@@ -54,6 +54,15 @@ PORT   STATE SERVICE REASON         VERSION
 
 A network banner describes a service build. The local kernel and account observations answer different questions about host security.
 
+### Additional scan output
+
+```text
+| ftp-anon: Anonymous FTP login allowed (FTP code 230)
+| FTP server status:
+|      Control connection is plain text
+|      Data connections will be plain text
+```
+
 ## Enumeration
 {: #section-5}
 

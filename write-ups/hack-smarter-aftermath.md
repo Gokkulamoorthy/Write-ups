@@ -63,6 +63,15 @@ PORT   STATE SERVICE REASON         VERSION
 
 The email, local user file and root identity check answer three different questions. Only the first two show flag values in the supplied material.
 
+### Additional scan output
+
+```text
+| Not valid before: 2026-03-02T19:39:52
+| Not valid after:  2036-02-28T19:39:52
+|_smtp-commands: kali, PIPELINING, SIZE 10240000, VRFY, ETRN, STARTTLS, ENHANCEDSTATUSCODES, 8BITMIME, DSN, SMTPUTF8, CHUNKING
+|_ssl-date: TLS randomness does not represent time
+```
+
 ## Enumeration
 {: #section-5}
 

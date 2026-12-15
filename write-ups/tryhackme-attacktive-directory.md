@@ -91,6 +91,16 @@ PORT      STATE SERVICE       REASON          VERSION
 
 The scan showed several directory endpoints. An open Kerberos port alone says nothing about an individual account’s preauthentication policy.
 
+### Additional scan output
+
+```text
+|_ssl-date: 2026-04-16T15:36:50+00:00; -1s from scanner time.
+| Not valid before: 2026-04-15T15:31:24
+| Not valid after:  2026-10-15T15:31:24
+|   Product_Version: 10.0.17763
+|_  System_Time: 2026-04-16T15:36:41+00:00
+```
+
 ## Enumeration
 {: #section-5}
 

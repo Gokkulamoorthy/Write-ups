@@ -61,6 +61,8 @@ The green upload confirmation establishes storage. The session evidence is what 
 ## Enumeration
 {: #section-5}
 
+While analyzing the directories, I discovered that /panel/ contains a file upload function, and /uploads/ is where those files are stored and executed.
+
 | Port | Service | Version |
 | --- | --- | --- |
 | 22/tcp | ssh | OpenSSH 8.2p1 |

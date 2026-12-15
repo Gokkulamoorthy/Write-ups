@@ -58,6 +58,12 @@ pyrat.thm [10.145.167.5] 8000 (?) open
 ```
 This confirmed that the client could open a TCP connection. The scan also recorded the response `name 'GET' is not defined` to an HTTP probe. That response was the reason to investigate the application behind the port label.
 
+### Additional scan output
+
+```text
+|_http-title: Site doesn't have a title (text/html; charset=utf-8).
+```
+
 ## Enumeration
 {: #section-5}
 

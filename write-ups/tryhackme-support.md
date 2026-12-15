@@ -61,6 +61,16 @@ The first dashboard exposed the link. Only the later confirmation showed that th
 ## Enumeration
 {: #section-5}
 
+### Directory responses
+
+```text
+includes             (Status: 301) [Size: 317] [--> http://support.local/includes/]
+js                   (Status: 301) [Size: 311] [--> http://support.local/js/]
+layout               (Status: 301) [Size: 315] [--> http://support.local/layout/]
+server-status        (Status: 403) [Size: 278]
+skins                (Status: 301) [Size: 314] [--> http://support.local/skins/]
+```
+
 | Port | Service | Version |
 | --- | --- | --- |
 | 22/tcp | ssh | OpenSSH 9.6p1 |

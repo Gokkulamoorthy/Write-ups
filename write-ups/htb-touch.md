@@ -60,6 +60,12 @@ PORT     STATE SERVICE       REASON          VERSION
 
 The dashboard described device health. I needed the Windows access-control listing to understand the permissions on the plugin directory.
 
+### Additional scan output
+
+```text
+| http-title: Nexion DeviceHub - Login
+```
+
 ## Enumeration
 {: #section-5}
 

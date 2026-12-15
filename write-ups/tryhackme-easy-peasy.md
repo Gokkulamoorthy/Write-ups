@@ -62,6 +62,12 @@ PORT      STATE SERVICE REASON         VERSION
 
 An encoding detector suggested several possibilities. Its ranking alone could not confirm which interpretation matched the room.
 
+### Additional scan output
+
+```text
+| http-robots.txt: 1 disallowed entry
+```
+
 ## Enumeration
 {: #section-5}
 

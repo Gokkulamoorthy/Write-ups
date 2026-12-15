@@ -61,8 +61,19 @@ PORT     STATE SERVICE REASON         VERSION
 
 The initial version check was inconclusive. The notes identify Joomla 3.7.0 separately, and the final identity output records root access.
 
+### Additional scan output
+
+```text
+|_http-generator: Joomla! - Open Source Content Management
+| http-robots.txt: 15 disallowed entries
+```
+
 ## Enumeration
 {: #section-5}
+
+While analyzing the web server's robots.txt, I confirmed the site was using the Joomla Content Management System.
+
+I initially attempted to use joomscan to find the exact Joomla version, but the tool failed to detect the target properly. Instead, I manually navigated through the discovered directories and found the joomla.xml manifest file, which leaked the exact version: 3.7.0.
 
 | Port | Service | Version |
 | --- | --- | --- |

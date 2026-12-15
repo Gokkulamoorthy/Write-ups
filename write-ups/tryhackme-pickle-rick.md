@@ -52,8 +52,16 @@ PORT   STATE SERVICE REASON  VERSION
 
 The portal and the underlying operating system had different permission checks. The account’s administrative rights were a separate finding.
 
+### Additional scan output
+
+```text
+Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
+```
+
 ## Enumeration
 {: #section-5}
+
+While analyzing, I found the 1st flag
 
 | Port | Service | Version |
 | --- | --- | --- |
@@ -79,7 +87,7 @@ The notes cover HTTP, SSH and sudo. Web service accounts should have tightly con
 ## Flag Summary
 {: #section-11}
 
-The write-up records an escalation stage. The available public extract does not verify an individual flag value or count.
+I found the first flag. The value is redacted.
 
 ## Vulnerability Remediation
 {: #section-12}
