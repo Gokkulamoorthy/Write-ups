@@ -22,6 +22,9 @@ permalink: "/rooms/tryhackme-wonderland.html"
 | Category | Linux privilege boundaries |
 | Target | Authorized lab environment |
 
+![Wonderland room artwork](../assets/evidence/tryhackme-wonderland-9.webp)
+{: #room-evidence}
+
 ## Objective
 {: #section-2}
 
@@ -64,11 +67,6 @@ I attempted to analyze the binary with strings, but the tool was not installed o
 | --- | --- | --- |
 | 22/tcp | ssh | OpenSSH 7.6p1 |
 | 80/tcp | http | Version not shown |
-
-### Room images
-{: #room-evidence}
-
-![Wonderland room artwork](../assets/evidence/tryhackme-wonderland-9.webp)
 
 ## Vulnerability Identification
 {: #section-6}

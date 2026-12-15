@@ -22,6 +22,9 @@ permalink: "/rooms/tryhackme-lookup.html"
 | Category | Web and Linux services |
 | Target | Authorized lab environment |
 
+![Lookup room artwork](../assets/evidence/tryhackme-lookup-1.webp)
+{: #room-evidence}
+
 ## Objective
 {: #section-2}
 
@@ -69,11 +72,6 @@ Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
 | --- | --- | --- |
 | 22/tcp | ssh | OpenSSH 8.2p1 |
 | 80/tcp | http | Apache httpd 2.4.41 |
-
-### Room images
-{: #room-evidence}
-
-![Lookup room artwork](../assets/evidence/tryhackme-lookup-1.webp)
 
 ### Fingerprint quality · terminal excerpt
 

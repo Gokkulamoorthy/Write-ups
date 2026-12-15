@@ -68,7 +68,7 @@ The update prompt could easily be mistaken for the installed version. I treated 
 | 22/tcp | ssh | OpenSSH 8.9p1 |
 | 80/tcp | http | Apache httpd 2.4.52 |
 
-### Room images
+### WordPress update notice
 {: #room-evidence}
 
 ![WordPress dashboard showing the update notice and plugin installation status](../assets/evidence/hack-smarter-dark-dashboard.webp)

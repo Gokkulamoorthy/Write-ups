@@ -22,6 +22,9 @@ permalink: "/rooms/tryhackme-team.html"
 | Category | File access and task permissions |
 | Target | Authorized lab environment |
 
+![Team room artwork](../assets/evidence/tryhackme-team-3.webp)
+{: #room-evidence}
+
 ## Objective
 {: #section-2}
 
@@ -72,11 +75,6 @@ Now I need to check Gyles's group permissions to see what files or directories I
 | 80/tcp | http | Apache httpd 2.4.41 |
 
 - File-transfer access and permissions were relevant to the room’s exposed storage.
-
-### Room images
-{: #room-evidence}
-
-![Team room artwork](../assets/evidence/tryhackme-team-3.webp)
 
 ## Vulnerability Identification
 {: #section-6}

@@ -22,6 +22,8 @@ permalink: "/rooms/tryhackme-lo-fi.html"
 | Category | Local file inclusion |
 | Target | Authorized lab environment |
 
+![Lo-Fi headphones artwork](../assets/evidence/tryhackme-lo-fi-7.webp)
+
 ## Objective
 {: #section-2}
 
@@ -73,10 +75,8 @@ After testing a few variations, I simply requested the file named flag.txt, whic
 | 22/tcp | ssh | OpenSSH 8.2p1 |
 | 80/tcp | http | Apache httpd 2.2.22 |
 
-### Room images
+### Music application
 {: #room-evidence}
-
-![Lo-Fi headphones artwork](../assets/evidence/tryhackme-lo-fi-7.webp)
 
 ![Lo-Fi music application landing page](../assets/evidence/tryhackme-lo-fi-49.webp)
 

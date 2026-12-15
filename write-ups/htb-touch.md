@@ -75,24 +75,20 @@ The dashboard described device health. I needed the Windows access-control listi
 
 - RPC was reachable. The scan output alone does not establish interface permissions.
 
-### Room images
+### Device status
 {: #room-evidence}
-
-![Windows access list showing Modify permission for Authenticated Users on the plugin directory](../assets/evidence/htb-touch-permissions.webp)
 
 ![Touch device status response showing its firmware and online state](../assets/evidence/htb-touch-24.webp)
 
 ![Touch dashboard showing online devices](../assets/evidence/htb-touch-25.webp)
+
+### Kiosk and scanner errors
 
 ![Touch self-check-in kiosk screen](../assets/evidence/htb-touch-26.webp)
 
 ![Touch dashboard showing an offline scanner and printer](../assets/evidence/htb-touch-27.webp)
 
 ![Touch kiosk scanner error](../assets/evidence/htb-touch-28.webp)
-
-![Touch assessment summary showing configuration and hardening findings](../assets/evidence/htb-touch-32.webp)
-
-![Touch Windows directory permissions output](../assets/evidence/htb-touch-38.webp)
 
 ### HTTP response · terminal excerpt
 
@@ -106,6 +102,14 @@ The CORS response listed PUT alongside GET, POST and OPTIONS. An advertised meth
 {: #section-6}
 
 The service scan showed two HTTP endpoints alongside Windows management services. The device-status response identified the firmware and online state, and the dashboard screenshots recorded both online and offline devices. Those observations explain what the kiosk exposed. The Windows permissions output separately documents which accounts could modify application files. Treat these as distinct findings on the same host.
+
+### Assessment and directory permissions
+
+![Touch assessment summary showing configuration and hardening findings](../assets/evidence/htb-touch-32.webp)
+
+![Touch Windows directory permissions output](../assets/evidence/htb-touch-38.webp)
+
+![Windows access list showing Modify permission for Authenticated Users on the plugin directory](../assets/evidence/htb-touch-permissions.webp)
 
 ### File reads · values withheld
 

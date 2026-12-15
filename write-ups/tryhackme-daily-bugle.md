@@ -22,6 +22,9 @@ permalink: "/rooms/tryhackme-daily-bugle.html"
 | Category | Joomla and database security |
 | Target | Authorized lab environment |
 
+![Daily Bugle room artwork](../assets/evidence/tryhackme-daily-bugle-6.webp)
+{: #room-evidence}
+
 ## Objective
 {: #section-2}
 
@@ -76,11 +79,6 @@ I initially attempted to use joomscan to find the exact Joomla version, but the 
 | 22/tcp | ssh | OpenSSH 7.4 |
 | 80/tcp | http | Apache httpd 2.4.6 |
 | 3306/tcp | mysql | Version not shown |
-
-### Room images
-{: #room-evidence}
-
-![Daily Bugle room artwork](../assets/evidence/tryhackme-daily-bugle-6.webp)
 
 ## Vulnerability Identification
 {: #section-6}

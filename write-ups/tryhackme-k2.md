@@ -126,7 +126,7 @@ Nmap done: 1 IP address (1 host up) scanned in 119.78 seconds
 
 - The exported SMB scan reports that message signing was required on a scanned endpoint.
 
-### Room images
+### Ticket confirmation
 {: #room-evidence}
 
 ![K2 ticket form confirming a submission](../assets/evidence/tryhackme-k2-53.webp)

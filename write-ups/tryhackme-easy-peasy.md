@@ -22,6 +22,9 @@ permalink: "/rooms/tryhackme-easy-peasy.html"
 | Category | Web exposure and scheduled jobs |
 | Target | Authorized lab environment |
 
+![Easy Peasy room artwork](../assets/evidence/tryhackme-easy-peasy-10.webp)
+{: #room-evidence}
+
 ## Objective
 {: #section-2}
 
@@ -74,11 +77,6 @@ An encoding detector suggested several possibilities. Its ranking alone could no
 | 80/tcp | http | nginx 1.16.1 |
 | 6498/tcp | ssh | OpenSSH 7.6p1 |
 | 65524/tcp | http | Apache httpd 2.4.43 |
-
-### Room images
-{: #room-evidence}
-
-![Easy Peasy room artwork](../assets/evidence/tryhackme-easy-peasy-10.webp)
 
 ### Web directory permissions · terminal excerpt
 

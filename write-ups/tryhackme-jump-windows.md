@@ -104,7 +104,7 @@ An interactive desktop does not identify the security context of every process. 
 - RPC was reachable. The scan output alone does not establish interface permissions.
 - The scan suggested SMB. The question mark indicates that service identification was tentative.
 
-### Room images
+### Windows desktop
 {: #room-evidence}
 
 ![Jump Windows lab desktop](../assets/evidence/tryhackme-jump-windows-71.webp)

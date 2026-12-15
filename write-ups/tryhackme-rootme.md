@@ -22,6 +22,8 @@ permalink: "/rooms/tryhackme-rootme.html"
 | Category | Upload handling and local privileges |
 | Target | Authorized lab environment |
 
+![RootMe terminal artwork](../assets/evidence/tryhackme-rootme-4.webp)
+
 ## Objective
 {: #section-2}
 
@@ -74,10 +76,8 @@ While analyzing the directories, I discovered that /panel/ contains a file uploa
 | 22/tcp | ssh | OpenSSH 8.2p1 |
 | 80/tcp | http | Apache httpd 2.4.41 |
 
-### Room images
+### Upload confirmation
 {: #room-evidence}
-
-![RootMe terminal artwork](../assets/evidence/tryhackme-rootme-4.webp)
 
 ![RootMe lab upload form confirming a successful upload](../assets/evidence/tryhackme-rootme-43.webp)
 

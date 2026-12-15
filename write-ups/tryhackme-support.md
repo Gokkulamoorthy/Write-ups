@@ -82,7 +82,7 @@ skins                (Status: 301) [Size: 314] [--> http://support.local/skins/]
 | 22/tcp | ssh | OpenSSH 9.6p1 |
 | 80/tcp | http | Apache httpd 2.4.58 |
 
-### Room images
+### Helpdesk dashboard
 {: #room-evidence}
 
 ![Helpdesk dashboard showing the IT Admin Panel link before administrative access was confirmed](../assets/evidence/tryhackme-support-dashboard.webp)

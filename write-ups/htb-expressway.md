@@ -60,6 +60,9 @@ PORT     STATE         SERVICE
 Nmap done: 1 IP address (1 host up) scanned in 1148.04 seconds
 ```
 
+![UDP results distinguish open port 500 from open or filtered ports 68, 69 and 4500](../assets/evidence/htb-expressway-udp.webp)
+{: #room-evidence}
+
 **Reading the result**
 
 Only port 500 returned a definite open result. I kept the other three UDP entries marked open|filtered because the scan could not distinguish those states.
@@ -77,17 +80,12 @@ PORT   STATE SERVICE
 Nmap done: 1 IP address (1 host up) scanned in 22.54 seconds
 ```
 
+![Expressway TCP scan showing SSH on port 22](../assets/evidence/htb-expressway-16.webp)
+
 ## Enumeration
 {: #section-5}
 
 The TCP screenshot records SSH on port 22. The UDP scan adds ISAKMP on port 500.
-
-### Room images
-{: #room-evidence}
-
-![UDP results distinguish open port 500 from open or filtered ports 68, 69 and 4500](../assets/evidence/htb-expressway-udp.webp)
-
-![Expressway TCP scan showing SSH on port 22](../assets/evidence/htb-expressway-16.webp)
 
 ## Vulnerability Identification
 {: #section-6}

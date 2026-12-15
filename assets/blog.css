@@ -58,7 +58,7 @@ a:focus-visible{outline-offset:4px}
 .room img { display:block; max-width:100%; height:auto; margin:1rem 0 }
 .room h2 { margin-top:2rem; scroll-margin-top:1rem }
 .room { overflow-wrap:anywhere }
-.room pre { width:max-content; min-width:100%; margin:0; overflow:visible; box-sizing:border-box }
+.room pre { max-width:100%; overflow:auto }
 .room .table-wrap { margin:1rem 0 }
 .table-wrap:focus-visible { outline:2px solid var(--bright) }
 .toc li { break-inside:avoid }
@@ -71,3 +71,44 @@ a:focus-visible{outline-offset:4px}
   .room h1 { font-size:clamp(2rem,9vw,3rem) }
   nav div { gap:.75rem }
 }
+
+/* Room reading column and section navigation */
+.room article {min-width:0}
+.room.indexed {max-width:1140px;display:grid;grid-template-columns:minmax(0,1fr) 16rem;gap:1rem 3rem}
+.room.indexed article {grid-column:1;grid-row:1}
+.room.indexed > a {grid-column:1;justify-self:start}
+.room h2,.room h3 {scroll-margin-top:1rem;line-height:1.4}
+.room h2 {padding-top:1.2rem;border-top:1px solid var(--line)}
+.room h3 {margin:1.75rem 0 .75rem}
+.room-index {border:1px solid var(--line);border-radius:.5rem;margin:1rem 0;background:var(--bg)}
+.indexed .room-index {grid-column:2;grid-row:1;position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow:auto;align-self:start;margin:0;scrollbar-width:thin}
+.room-index summary {position:sticky;top:0;background:var(--bg);color:var(--bright);font:600 .95rem ui-monospace,monospace}
+.room-index .toc,.room-index ul {list-style:none;padding:0;margin:0;background:none;border:0}
+.room-index .toc {padding:0 .9rem 1rem;font-size:.91rem}
+.room-index .toc ul {padding-left:.8rem;font-size:.84rem}
+.room-index a {display:block;text-decoration:none;color:var(--muted);padding:.28rem .6rem;border-left:2px solid var(--line);line-height:1.45}
+.room-index a:hover,.room-index a[aria-current] {color:var(--bright);border-color:currentColor;background:var(--panel)}
+.room :is(p,li,td) code {color:var(--bright);background:var(--panel);padding:.1em .25em;border-radius:.25em}
+.room .transcript {border:1px solid var(--line);background:var(--panel);border-radius:.5rem;margin:1rem 0 1.35rem;overflow:hidden}
+.terminal-bar {display:flex;align-items:center;gap:.6rem;padding:.3rem .75rem;border-bottom:1px solid var(--line);color:var(--muted);font: .8rem ui-monospace,monospace}
+.terminal-title {margin-right:auto}
+.terminal-title::before {content:'>_ ';color:var(--bright)}
+.terminal-bar button {font:inherit;color:var(--bright);border:1px solid transparent;border-radius:.3rem;background:none;cursor:pointer;padding:.5rem}
+.terminal-bar button:hover,.terminal-bar button:focus-visible {background:var(--bg);border-color:var(--bright)}
+.terminal-scroll {display:flex;overflow-x:auto;tab-size:4;font:.9rem/1.7 ui-monospace,monospace}
+.terminal-scroll:focus-visible {outline:2px solid var(--bright);outline-offset:-2px}
+.line-numbers {padding:1rem .7rem;white-space:pre;color:var(--muted);user-select:none;text-align:right;background:var(--bg);border-right:1px solid var(--line)}
+.room .terminal-scroll pre {margin:0;max-width:none;overflow:visible;padding:1rem;min-width:0;flex:none;border:0;font:inherit;white-space:pre}
+.terminal-scroll code {font:inherit}
+.room-shot {margin:1.4rem 0 1.8rem;text-align:center}
+.room-shot a {display:block;cursor:zoom-in}
+.room .room-shot img {margin:0 auto;border:1px solid var(--line);border-radius:.4rem}
+.room-shot figcaption {margin:.6rem auto 0;max-width:65ch;color:var(--muted);font-size:.9rem}
+@media(max-width:620px){
+ .terminal-scroll {font-size:.81rem}
+ .room .terminal-scroll pre {padding:.8rem}
+ .line-numbers {padding:.8rem .45rem}
+ .terminal-bar {padding:.25rem .5rem}
+}
+.room-shot:has(img[alt$="artwork"]) img {max-height:12rem;width:auto;object-fit:contain}
+.room-shot:has(img[alt$="artwork"]) figcaption {display:none}

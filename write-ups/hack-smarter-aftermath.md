@@ -80,7 +80,7 @@ The email, local user file and root identity check answer three different questi
 
 Directory discovery returned HTTP 301 for `/roundcube/`. Requests for `.htaccess`, `.htpasswd`, and `server-status` returned 403. The mail server also confirmed two account names during the authorized assessment. This established an account-disclosure finding without demonstrating access to either account.
 
-### Room images
+### Roundcube version
 {: #room-evidence}
 
 ![Roundcube About dialog showing Webmail 1.5.9](../assets/evidence/hack-smarter-aftermath-about.webp)

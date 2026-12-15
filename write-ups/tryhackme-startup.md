@@ -26,6 +26,8 @@ featured: 1
 | Date | April 2026, based on the screenshot timestamp |
 | Status | Completed, including root access in the lab |
 
+![Startup chilli pepper artwork](../assets/evidence/tryhackme-startup-2.webp)
+
 ## Objective
 {: #section-2}
 
@@ -102,12 +104,10 @@ The directory scan showed a redirect for the files directory. That result explai
 
 - The exported FTP scan reports that anonymous login was accepted.
 
-### Room images
+### Directory responses
 {: #room-evidence}
 
 ![Gobuster results for the Startup lab showing a 301 response for the files directory, 200 for index.html and 403 for server-status.](../assets/evidence/startup-directory-enumeration.webp)
-
-![Startup chilli pepper artwork](../assets/evidence/tryhackme-startup-2.webp)
 
 ### FTP permissions · terminal excerpt
 

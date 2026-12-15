@@ -22,6 +22,8 @@ permalink: "/rooms/tryhackme-pickle-rick.html"
 | Category | Web application and sudo |
 | Target | Authorized lab environment |
 
+![Pickle Rick room artwork](../assets/evidence/tryhackme-pickle-rick-5.webp)
+
 ## Objective
 {: #section-2}
 
@@ -73,10 +75,8 @@ While analyzing, I found the 1st flag
 | 22/tcp | ssh | OpenSSH 8.2p1 |
 | 80/tcp | http | Apache httpd 2.4.41 |
 
-### Room images
+### Room banner
 {: #room-evidence}
-
-![Pickle Rick room artwork](../assets/evidence/tryhackme-pickle-rick-5.webp)
 
 ![Pickle Rick room banner](../assets/evidence/tryhackme-pickle-rick-46.webp)
 
