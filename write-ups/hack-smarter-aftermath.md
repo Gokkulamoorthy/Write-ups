@@ -43,7 +43,8 @@ Review webmail application exposure and host privileges.
 **Recorded command**
 
 ```text
-rustscan -a 10.0.18.160 -- -A
+┌──(darkman㉿Man)-[~]
+└─$ rustscan -a 10.0.18.160 -- -A
 ```
 
 **Selected scan output**

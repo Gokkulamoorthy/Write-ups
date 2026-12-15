@@ -50,7 +50,8 @@ PORT     STATE SERVICE  REASON         VERSION
 ```
 ### Command recorded in the lab
 ```bash
-nc 10.145.167.5 8000 -v
+┌──(darkman㉿Man)-[~/CTF/Rooms/Pyrat]
+└─$ nc 10.145.167.5 8000 -v
 ```
 ### Result
 ```text

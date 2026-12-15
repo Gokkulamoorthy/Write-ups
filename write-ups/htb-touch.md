@@ -41,7 +41,8 @@ Review how the web service exposes application functionality.
 **Recorded command**
 
 ```text
-rustscan -a 10.129.3.207 -- -A
+┌──(darkman㉿Man)-[~]
+└─$ rustscan -a 10.129.3.207 -- -A
 ```
 
 **Selected scan output**

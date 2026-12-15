@@ -42,7 +42,8 @@ Review the web service and integrity of scheduled execution.
 **Recorded command**
 
 ```text
-rustscan -a 10.48.154.153 -- -A
+┌──(darkman㉿Man)-[~]
+└─$ rustscan -a 10.48.154.153 -- -A
 ```
 
 **Selected scan output**

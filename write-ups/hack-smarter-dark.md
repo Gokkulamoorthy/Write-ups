@@ -41,7 +41,8 @@ Review the CMS, installed components and host execution boundaries.
 **Recorded command**
 
 ```text
-rustscan -a 10.0.25.117 -- -A
+┌──(darkman㉿Man)-[~]
+└─$ rustscan -a 10.0.25.117 -- -A
 ```
 
 **Selected scan output**

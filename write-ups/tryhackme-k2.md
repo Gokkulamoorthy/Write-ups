@@ -42,7 +42,8 @@ Review how exposed services and configuration affect boundaries across lab stage
 **Recorded command**
 
 ```text
-rustscan -a 10.146.162.32 -- -A
+┌──(darkman㉿Man)-[~]
+└─$ rustscan -a 10.146.162.32 -- -A
 ```
 
 **Selected scan output**

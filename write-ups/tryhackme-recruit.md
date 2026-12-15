@@ -43,7 +43,8 @@ Distinguish the public application surface from remote administration.
 **Recorded command**
 
 ```text
-rustscan -a 10.49.144.73 -- -A
+┌──(darkman㉿Man)-[~/CTF/Rooms]
+└─$ rustscan -a 10.49.144.73 -- -A
 ```
 
 **Selected scan output**

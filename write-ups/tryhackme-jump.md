@@ -41,7 +41,8 @@ Review service exposure and local operating system posture.
 **Recorded command**
 
 ```text
-rustscan -a 10.145.186.179 -- -A
+┌──(darkman㉿Man)-[~]
+└─$ rustscan -a 10.145.186.179 -- -A
 ```
 
 **Selected scan output**

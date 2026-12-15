@@ -41,7 +41,8 @@ Review HTTP and SMB service exposure and authentication.
 **Recorded command**
 
 ```text
-rustscan -a 10.144.162.109 -- -A
+┌──(darkman㉿Man)-[~]
+└─$ rustscan -a 10.144.162.109 -- -A
 ```
 
 **Selected scan output**

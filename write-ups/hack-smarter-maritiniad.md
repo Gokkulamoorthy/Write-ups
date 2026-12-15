@@ -21,6 +21,8 @@ The transcript below includes selected commands and output. Passwords, account l
 {: #notion-scan}
 
 ```text
+┌──(darkman㉿Man)-[~/CTF/Rooms/MaritiniAD]
+└─$ rustscan -a 10.0.31.33 -- -A
 PORT      STATE SERVICE       REASON          VERSION
 53/tcp    open  domain        syn-ack ttl 126 Simple DNS Plus
 88/tcp    open  kerberos-sec  syn-ack ttl 126 Microsoft Windows Kerberos (server time: 2026-09-19 14:06:37Z)
@@ -68,6 +70,7 @@ PORT      STATE SERVICE       REASON          VERSION
 I mapped the discovered domain name to my local `/etc/hosts` file to ensure proper DNS resolution during the attack.
 
 ```text
+┌──(darkman㉿Man)-[~/CTF/Rooms/MaritiniAD]
 └─$ cat /etc/hosts
 #Hack Smater
 10.0.31.33 DRY.MARTINI.BARS
@@ -90,6 +93,7 @@ smb: \> dir
 I accessed the `notes` share via `smbclient` using a null session and downloaded a text file found inside.
 
 ```text
+┌──(darkman㉿Man)-[~/CTF/Rooms/MaritiniAD]
 └─$ cat notes.txt
 [Cleartext credentials redacted]
 ```
@@ -102,6 +106,7 @@ The text file contained cleartext credentials. I confirmed that the account had 
 The directory results showed users and groups.
 
 ```text
+┌──(darkman㉿Man)-[~/CTF/Rooms/MaritiniAD]
 └─$ cat user.txt
 [Account list redacted]
 ```

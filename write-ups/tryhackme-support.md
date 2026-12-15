@@ -42,7 +42,8 @@ Map the services described in the lab notes and review access controls.
 **Recorded command**
 
 ```text
-rustscan -a 10.49.155.55 -- -A
+┌──(darkman㉿Man)-[~/CTF/Rooms/support]
+└─$ rustscan -a 10.49.155.55 -- -A
 ```
 
 **Selected scan output**

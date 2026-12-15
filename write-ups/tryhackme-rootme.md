@@ -42,7 +42,8 @@ Assess whether uploads and elevated executables preserve privilege boundaries.
 **Recorded command**
 
 ```text
-rustscan -a 10.48.181.103 -- -A
+┌──(darkman㉿Man)-[~/CTF/Rooms/Rootme]
+└─$ rustscan -a 10.48.181.103 -- -A
 ```
 
 **Selected scan output**

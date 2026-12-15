@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ page.title | escape }} | D4rkMaN</title>
   <meta name="description" content="{{ page.summary | escape }}">
-  <link rel="stylesheet" href="{{ '/assets/blog.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/blog.css' | relative_url }}?v={{ site.github.build_revision | default: site.time | url_encode }}">
   <script src="{{ '/assets/blog.js' | relative_url }}" defer></script>
 </head>
 <body>
