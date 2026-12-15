@@ -69,7 +69,24 @@ PORT      STATE SERVICE         REASON         VERSION
 |_  Supported Methods: GET HEAD
 |_http-title: Welcome to nginx!
 |_http-server-header: nginx/1.24.0 (Ubuntu)
+|_http-cors: HEAD GET OPTIONS
 13403/tcp open  unknown         syn-ack ttl 62
+| fingerprint-strings:
+|   DNSStatusRequestTCP, DNSVersionBindReqTCP, Help, Kerberos, LANDesk-RC, LDAPBindReq, LDAPSearchReq, LPDString, NCP, RPCCheck, SIPOptions, SMBProgNeg, SSLSessionReq, TLSSessionReq, TerminalServer, TerminalServerCookie, X11Probe:
+|     HTTP/1.1 400 Bad Request
+|     Connection: close
+|   FourOhFourRequest:
+|     HTTP/1.1 404 Not Found
+|     Date: Sat, 18 Apr 2026 12:14:30 GMT
+|     Connection: close
+|   GetRequest:
+|     HTTP/1.1 404 Not Found
+|     Date: Sat, 18 Apr 2026 12:14:23 GMT
+|     Connection: close
+|   HTTPOptions, RTSPRequest:
+|     HTTP/1.1 404 Not Found
+|     Date: Sat, 18 Apr 2026 12:14:25 GMT
+|_    Connection: close
 13404/tcp open  unknown         syn-ack ttl 62
 ```
 
@@ -79,6 +96,19 @@ Matching page titles made the endpoints look interchangeable. I kept the per-por
 
 ```text
 | http-title: Fakebook - Sign In
+```
+
+### HTTP response headers for a missing page
+
+```text
+|   FourOhFourRequest:
+|     HTTP/1.0 404 Not Found
+|     Content-Type: text/html
+|     X-Frame-Options: DENY
+|     Content-Length: 179
+|     Vary: Accept-Language
+|     Content-Language: en
+|     X-Content-Type-Options: nosniff
 ```
 
 ## Enumeration

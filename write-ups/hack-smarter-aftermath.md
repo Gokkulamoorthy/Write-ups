@@ -48,6 +48,9 @@ Review webmail application exposure and host privileges.
 PORT   STATE SERVICE REASON         VERSION
 22/tcp open  ssh     syn-ack ttl 62 OpenSSH 8.9p1 Ubuntu 3ubuntu0.13 (Ubuntu Linux; protocol 2.0)
 25/tcp open  smtp    syn-ack ttl 62 Postfix smtpd
+| ssl-cert: Subject: commonName=kali
+| Subject Alternative Name: DNS:kali
+| Issuer: commonName=kali
 | Public Key type: rsa
 | Public Key bits: 2048
 | Signature Algorithm: sha256WithRSAEncryption

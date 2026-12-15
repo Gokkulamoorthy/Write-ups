@@ -74,6 +74,12 @@ An interactive desktop does not identify the security context of every process. 
 
 ```text
 |_ssl-date: 2026-09-15T16:46:59+00:00; -2s from scanner time.
+| rdp-ntlm-info:
+|   Target_Name: PRIVESC
+|   NetBIOS_Domain_Name: PRIVESC
+|   NetBIOS_Computer_Name: PRIVESC
+|   DNS_Domain_Name: privesc
+|   DNS_Computer_Name: privesc
 |   Product_Version: 10.0.17763
 |_  System_Time: 2026-09-15T16:46:51+00:00
 | Not valid before: 2026-05-10T06:39:22
@@ -192,6 +198,32 @@ type flag3.txt
 C:\>type flag4.txt
 type flag4.txt
 [FLAG REDACTED]
+```
+
+### Additional Windows directory listings
+
+```text
+C:\Users\thmuser.PRIVESC\Documents>dir
+ Volume in drive C has no label.
+
+ Directory of C:\Users\thmuser.PRIVESC\Documents
+
+09/17/2026  05:06 AM    <DIR>          .
+09/17/2026  05:06 AM    <DIR>          ..
+09/17/2026  05:07 AM            39,529 win.bat
+               1 File(s)         39,529 bytes
+               2 Dir(s)  14,609,739,776 bytes free
+
+C:\Windows\THMSVC>dir
+ Volume in drive C has no label.
+
+ Directory of C:\Windows\THMSVC
+
+05/11/2026  06:41 AM    <DIR>          .
+05/11/2026  06:41 AM    <DIR>          ..
+09/17/2026  04:57 PM             7,680 svc.exe
+               1 File(s)          7,680 bytes
+               2 Dir(s)  14,708,047,872 bytes free
 ```
 
 ## Flag Summary

@@ -80,6 +80,14 @@ After testing a few variations, I simply requested the file named flag.txt, whic
 
 ![Lo-Fi music application landing page](../assets/evidence/tryhackme-lo-fi-49.webp)
 
+### File request · screenshot transcript
+
+```text
+Sorry, [path omitted]/user.txt does not exist.
+```
+
+The music page stayed visible and displayed the error below the heading “Cool beats to listen to”. This request returned no file contents.
+
 ## Vulnerability Identification
 {: #section-6}
 

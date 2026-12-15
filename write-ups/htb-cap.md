@@ -62,12 +62,24 @@ I counted three open ports. The scan showed FTP was available. The capture suppl
 ## Enumeration
 {: #section-5}
 
-The capture shows FTP login fields in readable form. That means access to the diagnostic file also exposed authentication data. I excluded the packet contents from this page.
+The capture shows FTP login fields in readable form. That means access to the diagnostic file also exposed authentication data. I replaced the password in the captured exchange with `PASSWORD`.
+
+### Wireshark · FTP control stream
+
+```text
+220 (vsFTPd 3.0.3)
+USER nathan
+331 Please specify the password.
+PASS PASSWORD
+230 Login successful.
+SYST
+215 UNIX Type: L8
+```
 
 ## Vulnerability Identification
 {: #section-6}
 
-The strongest evidence in this room is the packet capture. The Wireshark screenshots show FTP traffic and a login exchange. This explains the impact of exposing another user’s diagnostic capture: the disclosure extends to the contents of the captured session. The screenshots support a confidentiality finding; the export does not independently document a flag capture in prose.
+The strongest evidence in this room is the packet capture. The Wireshark screenshots show FTP traffic and a login exchange. This explains the impact of exposing another user’s diagnostic capture: the disclosure extends to the contents of the captured session. The screenshots support a confidentiality finding; the shell screenshot below records the two flag reads.
 
 ### FTP session · screenshot transcript
 

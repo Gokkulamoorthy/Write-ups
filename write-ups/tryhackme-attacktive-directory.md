@@ -93,6 +93,12 @@ The scan showed several directory endpoints. An open Kerberos port alone says no
 |_ssl-date: 2026-04-16T15:36:50+00:00; -1s from scanner time.
 | Not valid before: 2026-04-15T15:31:24
 | Not valid after:  2026-10-15T15:31:24
+| rdp-ntlm-info:
+|   Target_Name: THM-AD
+|   NetBIOS_Domain_Name: THM-AD
+|   NetBIOS_Computer_Name: ATTACKTIVEDIREC
+|   DNS_Domain_Name: spookysec.local
+|   DNS_Computer_Name: AttacktiveDirectory.spookysec.local
 |   Product_Version: 10.0.17763
 |_  System_Time: 2026-04-16T15:36:41+00:00
 ```

@@ -67,7 +67,19 @@ This confirmed that the client could open a TCP connection. The scan also record
 ### Additional scan output
 
 ```text
+|_http-favicon: Unknown favicon MD5: FBD3DB4BEF1D598ED90E26610F23A63F
 |_http-title: Site doesn't have a title (text/html; charset=utf-8).
+| fingerprint-strings:
+|   DNSStatusRequestTCP, DNSVersionBindReqTCP, JavaRMI, LANDesk-RC, NotesRPC, Socks4, X11Probe, afp, giop:
+|     source code string cannot contain null bytes
+|   FourOhFourRequest, LPDString, SIPOptions:
+|     invalid syntax (<string>, line 1)
+|   GetRequest:
+|     name 'GET' is not defined
+|   HTTPOptions, RTSPRequest:
+|     name 'OPTIONS' is not defined
+|   Help:
+|_    name 'HELP' is not defined
 ```
 
 ## Enumeration

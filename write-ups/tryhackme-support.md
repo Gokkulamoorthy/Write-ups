@@ -87,6 +87,8 @@ skins                (Status: 301) [Size: 314] [--> http://support.local/skins/]
 
 ![Helpdesk dashboard showing the IT Admin Panel link before administrative access was confirmed](../assets/evidence/tryhackme-support-dashboard.webp)
 
+![Support profile response showing administrator access enabled and two-factor authentication disabled](../assets/evidence/tryhackme-support-67.webp)
+
 ## Vulnerability Identification
 {: #section-6}
 

@@ -100,6 +100,12 @@ The service inventory established the Active Directory context. The notes identi
 |_ssl-date: 2026-09-20T10:30:38+00:00; 0s from scanner time.
 | Not valid before: 2026-09-19T10:21:19
 | Not valid after:  2027-03-21T10:21:19
+| rdp-ntlm-info:
+|   Target_Name: SHADOW
+|   NetBIOS_Domain_Name: SHADOW
+|   NetBIOS_Computer_Name: DC01
+|   DNS_Domain_Name: shadow.gate
+|   DNS_Computer_Name: DC01.shadow.gate
 |   Product_Version: 10.0.20348
 |_  System_Time: 2026-09-20T10:30:01+00:00
 ```

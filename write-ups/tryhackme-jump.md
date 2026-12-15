@@ -54,9 +54,18 @@ A network banner describes a service build. The local kernel and account observa
 
 ```text
 | ftp-anon: Anonymous FTP login allowed (FTP code 230)
+| ftp-syst:
+|   STAT:
 | FTP server status:
+|      Logged in as ftp
+|      TYPE: ASCII
+|      No session bandwidth limit
+|      Session timeout in seconds is 300
 |      Control connection is plain text
 |      Data connections will be plain text
+|      At session startup, client count was 2
+|      vsFTPd 3.0.5 - secure, fast, stable
+|_End of status
 ```
 
 ## Enumeration

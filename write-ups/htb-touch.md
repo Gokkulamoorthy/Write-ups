@@ -63,6 +63,13 @@ The dashboard described device health. I needed the Windows access-control listi
 | http-title: Nexion DeviceHub - Login
 ```
 
+### XML parser response
+
+```text
+|_http-trane-info: Problem with XML parsing of /evox/about
+|_http-favicon: Unknown favicon MD5: 3ED9B25E54B8EC721B21AD7D869875D0
+```
+
 ## Enumeration
 {: #section-5}
 
@@ -104,6 +111,8 @@ The CORS response listed PUT alongside GET, POST and OPTIONS. An advertised meth
 The service scan showed two HTTP endpoints alongside Windows management services. The device-status response identified the firmware and online state, and the dashboard screenshots recorded both online and offline devices. Those observations explain what the kiosk exposed. The Windows permissions output separately documents which accounts could modify application files. Treat these as distinct findings on the same host.
 
 ### Assessment and directory permissions
+
+![HTB Airways folder showing the database configuration, sync script and date refresh files](../assets/evidence/htb-touch-33.webp)
 
 ![Touch assessment summary showing configuration and hardening findings](../assets/evidence/htb-touch-32.webp)
 

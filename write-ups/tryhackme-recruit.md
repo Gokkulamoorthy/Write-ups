@@ -74,6 +74,17 @@ Network Distance: 3 hops
 Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
 ```
 
+### DNS response and operating system estimates
+
+```text
+| dns-nsid:
+|_  bind.version: 9.16.1-Ubuntu
+Running (JUST GUESSING): Linux 4.X|5.X|2.6.X|3.X (96%), Google Android 10.X|11.X|12.X (93%)
+OS CPE: cpe:/o:linux:linux_kernel:4 cpe:/o:linux:linux_kernel:5 cpe:/o:google:android:10 cpe:/o:google:android:11 cpe:/o:google:android:12 cpe:/o:linux:linux_kernel:5.4 cpe:/o:linux:linux_kernel:2.6.32 cpe:/o:linux:linux_kernel:3
+OS fingerprint not ideal because: Missing a closed TCP port so results incomplete
+Uptime guess: 5.983 days (since Fri Jun 12 22:11:30 2026)
+```
+
 ## Enumeration
 {: #section-5}
 
@@ -98,6 +109,17 @@ The response lacked HttpOnly on PHPSESSID. I treated cookie protection and the d
 {: #section-6}
 
 The administrator view showed candidate records and approval controls. I could verify that the session could read the list. The screenshot does not demonstrate that changing an application succeeded.
+
+### Candidate Applications · dashboard transcript
+
+| ID | Name | Position | Status |
+| --- | --- | --- | --- |
+| 1 | Alice Johnson | Frontend Developer | Approved |
+| 2 | Bob Smith | Backend Developer | Under Review |
+| 3 | Charlie Brown | Security Analyst | Rejected |
+| 4 | Diana Prince | HR Executive | Selected |
+
+The dashboard also displayed a candidate search field and an Access API control. The flag above the table is withheld.
 
 ## Flag Summary
 {: #section-11}

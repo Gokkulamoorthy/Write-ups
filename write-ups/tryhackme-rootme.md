@@ -90,6 +90,16 @@ The initial finding crossed the upload-to-execution boundary. Local review then 
 
 An upload feature can create code execution risk when storage and execution are combined. Elevated file permissions increase local impact.
 
+### Shell startup messages
+
+```text
+bash: cannot set terminal process group (783): Inappropriate ioctl for device
+bash: no job control in this shell
+www-data@ip-10-48-181-103:
+```
+
+The session had no job control. The later permissions check showed the SUID bit on the Python 2.7 binary.
+
 ### Effective user ID · terminal excerpt
 
 ```text

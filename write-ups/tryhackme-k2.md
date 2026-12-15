@@ -88,7 +88,18 @@ A successful ticket submission proves the application accepted input. It does no
 |_ssl-date: 2026-08-01T16:04:08+00:00; 0s from scanner time.
 Service Info: Host: K2SERVER; OS: Windows; CPE: cpe:/o:microsoft:windows
 |_clock-skew: mean: 0s, deviation: 0s, median: 0s
+Warning: OSScan results may be unreliable because we could not find at least 1 open and 1 closed port
+Device type: general purpose
+Running (JUST GUESSING): Microsoft Windows 2019|10 (97%)
+OS CPE: cpe:/o:microsoft:windows_server_2019 cpe:/o:microsoft:windows_10
+OS fingerprint not ideal because: Missing a closed TCP port so results incomplete
+Network Distance: 3 hops
+| smb2-security-mode:
+|   3.1.1:
 |_    Message signing enabled and required
+| smb2-time:
+|   date: 2026-08-01T16:03:30
+|_  start_date: N/A
 Nmap done: 1 IP address (1 host up) scanned in 119.78 seconds
 ```
 
@@ -130,6 +141,8 @@ Nmap done: 1 IP address (1 host up) scanned in 119.78 seconds
 {: #room-evidence}
 
 ![K2 ticket form confirming a submission](../assets/evidence/tryhackme-k2-53.webp)
+
+![Ticket Review queue showing multiple submitted tickets](../assets/evidence/tryhackme-k2-54.webp)
 
 ## Vulnerability Identification
 {: #section-6}

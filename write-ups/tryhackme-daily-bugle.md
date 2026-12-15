@@ -89,6 +89,8 @@ The notes identify Joomla SQL injection under CVE-2017-8917 and later record a l
 
 The notes identify Joomla SQL injection under CVE-2017-8917. A database query boundary failure can expose application data.
 
+I obtained a shell as the `apache` web user.
+
 ### Home directory · terminal excerpt
 
 ```text

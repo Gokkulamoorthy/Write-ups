@@ -61,7 +61,23 @@ Several local accounts appeared during the session. I used the identity output t
 ## Enumeration
 {: #section-5}
 
-I attempted to analyze the binary with strings, but the tool was not installed on the target.
+```text
+rabbit@wonderland:/home/rabbit$ ./teaParty
+Welcome to the tea party!
+The Mad Hatter will be here soon.
+Probably by Tue, 21 Apr 2026 16:09:46 +0000
+Ask very nicely, and I will give you some tea while you wait for him
+yes
+Segmentation fault (core dumped)
+
+rabbit@wonderland:/home/rabbit$ strings teaParty
+
+Command 'strings' not found, but can be installed with:
+
+apt install binutils
+```
+
+The program crashed after I entered `yes`. My next command failed for a separate reason. The machine didn’t have `strings` installed.
 
 | Port | Service | Version |
 | --- | --- | --- |
@@ -139,6 +155,8 @@ random.py  root.txt  walrus_and_the_carpenter.py
 
 ## Flag Summary
 {: #section-11}
+
+Got the user.txt flag in the root directory.
 
 The transcript records UID 0 and a flag-format match. The value is redacted.
 

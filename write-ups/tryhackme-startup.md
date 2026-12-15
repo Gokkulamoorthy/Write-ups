@@ -73,9 +73,18 @@ PORT   STATE SERVICE VERSION
 ### Additional scan output
 
 ```text
+| ftp-syst:
+|   STAT:
 | FTP server status:
+|      Logged in as ftp
+|      TYPE: ASCII
+|      No session bandwidth limit
+|      Session timeout in seconds is 300
 |      Control connection is plain text
 |      Data connections will be plain text
+|      At session startup, client count was 1
+|      vsFTPd 3.0.3 - secure, fast, stable
+|_End of status
 | ftp-anon: Anonymous FTP login allowed (FTP code 230)
 |_http-title: Maintenance
 |_http-server-header: Apache/2.4.18 (Ubuntu)
@@ -108,6 +117,8 @@ The directory scan showed a redirect for the files directory. That result explai
 {: #room-evidence}
 
 ![Gobuster results for the Startup lab showing a 301 response for the files directory, 200 for index.html and 403 for server-status.](../assets/evidence/startup-directory-enumeration.webp)
+
+Got /files. Here we see the file presented in the FTP.
 
 ### FTP permissions · terminal excerpt
 
@@ -210,6 +221,38 @@ vagrant
 var
 vmlinuz
 vmlinuz.old
+$ ls -la
+total 100
+drwxr-xr-x  25 root     root      4096 Apr  9 15:48 .
+drwxr-xr-x  25 root     root      4096 Apr  9 15:48 ..
+drwxr-xr-x   2 root     root      4096 Sep 25  2020 bin
+drwxr-xr-x   3 root     root      4096 Sep 25  2020 boot
+drwxr-xr-x  16 root     root      3560 Apr  9 15:48 dev
+drwxr-xr-x  96 root     root      4096 Nov 12  2020 etc
+drwxr-xr-x   3 root     root      4096 Nov 12  2020 home
+drwxr-xr-x   2 www-data www-data  4096 Nov 12  2020 incidents
+lrwxrwxrwx   1 root     root        33 Sep 25  2020 initrd.img -> boot/initrd.img-4.4.0-190-generic
+lrwxrwxrwx   1 root     root        33 Sep 25  2020 initrd.img.old -> boot/initrd.img-4.4.0-190-generic
+drwxr-xr-x  22 root     root      4096 Sep 25  2020 lib
+drwxr-xr-x   2 root     root      4096 Sep 25  2020 lib64
+drwx------   2 root     root     16384 Sep 25  2020 lost+found
+drwxr-xr-x   2 root     root      4096 Sep 25  2020 media
+drwxr-xr-x   2 root     root      4096 Sep 25  2020 mnt
+drwxr-xr-x   2 root     root      4096 Sep 25  2020 opt
+dr-xr-xr-x 122 root     root         0 Apr  9 15:48 proc
+-rw-r--r--   1 www-data www-data   136 Nov 12  2020 recipe.txt
+drwx------   4 root     root      4096 Nov 12  2020 root
+drwxr-xr-x  25 root     root       900 Apr  9 17:08 run
+drwxr-xr-x   2 root     root      4096 Sep 25  2020 sbin
+drwxr-xr-x   2 root     root      4096 Nov 12  2020 snap
+drwxr-xr-x   3 root     root      4096 Nov 12  2020 srv
+dr-xr-xr-x  13 root     root         0 Apr  9 15:48 sys
+drwxrwxrwt   7 root     root      4096 Apr  9 17:39 tmp
+drwxr-xr-x  10 root     root      4096 Sep 25  2020 usr
+drwxr-xr-x   2 root     root      4096 Nov 12  2020 vagrant
+drwxr-xr-x  14 root     root      4096 Nov 12  2020 var
+lrwxrwxrwx   1 root     root        30 Sep 25  2020 vmlinuz -> boot/vmlinuz-4.4.0-190-generic
+lrwxrwxrwx   1 root     root        30 Sep 25  2020 vmlinuz.old -> boot/vmlinuz-4.4.0-
 $ ls home/lennie
 ls: cannot open directory 'home/lennie': Permission denied
 
@@ -220,6 +263,21 @@ total 32
 lennie@startup:~/scripts$ ls
 planner.sh  startup_list.txt
 ```
+
+### Why the planner printed Done!
+
+```text
+lennie@startup:~/scripts$ sh planner.sh
+sh planner.sh
+planner.sh: 2: planner.sh: cannot create /home/lennie/scripts/startup_list.txt: Permission denied
+Done!
+lennie@startup:~/scripts$ cat /etc/print.sh
+cat /etc/print.sh
+#!/bin/bash
+echo "Done!"
+```
+
+The write to `startup_list.txt` failed. The final message came from `print.sh`, which printed it unconditionally. I couldn’t use that message as proof that the list had been updated.
 
 ### Recorded file reads
 

@@ -92,7 +92,7 @@ The TCP screenshot records SSH on port 22. The UDP scan adds ISAKMP on port 500.
 
 ### Assessment and reasoning
 
-CVE-2025-32463 is the issue named in the notes. Review the installed sudo build and the root-level trust boundary.
+I connected through SSH. My notes record sudo version `1.9.17` and identify CVE-2025-32463 for review.
 
 The notes identify CVE-2025-32463 in sudo. Local privilege impact depends on the installed build and vendor patch status.
 

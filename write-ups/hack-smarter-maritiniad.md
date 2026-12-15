@@ -127,7 +127,7 @@ The directory results showed users and groups.
 
 The service-account review revealed password reuse across accounts, including one with administrative access.
 
-I established a Remote Desktop session using the compromised account.
+I established a Remote Desktop session as `athena.t0`. The Windows account screen below shows the local administrator role. I confirmed domain-level access separately.
 
 ![Windows Settings shows Administrator under Accounts, Your info, in the MaritiniAD lab.](../assets/evidence/hack-smarter-maritiniad-desktop.webp)
 {: #room-evidence}

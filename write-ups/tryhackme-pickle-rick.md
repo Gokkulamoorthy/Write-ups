@@ -102,7 +102,7 @@ www-data@ip-10-49-181-147:/home/rick$ cat "second ingredients"
 ## Flag Summary
 {: #section-11}
 
-I found the first flag. The value is redacted.
+I found the first and second flags. Both values are redacted.
 
 ## Vulnerability Remediation
 {: #section-12}

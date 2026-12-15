@@ -69,6 +69,17 @@ An encoding detector suggested several possibilities. Its ranking alone could no
 | http-robots.txt: 1 disallowed entry
 ```
 
+### robots.txt on port 65524
+
+```text
+└─$ curl http://10.48.154.153:65524/robots.txt
+User-Agent:*
+Disallow:/
+Robots Not Allowed
+User-Agent:[value redacted]
+Allow:/
+```
+
 ## Enumeration
 {: #section-5}
 

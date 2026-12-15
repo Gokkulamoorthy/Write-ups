@@ -66,7 +66,7 @@ The default page and the development site responded to different hostnames. That
 
 The dev page shows a page= parameter that looks like Local File Inclusion(LFI)
 
-Now I need to check Gyles's group permissions to see what files or directories I have access to.
+I gained access as Gyles. Now I need to check Gyles's group permissions to see what files or directories I have access to.
 
 | Port | Service | Version |
 | --- | --- | --- |

@@ -91,6 +91,13 @@ cat user.txt
 [FLAG REDACTED]
 ```
 
+### Shell startup messages
+
+```text
+bash: cannot set terminal process group (847): Inappropriate ioctl for device
+bash: no job control in this shell
+```
+
 ### Service identity · terminal excerpt
 
 ```text

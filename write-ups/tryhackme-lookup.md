@@ -65,6 +65,14 @@ The scanner stopped at the redirect. The destination hostname was the strongest 
 Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
 ```
 
+### Operating system and uptime estimates
+
+```text
+Running (JUST GUESSING): Linux 4.X|5.X|2.6.X (96%), Google Android 10.X|11.X|12.X (93%), Adtran embedded (92%)
+OS CPE: cpe:/o:linux:linux_kernel:4 cpe:/o:linux:linux_kernel:5 cpe:/o:google:android:10 cpe:/o:google:android:11 cpe:/o:google:android:12 cpe:/h:adtran:424rg cpe:/o:linux:linux_kernel:5.4 cpe:/o:linux:linux_kernel:2.6.32
+Uptime guess: 28.101 days (since Wed Mar 18 09:38:39 2026)
+```
+
 ## Enumeration
 {: #section-5}
 
