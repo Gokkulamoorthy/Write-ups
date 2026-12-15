@@ -15,6 +15,8 @@ permalink: "/rooms/hack-smarter-maritiniad.html"
 ## Enumeration
 {: #section-4}
 
+The transcript below includes selected commands and output. Passwords, account lists, credential-attack commands and directory dumps are omitted.
+
 ### Rustscan
 {: #notion-scan}
 
@@ -65,6 +67,12 @@ PORT      STATE SERVICE       REASON          VERSION
 
 I mapped the discovered domain name to my local `/etc/hosts` file to ensure proper DNS resolution during the attack.
 
+```text
+└─$ cat /etc/hosts
+#Hack Smater
+10.0.31.33 DRY.MARTINI.BARS
+```
+
 ## Initial Access
 {: #section-7}
 
@@ -74,14 +82,31 @@ I used NetExec (`nxc`) to test for null session authentication against the Domai
 
 Listing the SMB shares revealed a non-default share named `notes`.
 
+```text
+smb: \> dir
+  notes.txt                           A      129  Sat Jan 17 11:38:47 2026
+```
+
 I accessed the `notes` share via `smbclient` using a null session and downloaded a text file found inside.
+
+```text
+└─$ cat notes.txt
+[Cleartext credentials redacted]
+```
 
 The text file contained cleartext credentials. I confirmed that the account had SMB access.
 
 ## Domain Enumeration & Lateral Movement
 {: #section-8}
 
-The directory results showed users and groups. The service-account review revealed password reuse across accounts, including one with administrative access.
+The directory results showed users and groups.
+
+```text
+└─$ cat user.txt
+[Account list redacted]
+```
+
+The service-account review revealed password reuse across accounts, including one with administrative access.
 
 I established a Remote Desktop session using the compromised account.
 

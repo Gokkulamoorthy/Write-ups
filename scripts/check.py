@@ -10,7 +10,8 @@ class Page(HTMLParser):
         self.path = path
         self.ids = set()
         self.links = []
-        self.frames = []
+        self.images = []
+        self.verification = []
         self.rooms = []
         self.feed(path.read_text(encoding="utf-8"))
 
@@ -28,11 +29,12 @@ class Page(HTMLParser):
             else:
                 image = (self.path.parent / src).resolve()
             assert image.is_relative_to(output) and image.is_file(), (self.path, image)
-        if tag == "iframe":
-            assert attributes.get("title")
-            self.frames.append(attributes["src"])
+            self.images.append(image)
+        assert tag != "iframe" or not attributes.get("src", "").startswith("https://certs.ine.com/")
         if tag == "a" and "href" in attributes:
             link = urlsplit(attributes["href"])
+            if link.scheme == "https" and link.netloc == "certs.ine.com" and not link.path.startswith("/embed/"):
+                self.verification.append(link.path)
             if not link.path and link.fragment:
                 self.links.append(unquote(link.fragment))
             if "/rooms/" in link.path and not link.netloc:
@@ -41,7 +43,8 @@ class Page(HTMLParser):
 
 output = Path("_site").resolve()
 home = Page(output / "index.html")
-assert "certificate" in home.ids and any(url.startswith("https://certs.ine.com/embed/") for url in home.frames)
+assert "certificate" in home.ids and home.verification
+assert output / "assets/certificates/ejpt.webp" in home.images
 assert "templates" not in home.ids
 certificate = "assets/certificates/eJPT_Gokkulamoorthy.pdf"
 assert certificate in (output / "index.html").read_text()
@@ -53,4 +56,4 @@ for name in sorted(expected):
     room = Page(output / "rooms" / name)
     missing = set(room.links) - room.ids
     assert not missing, (name, missing)
-print(f"Verified {len(expected)} rooms, section links, local images and INE embed.")
+print(f"Verified {len(expected)} rooms, section links, local images and certificate image and link.")

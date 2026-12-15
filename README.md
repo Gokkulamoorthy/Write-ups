@@ -33,7 +33,7 @@ git push origin main
 
 The existing GitHub Pages source is the root of main. The GitHub-managed **pages build and deployment** Actions workflow runs Jekyll on each push. Keep the source set to **Deploy from a branch → main → / (root)**. Do not add a .nojekyll file. The separate verification job checks the generated output. The Pages job publishes independently.
 
-Jekyll renders each Markdown page through the room and default layouts. Liquid groups the pages by platform. The homepage uses the INE iframe with a direct link and a responsive container. The original certificate PDF lives under assets/certificates/. When replacing it, update the download and INE links in index.html.
+Jekyll renders each Markdown page through the room and default layouts. Liquid groups the pages by platform. The homepage displays a local WebP rendering of the certificate. The verification link comes from its QR code. The original certificate PDF lives under assets/certificates/. When replacing it, regenerate ejpt.webp from the new PDF and update the image dimensions, alt text, download and INE links in index.html.
 
 ## Check a change
 

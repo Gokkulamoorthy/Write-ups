@@ -52,7 +52,8 @@ a:focus-visible{outline-offset:4px}
 .lab-cards a:hover{text-decoration:underline}
 .lab-cards small{display:block;margin-top:.3rem}
 
-#certificate iframe { display:block; width:min(100%,800px); height:auto; aspect-ratio:4/3; min-height:340px; border:1px solid var(--line); border-radius:6px }
+.credential { display:block; max-width:880px; margin:1rem 0 }
+.credential img { display:block; width:100%; height:auto; border-radius:6px }
 .room img { display:block; max-width:100%; height:auto; margin:1rem 0 }
 .room h2 { margin-top:2rem; scroll-margin-top:1rem }
 .room { overflow-wrap:anywhere }
