@@ -39,16 +39,11 @@ Review the web service and integrity of scheduled execution.
 ## Reconnaissance
 {: #section-4}
 
-**Recorded command**
+**Service scan · command and selected output**
 
 ```text
 ┌──(darkman㉿Man)-[~]
 └─$ rustscan -a 10.48.154.153 -- -A
-```
-
-**Selected scan output**
-
-```text
 PORT      STATE SERVICE REASON         VERSION
 80/tcp    open  http    syn-ack ttl 62 nginx 1.16.1
 |_http-title: Welcome to nginx!
@@ -82,6 +77,18 @@ An encoding detector suggested several possibilities. Its ranking alone could no
 {: #room-evidence}
 
 ![Easy Peasy room artwork](../assets/evidence/tryhackme-easy-peasy-10.webp)
+
+### Web directory permissions · terminal excerpt
+
+```text
+boring@kral4-PC:/var/www$ ls -la
+total 16
+drwxr-xr-x  3 root   root   4096 Jun 15  2020 .
+drwxr-xr-x 14 root   root   4096 Jun 13  2020 ..
+drwxr-xr-x  4 root   root   4096 Jun 15  2020 html
+```
+
+The html directory belonged to root. The separate owner and group columns helped me distinguish ownership from the permissions shown on the left.
 
 ## Vulnerability Identification
 {: #section-6}

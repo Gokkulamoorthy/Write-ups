@@ -76,6 +76,10 @@ I mapped the discovered domain name to my local `/etc/hosts` file to ensure prop
 10.0.31.33 DRY.MARTINI.BARS
 ```
 
+**Reading the result**
+
+The scan put DNS, Kerberos and LDAP on the same host. I treated that as evidence of its directory role and used the separate SMB listing to document what was readable.
+
 ## Initial Access
 {: #section-7}
 

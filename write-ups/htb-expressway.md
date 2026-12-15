@@ -37,15 +37,10 @@ Nmap recorded the TCP and UDP results. The room notes also identify ike-scan.
 ## Reconnaissance
 {: #section-4}
 
-**Recorded command**
+**Service scan · command and selected output**
 
 ```text
 nmap -sU 10.10.11.87
-```
-
-**Selected scan output**
-
-```text
 Nmap scan report for 10.10.11.87
 Host is up (0.59s latency).
 Not shown: 996 closed udp ports (port-unreach)
@@ -59,6 +54,10 @@ Nmap done: 1 IP address (1 host up) scanned in 1148.04 seconds
 ```
 
 The UDP screenshot distinguishes open from open-or-filtered. Only port 500 has an unambiguous open result among the listed UDP ports.
+
+**Reading the result**
+
+Only port 500 returned a definite open result. I kept the other three UDP entries marked open|filtered because the scan could not distinguish those states.
 
 ## Enumeration
 {: #section-5}

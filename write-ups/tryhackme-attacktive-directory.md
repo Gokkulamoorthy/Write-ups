@@ -39,17 +39,12 @@ Review directory services and Kerberos account settings.
 ## Reconnaissance
 {: #section-4}
 
-**Recorded command**
+The original notes use a typographic dash. This block preserves that transcription.
+
+**Service scan · command and selected output**
 
 ```text
 rustscan -a <IP> — -A
-```
-
-The original notes use a typographic dash. This block preserves that transcription.
-
-**Selected scan output**
-
-```text
 PORT      STATE SERVICE       REASON          VERSION
 53/tcp    open  domain        syn-ack ttl 126 Simple DNS Plus
 80/tcp    open  http          syn-ack ttl 126 Microsoft IIS httpd 10.0
@@ -146,6 +141,22 @@ The scan showed several directory endpoints. An open Kerberos port alone says no
 The notes discuss Kerberos preauthentication and later Windows access. Account settings and management permissions determine the impact beyond service exposure.
 
 The notes discuss accounts without Kerberos preauthentication. Such configurations make certain account secrets more exposed to offline guessing.
+
+### Desktop listing · terminal excerpt
+
+```text
+*Evil-WinRM* PS C:\Users> ls svc-admin/Desktop
+
+
+    Directory: C:\Users\svc-admin\Desktop
+
+
+Mode                LastWriteTime         Length Name
+----                -------------         ------ ----
+-a----         4/4/2020  12:18 PM             28 user.txt.txt
+```
+
+The double extension in user.txt.txt appears in the original listing. The 28-byte entry confirms the file existed without revealing its contents.
 
 ## Flag Summary
 {: #section-11}

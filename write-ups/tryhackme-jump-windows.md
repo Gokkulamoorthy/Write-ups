@@ -38,16 +38,11 @@ Review HTTP and SMB service exposure and authentication.
 ## Reconnaissance
 {: #section-4}
 
-**Recorded command**
+**Service scan · command and selected output**
 
 ```text
 ┌──(darkman㉿Man)-[~]
 └─$ rustscan -a 10.144.162.109 -- -A
-```
-
-**Selected scan output**
-
-```text
 PORT      STATE SERVICE       REASON          VERSION
 135/tcp   open  msrpc         syn-ack ttl 126 Microsoft Windows RPC
 139/tcp   open  netbios-ssn?  syn-ack ttl 126
@@ -118,6 +113,15 @@ An interactive desktop does not identify the security context of every process. 
 {: #section-6}
 
 The Windows scan identified RPC, file-sharing and remote-management endpoints. The desktop screenshot establishes an interactive Windows session. A separate directory listing shows a flag file, and the transcript records both SYSTEM identity and flag-format evidence. These observations support different claims: an ordinary desktop session alone would not demonstrate SYSTEM access.
+
+### Windows session · terminal excerpt
+
+```text
+whoami
+privesc\svcadmin
+```
+
+The desktop screenshot shows an interactive session. The account name here identifies which user was running commands at this point.
 
 ## Flag Summary
 {: #section-11}

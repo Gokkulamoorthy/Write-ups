@@ -38,7 +38,7 @@ The export includes service results without a scanner invocation.
 ## Reconnaissance
 {: #section-4}
 
-**Selected scan output**
+**Service scan · output excerpt**
 
 ```text
 PORT      STATE SERVICE         REASON         VERSION
@@ -93,6 +93,14 @@ Matching page titles made the endpoints look interchangeable. I kept the per-por
 | 13404/tcp | unknown | Version not shown |
 
 - The scan identified a possible alternate HTTP endpoint.
+
+### Redirect response · terminal excerpt
+
+```text
+|     Location: /posts/
+```
+
+The relative redirect preserved the current host and port. I kept the port alongside the page title so I could distinguish the responses from different listeners.
 
 ## Vulnerability Identification
 {: #section-6}

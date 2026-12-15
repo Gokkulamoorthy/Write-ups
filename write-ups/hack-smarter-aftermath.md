@@ -40,16 +40,11 @@ Review webmail application exposure and host privileges.
 ## Reconnaissance
 {: #section-4}
 
-**Recorded command**
+**Service scan · command and selected output**
 
 ```text
 ┌──(darkman㉿Man)-[~]
 └─$ rustscan -a 10.0.18.160 -- -A
-```
-
-**Selected scan output**
-
-```text
 PORT   STATE SERVICE REASON         VERSION
 22/tcp open  ssh     syn-ack ttl 62 OpenSSH 8.9p1 Ubuntu 3ubuntu0.13 (Ubuntu Linux; protocol 2.0)
 25/tcp open  smtp    syn-ack ttl 62 Postfix smtpd
@@ -109,9 +104,19 @@ The transcript shows the web service account inspecting the application director
 
 The service account had passwordless administrative authorization for a package-management utility with capabilities beyond ordinary package operations. The lab transcript confirms that this configuration crossed the local privilege boundary, with the final identity reported as `uid=0(root)`.
 
+### Web directory · terminal excerpt
+
+```text
+www-data@kali:/var/www/html$ ls
+22.mp4  index.html  index.html.bak.20260302194522  roundcube
+```
+
+The web root held both the live index and a dated backup. I could see the backup on disk. The listing alone does not tell me whether Apache served it.
+
 ### Final identity recorded in the lab
 
 ```text
+# id
 uid=0(root) gid=0(root) groups=0(root)
 ```
 

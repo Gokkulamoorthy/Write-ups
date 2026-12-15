@@ -48,13 +48,12 @@ PORT     STATE SERVICE  REASON         VERSION
 |_http-server-header: SimpleHTTP/0.6 Python/3.11.2
 |_  Supported Methods: GET HEAD POST OPTIONS
 ```
-### Command recorded in the lab
-```bash
+
+### TCP connection and result
+
+```text
 ┌──(darkman㉿Man)-[~/CTF/Rooms/Pyrat]
 └─$ nc 10.145.167.5 8000 -v
-```
-### Result
-```text
 pyrat.thm [10.145.167.5] 8000 (?) open
 ```
 This confirmed that the client could open a TCP connection. The scan also recorded the response `name 'GET' is not defined` to an HTTP probe. That response was the reason to investigate the application behind the port label.
@@ -74,6 +73,18 @@ This confirmed that the client could open a TCP connection. The scan also record
 | 8000/tcp | http-alt | SimpleHTTP/0.6 Python/3.11.2 |
 
 - The scan identified a possible alternate HTTP endpoint.
+
+### Application responses · terminal excerpt
+
+```text
+|     name 'GET' is not defined
+|   HTTPOptions, RTSPRequest:
+|     name 'OPTIONS' is not defined
+|   Help:
+|_    name 'HELP' is not defined
+```
+
+The service treated GET, OPTIONS and HELP as undefined names. That repeated pattern explained why the HTTP label was a poor description of the session.
 
 ## Vulnerability Identification
 {: #section-6}

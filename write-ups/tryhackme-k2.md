@@ -39,16 +39,11 @@ Review how exposed services and configuration affect boundaries across lab stage
 ## Reconnaissance
 {: #section-4}
 
-**Recorded command**
+**Service scan · command and selected output**
 
 ```text
 ┌──(darkman㉿Man)-[~]
 └─$ rustscan -a 10.146.162.32 -- -A
-```
-
-**Selected scan output**
-
-```text
 PORT   STATE SERVICE REASON         VERSION
 22/tcp open  ssh     syn-ack ttl 62 OpenSSH 8.2p1 Ubuntu 4ubuntu0.7 (Ubuntu Linux; protocol 2.0)
 80/tcp open  http    syn-ack ttl 62 nginx 1.18.0 (Ubuntu)
@@ -139,6 +134,15 @@ Nmap done: 1 IP address (1 host up) scanned in 119.78 seconds
 {: #section-6}
 
 The Base Camp and later-stage notes record different service inventories. The ticket screenshot confirms that the application accepted a submission. The JWT and directory-service material belongs to later identity checks; it cannot establish which host accepted the ticket. The notes contain flag-format evidence, but the extract does not tie every objective to a specific stage.
+
+### Home directory · terminal excerpt
+
+```text
+james@k2:~$ ls
+admin_site  ticket_site  user.txt
+```
+
+Both site directories appeared in the same home directory. Their names helped me relate the terminal session to the two web applications.
 
 ## Flag Summary
 {: #section-11}

@@ -38,7 +38,7 @@ The export includes service results without a scanner invocation.
 ## Reconnaissance
 {: #section-4}
 
-**Selected scan output**
+**Service scan · output excerpt**
 
 ```text
 PORT      STATE SERVICE       REASON          VERSION
@@ -142,6 +142,15 @@ The service inventory established the Active Directory context. The notes identi
 {: #section-6}
 
 The recorded DNS, Kerberos, LDAP, SMB and HTTP services placed the web server in a directory authentication environment. The notes identify ESC8 in certificate enrollment. The meaningful assessment question was whether the enrollment endpoint protected the identity requesting a certificate. The service inventory and the noted enrollment weakness support a configuration review; the public extract does not confirm a final flag capture.
+
+### Windows session · terminal excerpt
+
+```text
+*Evil-WinRM* PS C:\Users\Administrator\Documents> whoami
+shadow\administrator
+```
+
+The working directory suggested an administrator profile. I used the account name returned by whoami to confirm which identity owned the session.
 
 ## Flag Summary
 {: #section-11}

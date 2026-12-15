@@ -39,17 +39,12 @@ Review the web stack and the consequences of database exposure.
 ## Reconnaissance
 {: #section-4}
 
-**Recorded command**
+The original notes use a typographic dash. This block preserves that transcription.
+
+**Service scan · command and selected output**
 
 ```text
 rustscan -a <IP> — -A
-```
-
-The original notes use a typographic dash. This block preserves that transcription.
-
-**Selected scan output**
-
-```text
 PORT     STATE SERVICE REASON         VERSION
 22/tcp   open  ssh     syn-ack ttl 62 OpenSSH 7.4 (protocol 2.0)
 80/tcp   open  http    syn-ack ttl 62 Apache httpd 2.4.6 ((CentOS) PHP/5.6.40)
@@ -95,9 +90,20 @@ The notes identify Joomla SQL injection under CVE-2017-8917 and later record a l
 
 The notes identify Joomla SQL injection under CVE-2017-8917. A database query boundary failure can expose application data.
 
+### Home directory · terminal excerpt
+
+```text
+[jjameson@dailybugle ~]$ ls
+user.txt
+```
+
+The prompt places this listing in the user’s home directory. I kept it separate from the later root identity check.
+
 ### Final identity recorded in the lab
 
 ```text
+sh-4.2# id    id
+id
 uid=0(root) gid=0(root) groups=0(root)
 ```
 

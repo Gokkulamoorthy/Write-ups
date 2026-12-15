@@ -38,15 +38,10 @@ Nmap recorded the service inventory. Wireshark displayed the FTP login exchange 
 ## Reconnaissance
 {: #section-4}
 
-**Recorded command**
+**Service scan · command and selected output**
 
 ```text
 nmap -Pn 10.10.10.245
-```
-
-**Selected scan output**
-
-```text
 Nmap scan report for 10.10.10.245
 Host is up (0.27s latency).
 Not shown: 997 closed tcp ports (reset)
@@ -59,6 +54,10 @@ Nmap done: 1 IP address (1 host up) scanned in 70.82 seconds
 ```
 
 A list of packets can look harmless until the protocol fields reveal a login exchange. I treated the capture as sensitive and recorded the service names separately.
+
+**Reading the result**
+
+I counted three open ports. The scan showed FTP was available. The capture supplied the separate evidence that the login exchange was readable.
 
 ## Enumeration
 {: #section-5}

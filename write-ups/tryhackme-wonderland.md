@@ -39,17 +39,12 @@ Review local execution under different user privileges.
 ## Reconnaissance
 {: #section-4}
 
-**Recorded command**
+The original notes use a typographic dash. This block preserves that transcription.
+
+**Service scan · command and selected output**
 
 ```text
 rustscan -a <IP> — -A
-```
-
-The original notes use a typographic dash. This block preserves that transcription.
-
-**Selected scan output**
-
-```text
 PORT   STATE SERVICE REASON         VERSION
 22/tcp open  ssh     syn-ack ttl 62 OpenSSH 7.6p1 Ubuntu 4ubuntu0.3 (Ubuntu Linux; protocol 2.0)
 80/tcp open  http    syn-ack ttl 62 Golang net/http server (Go-IPFS json-rpc or InfluxDB API)
@@ -83,10 +78,21 @@ The local findings involve elevated execution and trust in program dependencies.
 
 The notes cover sudo, SUID and Python. Privileged execution can inherit untrusted paths or dependencies.
 
+### Home directory permissions · terminal excerpt
+
+```text
+rabbit@wonderland:/home/rabbit$ ls -la
+total 40
+drwxr-x--- 2 rabbit rabbit  4096 May 25  2020 .
+```
+
+The dot entry represents the current directory. Its owner had full access, its group could read and traverse it, and other users had no permissions.
+
 ### Final identity recorded in the lab
 
 ```text
-uid=0(root)
+# id
+uid=0(root) gid=1003(hatter) groups=1003(hatter)
 ```
 
 ## Flag Summary

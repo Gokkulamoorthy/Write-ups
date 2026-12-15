@@ -40,17 +40,12 @@ Assess web file handling and the privileges of scheduled tasks.
 ## Reconnaissance
 {: #section-4}
 
-**Recorded command**
+The original notes use a typographic dash. This block preserves that transcription.
+
+**Service scan · command and selected output**
 
 ```text
 rustscan -a <IP> — -A
-```
-
-The original notes use a typographic dash. This block preserves that transcription.
-
-**Selected scan output**
-
-```text
 PORT   STATE SERVICE REASON         VERSION
 21/tcp open  ftp     syn-ack ttl 62 vsftpd 3.0.5
 22/tcp open  ssh     syn-ack ttl 62 OpenSSH 8.2p1 Ubuntu 4ubuntu0.13 (Ubuntu Linux; protocol 2.0)
@@ -90,6 +85,15 @@ Now I need to check Gyles's group permissions to see what files or directories I
 Local file inclusion was a separate file-access finding. The later review of scheduled execution focused on who could modify privileged dependencies.
 
 The notes identify local file inclusion and discuss privileged jobs. File access and task integrity require separate controls.
+
+### Group membership · terminal excerpt
+
+```text
+gyles@ip-10-48-131-48:/$ id
+uid=1001(gyles) gid=1001(gyles) groups=1001(gyles),108(lxd),1003(editors),1004(admin)
+```
+
+The account had UID 1001. I recorded the supplementary groups because a file can grant access through group permissions even when another user owns it.
 
 ## Flag Summary
 {: #section-11}

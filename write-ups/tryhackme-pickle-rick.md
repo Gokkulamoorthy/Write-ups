@@ -39,7 +39,7 @@ Assess web exposure and local administrative permissions.
 ## Reconnaissance
 {: #section-4}
 
-**Selected scan output**
+**Service scan · output excerpt**
 
 ```text
 PORT   STATE SERVICE REASON  VERSION
@@ -57,6 +57,10 @@ The portal and the underlying operating system had different permission checks. 
 ```text
 Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
 ```
+
+**Reading the result**
+
+The title tied the port 80 response to the room portal. The supported methods describe HTTP requests, while the command panel appears in the application itself.
 
 ## Enumeration
 {: #section-5}

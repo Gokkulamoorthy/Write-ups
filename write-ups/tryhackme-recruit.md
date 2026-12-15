@@ -40,16 +40,11 @@ Distinguish the public application surface from remote administration.
 ## Reconnaissance
 {: #section-4}
 
-**Recorded command**
+**Service scan · command and selected output**
 
 ```text
 ┌──(darkman㉿Man)-[~/CTF/Rooms]
 └─$ rustscan -a 10.49.144.73 -- -A
-```
-
-**Selected scan output**
-
-```text
 PORT   STATE SERVICE REASON         VERSION
 22/tcp open  ssh     syn-ack ttl 62 OpenSSH 8.2p1 Ubuntu 4ubuntu0.7 (Ubuntu Linux; protocol 2.0)
 53/tcp open  domain  syn-ack ttl 62 ISC BIND 9.16.1 (Ubuntu Linux)
@@ -77,6 +72,17 @@ Nmap done: 1 IP address (1 host up) scanned in 23.13 seconds
 | 22/tcp | ssh | OpenSSH 8.2p1 |
 | 53/tcp | domain | ISC BIND 9.16.1 |
 | 80/tcp | http | Apache httpd 2.4.41 |
+
+### Session cookie · terminal excerpt
+
+```text
+| http-cookie-flags:
+|   /:
+|     PHPSESSID:
+|_      httponly flag not set
+```
+
+The response lacked HttpOnly on PHPSESSID. I treated cookie protection and the dashboard’s approval permissions as separate findings.
 
 ## Vulnerability Identification
 {: #section-6}

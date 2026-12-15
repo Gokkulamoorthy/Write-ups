@@ -38,16 +38,11 @@ Review the CMS, installed components and host execution boundaries.
 ## Reconnaissance
 {: #section-4}
 
-**Recorded command**
+**Service scan · command and selected output**
 
 ```text
 ┌──(darkman㉿Man)-[~]
 └─$ rustscan -a 10.0.25.117 -- -A
-```
-
-**Selected scan output**
-
-```text
 PORT   STATE SERVICE REASON         VERSION
 22/tcp open  ssh     syn-ack ttl 62 OpenSSH 8.9p1 Ubuntu 3ubuntu0.15 (Ubuntu Linux; protocol 2.0)
 80/tcp open  http    syn-ack ttl 62 Apache httpd 2.4.52 ((Ubuntu))
@@ -82,9 +77,19 @@ The update prompt could easily be mistaken for the installed version. I treated 
 
 The web investigation identified WordPress. A dashboard screenshot shows an update notice, which establishes that an update was offered but does not establish the installed version. The scan and advisory list therefore need to be read separately from the host transcript, where UID 0 provides direct evidence of root access. The notes reference user and root objectives.
 
+### Service identity · terminal excerpt
+
+```text
+www-data@dark:/tmp$ id
+uid=33(www-data) gid=33(www-data) groups=33(www-data),121(docker)
+```
+
+I checked the numeric user and the supplementary groups separately. The process ran as www-data and also belonged to the docker group. The later root prompt belongs to a different session.
+
 ### Final identity recorded in the lab
 
 ```text
+root@e794230ca463:/# id
 uid=0(root) gid=0(root) groups=0(root)
 ```
 

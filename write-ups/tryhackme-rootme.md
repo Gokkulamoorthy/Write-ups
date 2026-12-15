@@ -39,16 +39,11 @@ Assess whether uploads and elevated executables preserve privilege boundaries.
 ## Reconnaissance
 {: #section-4}
 
-**Recorded command**
+**Service scan · command and selected output**
 
 ```text
 ┌──(darkman㉿Man)-[~/CTF/Rooms/Rootme]
 └─$ rustscan -a 10.48.181.103 -- -A
-```
-
-**Selected scan output**
-
-```text
 PORT   STATE SERVICE REASON         VERSION
 22/tcp open  ssh     syn-ack ttl 62 OpenSSH 8.2p1 Ubuntu 4ubuntu0.13 (Ubuntu Linux; protocol 2.0)
 80/tcp open  http    syn-ack ttl 62 Apache httpd 2.4.41 ((Ubuntu))
@@ -85,10 +80,20 @@ The initial finding crossed the upload-to-execution boundary. Local review then 
 
 An upload feature can create code execution risk when storage and execution are combined. Elevated file permissions increase local impact.
 
+### Effective user ID · terminal excerpt
+
+```text
+# id
+uid=33(www-data) gid=33(www-data) euid=0(root) groups=33(www-data)
+```
+
+The real UID was still 33 while the effective UID was 0. I compared these values with the next identity check to distinguish the two sessions.
+
 ### Final identity recorded in the lab
 
 ```text
-uid=0(root)
+# id
+uid=0(root) gid=33(www-data) groups=33(www-data)
 ```
 
 ## Flag Summary

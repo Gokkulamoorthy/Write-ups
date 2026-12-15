@@ -39,16 +39,11 @@ Map the services described in the lab notes and review access controls.
 ## Reconnaissance
 {: #section-4}
 
-**Recorded command**
+**Service scan · command and selected output**
 
 ```text
 ┌──(darkman㉿Man)-[~/CTF/Rooms/support]
 └─$ rustscan -a 10.49.155.55 -- -A
-```
-
-**Selected scan output**
-
-```text
 PORT   STATE SERVICE REASON         VERSION
 22/tcp open  ssh     syn-ack ttl 62 OpenSSH 9.6p1 Ubuntu 3ubuntu13.11 (Ubuntu Linux; protocol 2.0)
 80/tcp open  http    syn-ack ttl 62 Apache httpd 2.4.58 ((Ubuntu))
@@ -86,6 +81,16 @@ skins                (Status: 301) [Size: 314] [--> http://support.local/skins/]
 {: #section-6}
 
 The investigation moved from SSH and HTTP discovery into the helpdesk application. The screenshots distinguish an ordinary helpdesk screen, a visible admin-panel entry, and a later administrative-access confirmation. Those are three different observations: seeing a link alone does not prove access. The source records a flag-format value, which is redacted.
+
+### Local file listing · terminal excerpt
+
+```text
+$ cd ubuntu
+$ ls
+user.txt
+```
+
+The listing showed user.txt after the directory change. The filename alone says nothing about whether a submission was accepted.
 
 ## Flag Summary
 {: #section-11}

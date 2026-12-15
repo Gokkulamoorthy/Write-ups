@@ -38,17 +38,12 @@ Review how the web application handles requests for files.
 ## Reconnaissance
 {: #section-4}
 
-**Recorded command**
+The original notes use a typographic dash. This block preserves that transcription.
+
+**Service scan · command and selected output**
 
 ```text
 rustscan -a <IP> — -A
-```
-
-The original notes use a typographic dash. This block preserves that transcription.
-
-**Selected scan output**
-
-```text
 PORT   STATE SERVICE REASON         VERSION
 22/tcp open  ssh     syn-ack ttl 62 OpenSSH 8.2p1 Ubuntu 4ubuntu0.4 (Ubuntu Linux; protocol 2.0)
 80/tcp open  http    syn-ack ttl 61 Apache httpd 2.2.22 ((Ubuntu))
@@ -58,6 +53,10 @@ PORT   STATE SERVICE REASON         VERSION
 ```
 
 My first guesses about the objective filename failed. The application’s response differentiated a missing file from a successful read.
+
+**Reading the result**
+
+The title identified the music application. The server header identified Apache. Neither field described which files the application would return.
 
 ## Enumeration
 {: #section-5}

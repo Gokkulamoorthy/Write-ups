@@ -38,16 +38,11 @@ Review how the web service exposes application functionality.
 ## Reconnaissance
 {: #section-4}
 
-**Recorded command**
+**Service scan · command and selected output**
 
 ```text
 ┌──(darkman㉿Man)-[~]
 └─$ rustscan -a 10.129.3.207 -- -A
-```
-
-**Selected scan output**
-
-```text
 PORT     STATE SERVICE       REASON          VERSION
 135/tcp  open  msrpc         syn-ack ttl 127 Microsoft Windows RPC
 3389/tcp open  ms-wbt-server syn-ack ttl 127 Microsoft Terminal Service
@@ -97,6 +92,14 @@ The dashboard described device health. I needed the Windows access-control listi
 ![Touch assessment summary showing configuration and hardening findings](../assets/evidence/htb-touch-32.webp)
 
 ![Touch Windows directory permissions output](../assets/evidence/htb-touch-38.webp)
+
+### HTTP response · terminal excerpt
+
+```text
+|_http-cors: GET POST PUT OPTIONS
+```
+
+The CORS response listed PUT alongside GET, POST and OPTIONS. An advertised method cannot tell me which actions an authenticated user may perform.
 
 ## Vulnerability Identification
 {: #section-6}

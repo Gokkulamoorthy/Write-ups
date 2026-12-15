@@ -38,16 +38,11 @@ Review service exposure and local operating system posture.
 ## Reconnaissance
 {: #section-4}
 
-**Recorded command**
+**Service scan · command and selected output**
 
 ```text
 ┌──(darkman㉿Man)-[~]
 └─$ rustscan -a 10.145.186.179 -- -A
-```
-
-**Selected scan output**
-
-```text
 PORT   STATE SERVICE REASON         VERSION
 21/tcp open  ftp     syn-ack ttl 62 vsftpd 3.0.5
 22/tcp open  ssh     syn-ack ttl 62 OpenSSH 9.6p1 Ubuntu 3ubuntu13.16 (Ubuntu Linux; protocol 2.0)
@@ -77,6 +72,18 @@ A network banner describes a service build. The local kernel and account observa
 ### Exported scan observations
 
 - The exported FTP scan reports that anonymous login was accepted.
+
+### FTP listing · terminal excerpt
+
+```text
+ftp> ls
+229 Entering Extended Passive Mode (|||46540|)
+150 Here comes the directory listing.
+-rw-r--r--    1 115      123            59 Sep 12 16:57 test.sh
+226 Directory send OK.
+```
+
+The final 226 response confirmed the transfer of the directory listing. The server reported a 59-byte file and numeric owner and group IDs.
 
 ## Vulnerability Identification
 {: #section-6}

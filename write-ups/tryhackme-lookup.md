@@ -39,17 +39,12 @@ Map the HTTP and SSH services and assess trust boundaries.
 ## Reconnaissance
 {: #section-4}
 
-**Recorded command**
+The original notes use a typographic dash. This block preserves that transcription.
+
+**Service scan · command and selected output**
 
 ```text
 rustscan -a <IP> — -A
-```
-
-The original notes use a typographic dash. This block preserves that transcription.
-
-**Selected scan output**
-
-```text
 PORT   STATE SERVICE REASON         VERSION
 22/tcp open  ssh     syn-ack ttl 62 OpenSSH 8.2p1 Ubuntu 4ubuntu0.9 (Ubuntu Linux; protocol 2.0)
 80/tcp open  http    syn-ack ttl 62 Apache httpd 2.4.41 ((Ubuntu))
@@ -78,6 +73,14 @@ Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
 {: #room-evidence}
 
 ![Lookup room artwork](../assets/evidence/tryhackme-lookup-1.webp)
+
+### Fingerprint quality · terminal excerpt
+
+```text
+OS fingerprint not ideal because: Missing a closed TCP port so results incomplete
+```
+
+The scan lacked a closed port for comparison. I kept the operating system estimate separate from the HTTP redirect, which I could observe directly.
 
 ## Vulnerability Identification
 {: #section-6}

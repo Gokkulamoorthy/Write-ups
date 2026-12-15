@@ -52,15 +52,10 @@ Identify the exposed services, determine how their configuration affects access,
 
 **Objective** Identify the reachable services and decide where further investigation is justified.
 
-**Command**
+**Service scan · command and selected output**
 
-```
+```text
 rustscan -a <IP> -- -A
-```
-
-**Output** Relevant lines from the scan, with target addresses and keys omitted.
-
-```
 PORT   STATE SERVICE VERSION
 21/tcp open  ftp     vsftpd 3.0.3
 22/tcp open  ssh     OpenSSH 7.2p2 Ubuntu 4ubuntu2.10
@@ -112,6 +107,19 @@ The directory scan showed a redirect for the files directory. That result explai
 ![Gobuster results for the Startup lab showing a 301 response for the files directory, 200 for index.html and 403 for server-status.](../assets/evidence/startup-directory-enumeration.webp)
 
 ![Startup chilli pepper artwork](../assets/evidence/tryhackme-startup-2.webp)
+
+### FTP permissions · terminal excerpt
+
+```text
+ftp> ls
+229 Entering Extended Passive Mode (|||35278|)
+150 Here comes the directory listing.
+drwxrwxrwx    2 65534    65534        4096 Nov 12  2020 ftp
+-rw-r--r--    1 0        0          251631 Nov 12  2020 important.jpg
+-rw-r--r--    1 0        0             208 Nov 12  2020 notice.txt
+```
+
+The ftp directory had write permission for everyone. The two regular files had different permissions, so I recorded the directory mode separately.
 
 ## Vulnerability Identification
 {: #section-6}
