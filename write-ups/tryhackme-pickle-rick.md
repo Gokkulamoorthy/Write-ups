@@ -99,6 +99,10 @@ www-data@ip-10-49-181-147:/home/rick$ cat "second ingredients"
 [ANSWER REDACTED]
 ```
 
+### From the reminder to the portal
+
+The page source contained a reminder comment about the account. The next screenshot showed the Rick Portal with a Commands tab, an input field and an Execute button. I treated that screen as evidence of access to the panel. The two flag results came from the room notes.
+
 ## Flag Summary
 {: #section-11}
 

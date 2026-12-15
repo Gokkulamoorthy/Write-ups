@@ -124,6 +124,10 @@ cat /root/root.txt
 [FLAG REDACTED]
 ```
 
+### What the template preview showed
+
+I opened Template Preview in the site editor. The preview window was blank. The later terminal output is where I could establish the identity of the web process. The empty preview by itself gave me no confirmation of that identity.
+
 ## Flag Summary
 {: #section-11}
 

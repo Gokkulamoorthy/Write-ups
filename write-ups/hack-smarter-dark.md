@@ -129,6 +129,18 @@ cat /root/root.txt
 [FLAG REDACTED]
 ```
 
+### What each screenshot established
+
+The advisory explained why its author delayed publishing a proof of concept. The browser then showed a WordPress session cookie. In the dashboard, the installer displayed the following sequence.
+
+```text
+Unpacking the package…
+Installing the plugin…
+Plugin installed successfully.
+```
+
+That confirmed installation. The later container warning concerned Docker group permissions, and the terminal identity output records the privilege level reached.
+
 ## Flag Summary
 {: #section-11}
 

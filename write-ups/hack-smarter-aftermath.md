@@ -142,6 +142,10 @@ The web root held both the live index and a dated backup. I could see the backup
 uid=0(root) gid=0(root) groups=0(root)
 ```
 
+### The mailbox objective
+
+I opened the message titled **Email Flag** in Roundcube. Its body contained the mail flag. The About window identified Roundcube Webmail 1.5.9. I recorded the mailbox result separately from the later Linux account checks because each came from a different session.
+
 ## Flag Summary
 {: #section-11}
 

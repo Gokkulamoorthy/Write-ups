@@ -226,6 +226,10 @@ C:\Windows\THMSVC>dir
                2 Dir(s)  14,708,047,872 bytes free
 ```
 
+### Desktop and registry evidence
+
+The desktop listing recorded a 27-byte file named `flag1.txt`. The registry report separately listed a default username, a stored password and a last-used username. Storing a reusable password on the machine exposed it to anyone able to read that value. The SYSTEM identity came from the terminal check above.
+
 ## Flag Summary
 {: #section-11}
 

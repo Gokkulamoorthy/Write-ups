@@ -125,6 +125,23 @@ root@cap:/root# cat root.txt
 [FLAG REDACTED]
 ```
 
+### What the packet list left out
+
+Wireshark showed the FTP commands in separate packets. When I read the TCP stream, the server replies lined up with the requests. The first listing completed successfully, and a second listing requested hidden entries.
+
+```text
+LIST
+150 Here comes the directory listing.
+226 Directory send OK.
+LIST -a
+150 Here comes the directory listing.
+226 Directory send OK.
+TYPE I
+200 Switching to Binary mode.
+```
+
+The final reply marks a change in transfer mode. The control messages remained readable throughout the exchange.
+
 ## Flag Summary
 {: #section-11}
 

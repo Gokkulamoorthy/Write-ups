@@ -290,6 +290,16 @@ root@startup:~# cat /root/root.txt
 cat /root/root.txt
 ```
 
+### What the capture recorded
+
+Several attempts in the captured terminal session ended with the same response.
+
+```text
+Sorry, try again.
+```
+
+The failed attempts mattered because the capture recorded user input even when authentication failed. I kept the repeated error and removed the input values.
+
 ## Flag Summary
 {: #section-11}
 

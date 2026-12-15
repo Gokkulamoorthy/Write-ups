@@ -136,6 +136,10 @@ drwxr-xr-x  3 root root 4096 Jun 13  2020 .local
 [FLAG REDACTED]
 ```
 
+### How I read the cipher results
+
+The dCode Cipher Identifier warned that the sample was short and that few results were significant. Base62 Encoding, Periodic Table Cipher and Base64 Coding appeared among its suggestions. With that warning, I couldn’t use the first suggestion as proof of the encoding.
+
 ## Flag Summary
 {: #section-11}
 

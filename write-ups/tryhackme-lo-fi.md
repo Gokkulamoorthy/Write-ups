@@ -97,6 +97,10 @@ The notes describe local file inclusion. The finding concerns which files the ap
 
 Local file inclusion indicates that a request can reach files outside the intended application resource set.
 
+### Three responses from the music page
+
+Across all three screenshots the heading stayed the same, “Cool beats to listen to”. The content below it changed. First I saw system account records. A second request returned the missing-file error above. The last screenshot showed a single flag value. The unchanged search box and discography helped me distinguish the application layout from the file contents.
+
 ## Flag Summary
 {: #section-11}
 

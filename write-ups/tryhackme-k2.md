@@ -204,6 +204,10 @@ root@k2:~# cat root.txt
 [FLAG REDACTED]
 ```
 
+### Ticket review and session evidence
+
+The browser stored a cookie named `session`. The two HTTP inspector captures show the ticket requests beside the returned HTML. The review queue is the clearest evidence that the tickets reached the application. I kept the cookie value out of the transcript.
+
 ## Flag Summary
 {: #section-11}
 

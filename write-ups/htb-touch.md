@@ -128,10 +128,30 @@ type root.txt
 [FLAG REDACTED]
 ```
 
+### Kiosk, database and Windows identities
+
+The browser displayed the user flag file on the KioskUser desktop. The database refresh task exposed a separate issue. Its batch file contained a password, and the database client warned about passing passwords on the command line.
+
+```text
+mysql: [Warning] Using a password on the command line interface can be insecure.
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 12
+Server version: 8.0.42 MySQL Community Server - GPL
+```
+
+The database banner identified the server software. I used the Windows session to establish which operating system account was active.
+
+```text
+Microsoft Windows [Version 10.0.26100.9457]
+C:\MySQL\data>whoami
+whoami
+nt authority\system
+```
+
 ## Flag Summary
 {: #section-11}
 
-The terminal returned a value for root.txt. The screenshot and transcript do not establish submission status.
+The browser showed the user flag and the terminal returned a value for `root.txt`. Both values are redacted. Submission status is unconfirmed.
 
 ## Vulnerability Remediation
 {: #section-12}

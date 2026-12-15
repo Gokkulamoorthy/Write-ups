@@ -106,6 +106,21 @@ $ cat user.txt
 
 The listing showed user.txt after the directory change. The filename alone says nothing about whether a submission was accepted.
 
+### What changed on the dashboard
+
+```text
+Welcome, Helpdesk User
+Ticket management system
+```
+
+The IT Admin Panel link appeared while the greeting still identified a helpdesk user. I recorded the later confirmation separately.
+
+```text
+Administrator Access Confirmed
+You have successfully authenticated as an administrator
+[FLAG REDACTED]
+```
+
 ## Flag Summary
 {: #section-11}
 

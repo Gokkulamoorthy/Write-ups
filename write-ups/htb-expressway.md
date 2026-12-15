@@ -96,10 +96,31 @@ I connected through SSH. My notes record sudo version `1.9.17` and identify CVE-
 
 The notes identify CVE-2025-32463 in sudo. Local privilege impact depends on the installed build and vendor patch status.
 
+### From the login banner to the root session
+
+The SSH banner identified Debian and the kernel build. The first directory listing put the user flag in the login session. In the later screenshot I checked the numeric identity before reading the root file.
+
+```text
+ike@expressway:~$ ls
+linpeas.sh  privesc.sh  user.txt
+ike@expressway:~$ cat user.txt
+[FLAG REDACTED]
+```
+
+```text
+root@expressway:/# id
+uid=0(root) gid=0(root) groups=0(root),13(proxy),1001(ike)
+root@expressway:/# cd root/
+root@expressway:/root# ls
+root.txt
+root@expressway:/root# cat root.txt
+[FLAG REDACTED]
+```
+
 ## Flag Summary
 {: #section-11}
 
-The source extract identifies the local privilege finding. It does not independently confirm a flag outcome.
+The screenshots show values returned for both `user.txt` and `root.txt`. Both values are redacted. The screenshots do not show submission results.
 
 ## Vulnerability Remediation
 {: #section-12}

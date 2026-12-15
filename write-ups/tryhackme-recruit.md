@@ -121,6 +121,10 @@ The administrator view showed candidate records and approval controls. I could v
 
 The dashboard also displayed a candidate search field and an Access API control. The flag above the table is withheld.
 
+### Comparing the candidate results
+
+The first four candidates stayed in the same order across the search screenshots. A fifth row changed between responses. It showed a database name, then table names, column names and finally account data. That last result established a confidentiality issue. The administrator dashboard separately showed Approve and Reject controls.
+
 ## Flag Summary
 {: #section-11}
 
