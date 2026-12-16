@@ -10,13 +10,9 @@ That curiosity also shapes the software I write. I built **Secure Vigil** to fla
 
 ## What I do
 
-I work through authorized labs on TryHackMe, Hack The Box, and Hack Smarter. I use terminal output and screenshots to explain what I observed, why I chose my next step, and how someone responsible for the system could fix the underlying issue.
+I practice penetration testing in authorized labs. I investigate how web applications handle access, what network traffic can reveal about sensitive data, and how permissions differ between a single computer and an Active Directory domain.
 
-Three rooms capture what I like to investigate.
-
-- **[Startup](https://gokkulamoorthy.github.io/Write-ups/rooms/tryhackme-startup.html)** — Why did a script print `Done!` after a permission error? I traced the message back to the script that printed it.
-- **[Cap](https://gokkulamoorthy.github.io/Write-ups/rooms/htb-cap.html)** — I followed an FTP conversation in Wireshark and saw how a diagnostic file could expose someone’s login details.
-- **[MaritiniAD](https://gokkulamoorthy.github.io/Write-ups/rooms/hack-smarter-maritiniad.html)** — I compared the evidence for local administrator access with the evidence for wider access across the domain.
+In my write-ups, I use terminal output and screenshots to show how I tested my assumptions, what the evidence confirmed, and how to fix the underlying issue.
 
 ## What I’ll work on next
 
