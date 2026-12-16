@@ -4,7 +4,9 @@
 
 ## About me
 
-I’m D4rkMaN, an eJPT-certified cybersecurity practitioner working toward a career in penetration testing. I started this blog to keep track of the clues that changed my thinking during a lab, especially when my first idea turned out to be wrong.
+I’m **D4rkMaN**, an eJPT-certified cybersecurity practitioner with a background in software development. I’m especially interested in web application security and Active Directory. In both, I like to trace how a small change in permissions can give a user more access than the developer intended.
+
+That curiosity also shapes the software I write. I built **Secure Vigil** to flag vulnerable code, explain the risk, and suggest fixes.
 
 ## What I do
 
