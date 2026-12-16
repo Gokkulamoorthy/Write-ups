@@ -1,6 +1,29 @@
-# D4rkMaN’s CTF blog
+# D4rkMaN | Cybersecurity write-ups
 
-[Live blog](https://gokkulamoorthy.github.io/Write-ups/) · [Room sources](write-ups/) · [eJPT](https://gokkulamoorthy.github.io/Write-ups/#certificate)
+[Browse my write-ups](https://gokkulamoorthy.github.io/Write-ups/#archive) · [View my eJPT certificate](https://gokkulamoorthy.github.io/Write-ups/#certificate)
+
+## About me
+
+I’m D4rkMaN, an eJPT-certified cybersecurity practitioner working toward a career in penetration testing. I started this blog to keep track of the clues that changed my thinking during a lab, especially when my first idea turned out to be wrong.
+
+## What I do
+
+I work through authorized labs on TryHackMe, Hack The Box, and Hack Smarter. I use terminal output and screenshots to explain what I observed, why I chose my next step, and how someone responsible for the system could fix the underlying issue.
+
+Three rooms capture what I like to investigate.
+
+- **[Startup](https://gokkulamoorthy.github.io/Write-ups/rooms/tryhackme-startup.html)** — Why did a script print `Done!` after a permission error? I traced the message back to the script that printed it.
+- **[Cap](https://gokkulamoorthy.github.io/Write-ups/rooms/htb-cap.html)** — I followed an FTP conversation in Wireshark and saw how a diagnostic file could expose someone’s login details.
+- **[MaritiniAD](https://gokkulamoorthy.github.io/Write-ups/rooms/hack-smarter-maritiniad.html)** — I compared the evidence for local administrator access with the evidence for wider access across the domain.
+
+## What I’ll work on next
+
+I’m preparing for the Certified Red Team Professional (CRTP) certification and deepening my understanding of Active Directory. In future write-ups, I’ll document where my initial assumptions fell short, explain the impact of each finding, and describe how I’d verify a fix.
+
+---
+
+<details>
+<summary>How I publish and maintain this blog</summary>
 
 ## Publish a room
 
@@ -73,3 +96,5 @@ README.md                          This guide
 ```
 
 The generated _site/rooms/*.html files are build outputs. Only commit the source.
+
+</details>
